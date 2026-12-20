@@ -29,7 +29,6 @@ nav.site-nav a:hover{color:var(--ink);background:var(--surface2)}
 nav.site-nav a.yt{color:#c81e1e}
 nav.site-nav a.wa{color:#128c4a;font-weight:700}
 @media(prefers-color-scheme:dark){nav.site-nav a.yt{color:#ff8a80}nav.site-nav a.wa{color:#4ade80}}
-@media(max-width:560px){nav.site-nav{margin-left:0}nav.site-nav a{padding:7px 6px;font-size:.9rem}}
 .hero{background:var(--green);color:#fff}
 @media(prefers-color-scheme:dark){.hero{background:#0d3b2c;color:#eafaf2}}
 .hero-inner{padding-top:22px;padding-bottom:20px}
@@ -56,6 +55,7 @@ nav.site-nav a.wa{color:#128c4a;font-weight:700}
 .tab small{font-weight:600;font-size:.72rem;opacity:.85}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--green);color:var(--green-ink)}
+.search-box[hidden]{display:none}
 .search-box{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-top:10px}
 .search-box svg{flex:none;color:var(--muted)}
 .search-box input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;min-height:46px;outline:none}
@@ -101,6 +101,32 @@ footer.site{margin-top:36px;border-top:1px solid var(--line);background:var(--su
 .footer-inner a:hover{color:var(--ink)}
 .footer-note{color:var(--muted);font-size:.9rem;max-width:320px;margin:5px 0 0}
 .copyright{border-top:1px solid var(--line);padding-top:14px;padding-bottom:18px;color:var(--muted);font-size:.87rem;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:640px){
+.site-bar{gap:2px 10px;padding-top:6px;padding-bottom:6px}
+.brand{min-height:40px;gap:8px}
+.brand-mark{width:32px;height:32px;border-radius:9px}
+.brand-name{font-size:.98rem}
+.brand-sub{font-size:.7rem}
+nav.site-nav{margin-left:auto;gap:0}
+nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
+.hero-inner{padding-top:14px;padding-bottom:14px}
+.hero h1{font-size:1.38rem}
+.hero p{font-size:.92rem;margin-top:5px}
+.hero-meta{display:none}
+.hero-actions{margin-top:12px;gap:8px;flex-wrap:nowrap}
+.hero-actions a{flex:1 1 0;min-width:0;justify-content:center;text-align:center;line-height:1.15;min-height:48px;padding:8px 6px;font-size:.86rem;gap:6px}
+.hero-actions a svg{flex:none;width:18px;height:18px}
+.tabbar{padding-top:10px;padding-bottom:8px}
+.tab{min-height:46px;padding:8px 4px;font-size:.9rem}
+.panel-head{margin:4px 0 2px}
+.panel-head h2{font-size:1.16rem}
+.panel-head p{font-size:.88rem}
+.grid{gap:10px;margin-top:10px}
+.card{padding:14px;border-radius:14px}
+.card p{margin-top:8px}
+.open{padding-top:11px}
+.info{margin-top:18px}
+}
 </style>
 </head>
 <body>
@@ -115,8 +141,6 @@ footer.site{margin-top:36px;border-top:1px solid var(--line);background:var(--su
       <a href="#about" data-open="about">About</a>
       <a href="#privacy" data-open="privacy">Privacy</a>
       <a href="#contact" data-open="contact">Contact</a>
-      <a class="wa" href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener">WhatsApp Channel</a>
-      <a class="yt" href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener">YouTube</a>
     </nav>
   </div>
 </header>
@@ -126,7 +150,7 @@ footer.site{margin-top:36px;border-top:1px solid var(--line);background:var(--su
     <div class="wrap hero-inner">
       <h1>Every free tool for your school, in one place.</h1>
       <p>Pick a tab below — only that category&rsquo;s tools will show. No sign-up, no charges, works on mobile.</p>
-      <div class="hero-meta"><span>14 free tools</span><span>Class 3–8 · English · Urdu · Maths</span><span>Rs 0</span></div>
+      <div class="hero-meta"><span>14 free tools</span><span>Class 3–8 · English · Urdu · Maths</span></div>
       <div class="hero-actions">
         <a class="wa-btn" href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Join WhatsApp Channel</a>
         <a class="yt-btn" href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>YouTube Channel</a>
@@ -141,7 +165,7 @@ footer.site{margin-top:36px;border-top:1px solid var(--line);background:var(--su
         <button class="tab" role="tab" id="tab-teachers" aria-controls="panel-teachers" aria-selected="false" data-tab="teachers">Teachers<small>9 tools</small></button>
         <button class="tab" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-tab="admin">Administration<small>2 tools</small></button>
       </div>
-      <label class="search-box">
+      <label class="search-box" id="searchBox" hidden>
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="search" type="search" placeholder="Search in this tab…" aria-label="Search tools in this tab" autocomplete="off">
       </label>
@@ -254,11 +278,7 @@ footer.site{margin-top:36px;border-top:1px solid var(--line);background:var(--su
 
     <div class="no-results" id="noResults"><p style="margin:0">No tool in this tab matches your search. Try a shorter word.</p></div>
 
-    <!-- AdSense slot: replace with AdSense unit code after approval -->
-    <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
-      <div class="ad-label">Advertisement</div>
-      <div class="ad-note">AdSense banner will appear here</div>
-    </div>
+    <!-- AdSense: add ad unit here after approval -->
 
     <div class="info">
       <details class="info-card" id="about">
@@ -345,6 +365,7 @@ footer.site{margin-top:36px;border-top:1px solid var(--line);background:var(--su
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
   var panels={students:document.getElementById('panel-students'),teachers:document.getElementById('panel-teachers'),admin:document.getElementById('panel-admin')};
   var search=document.getElementById('search');
+  var searchBox=document.getElementById('searchBox');
   var noResults=document.getElementById('noResults');
   var active='students';
 
@@ -363,6 +384,8 @@ footer.site{margin-top:36px;border-top:1px solid var(--line);background:var(--su
     active=name;
     tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-tab')===name?'true':'false');});
     Object.keys(panels).forEach(function(k){panels[k].hidden=k!==name;});
+    searchBox.hidden=name!=='teachers';
+    if(name!=='teachers')search.value='';
     applySearch();
     if(updateHash&&history.replaceState)history.replaceState(null,'','#'+name);
   }
