@@ -306,7 +306,7 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
 
     <!-- AdSense: add ad unit here after approval -->
 
-    <div class="info">
+    <div class="info" id="infoSections" hidden>
       <details class="info-card" id="about">
         <summary>About The Educational Helper</summary>
         <div class="info-body">
@@ -411,6 +411,7 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
     tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-tab')===name?'true':'false');});
     Object.keys(panels).forEach(function(k){panels[k].hidden=k!==name;});
     searchBox.hidden=name!=='teachers';
+    var info=document.getElementById('infoSections');if(info)info.hidden=true;
     if(name!=='teachers')search.value='';
     applySearch();
     if(updateHash&&history.replaceState)history.replaceState(null,'','#'+name);
@@ -424,13 +425,17 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
   });
   [].forEach.call(document.querySelectorAll('[data-open]'),function(a){
     a.addEventListener('click',function(){
-      var d=document.getElementById(a.getAttribute('data-open'));
-      if(d)d.open=true;
+      var info=document.getElementById('infoSections');
+      Object.keys(panels).forEach(function(k){panels[k].hidden=true;});
+      tabs.forEach(function(t){t.setAttribute('aria-selected','false');});
+      searchBox.hidden=true;
+      if(info){info.hidden=false;[].forEach.call(info.querySelectorAll('details'),function(d){d.open=d.id===a.getAttribute('data-open');d.style.display=d.id===a.getAttribute('data-open')?'':'none';});}
+      document.getElementById('tools').scrollIntoView();
     });
   });
   var hash=(location.hash||'').replace('#','');
   if(panels[hash])select(hash,false);
-  else if(['about','privacy','contact'].indexOf(hash)!==-1){var d=document.getElementById(hash);if(d)d.open=true;select('home',false);}
+  else if(['about','privacy','contact'].indexOf(hash)!==-1){select('home',false);var l=document.querySelector('[data-open="'+hash+'"]');if(l)l.click();}
   else select('home',false);
 })();
 </script>
