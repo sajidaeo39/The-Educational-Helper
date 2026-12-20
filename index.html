@@ -16,7 +16,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3{line-height:1.15;margin:0}
 a{color:var(--green2)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;box-sizing:border-box}body{overflow-x:hidden}[hidden]{display:none!important}
 header.site{background:var(--surface);border-bottom:1px solid var(--line)}
 .site-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
@@ -139,9 +139,9 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
     </a>
     <nav class="site-nav" aria-label="Site">
       <a href="#tools">Corners</a>
-      <a href="#about" data-open="about">About</a>
-      <a href="#privacy" data-open="privacy">Privacy</a>
-      <a href="#contact" data-open="contact">Contact</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
@@ -306,57 +306,6 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
 
     <!-- AdSense: add ad unit here after approval -->
 
-    <div class="info" id="infoSections" hidden>
-      <details class="info-card" id="about">
-        <summary>About The Educational Helper</summary>
-        <div class="info-body">
-          <p><strong>The Educational Helper</strong> is a free collection of online services for the teachers, students and education officers of Punjab government schools, created by <strong>M. Sajid (AEO)</strong> from real problems seen during school visits: preparing MCQ tests, shrinking PDFs for portal uploads, resizing photos and changing backgrounds, calculating NSB tax, and checking daily attendance.</p>
-          <ul>
-            <li><strong>For students:</strong> SLO-based MCQ practice (Class 3–8) and interactive science simulations.</li>
-            <li><strong>For teachers:</strong> 8 PDF &amp; image services that run in your browser, an image resizer &amp; background changer, and an NSB tax calculator.</li>
-            <li><strong>For administration:</strong> district-wise attendance and enrolment progress for Punjab.</li>
-          </ul>
-          <p>Everything is free, needs no account, and is designed for an ordinary smartphone. Video guides are on the YouTube channel <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener">The Educational Helper</a>, and new updates are posted on our <a href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener">WhatsApp Channel</a>.</p>
-        </div>
-      </details>
-
-      <details class="info-card" id="privacy">
-        <summary>Privacy Policy</summary>
-        <div class="info-body">
-          <p><em>Last updated: 20 December 2026.</em></p>
-          <h3>Information we collect</h3>
-          <p>This site needs no account and does not ask for your name, email, phone number or CNIC. We do not sell personal information.</p>
-          <ul>
-            <li><strong>Your files:</strong> PDF and image services run entirely in your browser. Files are processed on your device and are <strong>never uploaded</strong>.</li>
-            <li><strong>Dashboards:</strong> attendance and enrolment pages show aggregate school-level statistics, not personal data of individual students.</li>
-            <li><strong>Usage logs:</strong> our hosting provider may keep standard technical logs (browser type, pages visited) for security.</li>
-          </ul>
-          <h3>Cookies and advertising</h3>
-          <p>This site may show ads served by <strong>Google AdSense</strong>. Google and its partners use cookies, including the DoubleClick cookie, to serve ads based on visits to this and other sites. Opt out of personalised ads at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>; see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data</a>. Disabling cookies in your browser will not break the services.</p>
-          <h3>Children and external links</h3>
-          <p>Student services work without sign-up and we do not knowingly collect personal information from children. Cards link to the individual sites and our YouTube and WhatsApp channels, which have their own privacy practices.</p>
-          <p>If this policy changes, the updated version will appear here with a new date.</p>
-        </div>
-      </details>
-
-      <details class="info-card" id="contact">
-        <summary>Contact</summary>
-        <div class="info-body">
-          <p>Found a mistake, need help, or have an idea for something new? Follow the <strong>WhatsApp Channel</strong> for updates on new services, and reach <strong>M. Sajid (AEO)</strong> through the YouTube channel — comment on the relevant video or use the channel&rsquo;s About section.</p>
-          <div class="contact-actions">
-            <a class="wa-btn" href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp Channel</a>
-            <a class="yt-btn" href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>YouTube Channel</a>
-          </div>
-          <ul>
-            <li><strong>WhatsApp Channel:</strong> <a href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener">whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G</a></li>
-            <li><strong>YouTube:</strong> <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener">youtube.com/@SajidEducationalhelper</a></li>
-            <li><strong>Problems:</strong> mention the name, your phone model and what happened.</li>
-            <li><strong>Suggestions:</strong> describe the repetitive school task wasting your time — several services here started that way.</li>
-          </ul>
-          <p>Please do not send personal documents, student records or passwords in comments. Our services never ask for them.</p>
-        </div>
-      </details>
-    </div>
   </div>
 </main>
 
@@ -375,9 +324,9 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
       </div>
       <div class="col">
         <h3>Site</h3>
-        <a href="#about" data-open="about">About</a>
-        <a href="#privacy" data-open="privacy">Privacy Policy</a>
-        <a href="#contact" data-open="contact">Contact</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
         <a href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener">WhatsApp Channel</a>
         <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener">YouTube channel</a>
       </div>
