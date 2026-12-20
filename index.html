@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="The Educational Helper — free online tools for Punjab government school teachers and students: MCQ practice for Class 3–8, PDF & image tools, passport photo maker, NSB tax calculator, science simulations and school attendance dashboards." />
+<link rel="icon" href="data:," />
+<title>The Educational Helper — Free Tools for Teachers &amp; Students</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f7f5; --surface:#ffffff; --surface-2:#eaf2ee;
+    --ink:#14231d; --muted:#4c5f57; --line:#d7e2dc;
+    --green:#0b4f3a; --green-2:#0e6b4f; --green-ink:#ffffff;
+    --amber:#b45309; --amber-bg:#fdf3e3;
+    --chip:#e3efe9; --shadow:0 1px 2px rgba(11,79,58,.06),0 8px 24px -12px rgba(11,79,58,.18);
+    --ad-line:#b9c9c1; --ad-bg:#eef3f0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1512; --surface:#13201b; --surface-2:#1a2b24;
+      --ink:#e8f1ec; --muted:#a7bcb2; --line:#263a32;
+      --green:#2ea87e; --green-2:#37bd8e; --green-ink:#06231a;
+      --amber:#f0b26b; --amber-bg:#2b2113;
+      --chip:#1d332a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+      --ad-line:#335046; --ad-bg:#101d18;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Archivo","Public Sans",sans-serif; line-height:1.15; margin:0}
+  a{color:var(--green-2)}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 18px}
+
+  /* Header */
+  header.site{
+    position:sticky; top:0; z-index:20;
+    background:var(--surface); border-bottom:1px solid var(--line);
+  }
+  .site-bar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); min-height:44px}
+  .brand-mark{
+    width:42px; height:42px; border-radius:11px; flex:none;
+    background:var(--green); color:var(--green-ink);
+    display:grid; place-items:center;
+  }
+  .brand-name{font-family:"Archivo",sans-serif; font-weight:800; font-size:1.12rem; letter-spacing:-.01em}
+  .brand-sub{font-size:.78rem; color:var(--muted); margin-top:-2px}
+  nav.site-nav{margin-left:auto; display:flex; gap:2px; flex-wrap:wrap}
+  nav.site-nav a{
+    text-decoration:none; color:var(--muted); font-weight:600; font-size:.92rem;
+    padding:10px 11px; border-radius:9px; min-height:40px; display:inline-flex; align-items:center;
+  }
+  nav.site-nav a:hover{color:var(--ink); background:var(--surface-2)}
+  nav.site-nav a.yt{color:#c81e1e}
+  @media (prefers-color-scheme: dark){ nav.site-nav a.yt{color:#ff8a80} }
+  @media (max-width:560px){
+    nav.site-nav{margin-left:0}
+    nav.site-nav a{padding:8px 7px; font-size:.9rem}
+    .brand-name{font-size:1.05rem}
+  }
+
+  /* Hero */
+  .hero{background:var(--green); color:#fff}
+  @media (prefers-color-scheme: dark){ .hero{background:#0d3b2c; color:#eafaf2} }
+  .hero-inner{padding-top:44px; padding-bottom:40px} .hero-inner>*{max-width:760px}
+  .hero h1{font-size:clamp(1.9rem,5.2vw,3rem); font-weight:800; letter-spacing:-.02em}
+  .hero p.lead{font-size:clamp(1rem,2.6vw,1.18rem); opacity:.92; margin:16px 0 0; max-width:640px}
+  .hero-stats{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px}
+  .stat{
+    border:1px solid rgba(255,255,255,.35); border-radius:12px; padding:10px 16px;
+    font-size:.9rem; background:rgba(255,255,255,.08);
+  }
+  .stat b{display:block; font-family:"Archivo",sans-serif; font-size:1.25rem; line-height:1.2}
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; min-height:48px;
+    padding:12px 22px; border-radius:12px; font-weight:700; font-size:1rem;
+    text-decoration:none; border:1px solid transparent; cursor:pointer;
+    font-family:inherit; transition:background .15s ease, border-color .15s ease;
+  }
+  .btn-light{background:#fff; color:#0b4f3a}
+  .btn-light:hover{background:#e7f3ed}
+  .btn-outline{background:transparent; color:#fff; border-color:rgba(255,255,255,.55)}
+  .btn-outline:hover{border-color:#fff; background:rgba(255,255,255,.08)}
+  .btn-green{background:var(--green); color:var(--green-ink)}
+  .btn-green:hover{background:var(--green-2)}
+
+  /* Ad placeholder */
+  .ad-slot{
+    border:1.5px dashed var(--ad-line); background:var(--ad-bg);
+    border-radius:12px; text-align:center; color:var(--muted);
+    padding:18px 16px; margin:26px 0 0;
+  }
+  .ad-slot .ad-label{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700}
+  .ad-slot .ad-note{font-size:.86rem; margin-top:4px}
+
+  /* Search + filters */
+  .finder{padding-top:34px; padding-bottom:6px}
+  .finder h2{font-size:clamp(1.45rem,3.6vw,2rem); font-weight:800; letter-spacing:-.015em}
+  .finder .sub{color:var(--muted); margin:8px 0 0; max-width:680px}
+  .search-row{margin-top:20px}
+  .search-box{
+    display:flex; align-items:center; gap:10px; background:var(--surface);
+    border:1px solid var(--line); border-radius:14px; padding:0 16px; box-shadow:var(--shadow);
+  }
+  .search-box svg{flex:none; color:var(--muted)}
+  .search-box input{
+    flex:1; min-width:0; border:0; background:transparent; color:var(--ink);
+    font:inherit; font-size:1rem; min-height:52px; outline:none;
+  }
+  .search-box input::placeholder{color:var(--muted)}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .chip{
+    border:1px solid var(--line); background:var(--surface); color:var(--muted);
+    font:inherit; font-weight:600; font-size:.92rem; border-radius:999px;
+    padding:9px 17px; min-height:42px; cursor:pointer;
+  }
+  .chip:hover{color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:var(--green-ink)}
+  .result-count{color:var(--muted); font-size:.9rem; margin:14px 2px 0}
+
+  /* Tool groups + cards */
+  section.group{padding-top:30px; padding-bottom:4px}
+  .group-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:2px solid var(--green); padding-bottom:10px}
+  .group-head h2{font-size:1.5rem; font-weight:800; letter-spacing:-.01em}
+  .group-head p{margin:0; color:var(--muted); font-size:.95rem}
+  .grid{display:grid; grid-template-columns:1fr; gap:16px; margin-top:20px}
+  @media (min-width:680px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:1020px){ .grid{grid-template-columns:repeat(3,1fr)} }
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:20px; box-shadow:var(--shadow); display:flex; flex-direction:column;
+  }
+  .card-top{display:flex; align-items:flex-start; gap:13px}
+  .card-icon{
+    width:48px; height:48px; border-radius:13px; flex:none;
+    background:var(--chip); color:var(--green-2); display:grid; place-items:center;
+  }
+  .card h3{font-size:1.13rem; font-weight:700; letter-spacing:-.01em}
+  .card .tag{
+    display:inline-block; margin-top:5px; font-size:.74rem; font-weight:700;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--amber);
+    background:var(--amber-bg); padding:3px 9px; border-radius:999px;
+  }
+  .card p.desc{color:var(--muted); margin:13px 0 0; font-size:.96rem}
+  .card details{margin-top:14px; border-top:1px solid var(--line); padding-top:6px}
+  .card summary{
+    cursor:pointer; font-weight:700; font-size:.92rem; color:var(--green-2);
+    min-height:40px; display:flex; align-items:center; padding:6px 0;
+  }
+  .card details ol{margin:4px 0 8px; padding-left:20px; color:var(--muted); font-size:.92rem}
+  .card details ol li{margin:5px 0}
+  .card details p{color:var(--muted); font-size:.92rem; margin:6px 0 8px}
+  .card .open{
+    margin-top:auto; padding-top:16px;
+  }
+  .card .open a{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    min-height:48px; padding:12px 18px; border-radius:12px;
+    background:var(--green); color:var(--green-ink);
+    font-weight:700; text-decoration:none; font-size:.98rem;
+  }
+  .card .open a:hover{background:var(--green-2)}
+  .no-results{
+    display:none; text-align:center; color:var(--muted);
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:36px 20px; margin-top:24px;
+  }
+  .no-results.show{display:block}
+  .no-results button{
+    margin-top:14px; border:1px solid var(--line); background:var(--surface-2);
+    color:var(--ink); font:inherit; font-weight:700; border-radius:10px;
+    padding:10px 18px; min-height:44px; cursor:pointer;
+  }
+
+  /* Info sections */
+  section.info{padding-top:44px; padding-bottom:6px}
+  .info-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:26px 24px; box-shadow:var(--shadow);
+  }
+  .info-card h2{font-size:1.5rem; font-weight:800; letter-spacing:-.01em; margin-bottom:12px}
+  .info-card h3{font-size:1.05rem; font-weight:700; margin:22px 0 6px}
+  .info-card p, .info-card li{color:var(--muted)}
+  .info-card p{margin:10px 0}
+  .info-card ul{margin:8px 0; padding-left:20px}
+  .info-card li{margin:5px 0}
+  .info-card strong{color:var(--ink)}
+  .yt-card{
+    display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:22px 24px; box-shadow:var(--shadow); margin-top:16px;
+  }
+  .yt-icon{
+    width:54px; height:54px; border-radius:14px; flex:none;
+    background:#c81e1e; color:#fff; display:grid; place-items:center;
+  }
+  .yt-card h3{font-size:1.12rem; font-weight:700}
+  .yt-card p{margin:4px 0 0; color:var(--muted); font-size:.95rem}
+  .yt-card .btn{margin-left:auto; background:#c81e1e; color:#fff}
+  .yt-card .btn:hover{background:#a81616}
+  @media (max-width:560px){ .yt-card .btn{margin-left:0; width:100%; justify-content:center} }
+
+  footer.site{
+    margin-top:52px; border-top:1px solid var(--line); background:var(--surface);
+  }
+  .footer-inner{padding-top:30px; padding-bottom:38px; display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start}
+  .footer-inner .col{min-width:200px}
+  .footer-inner h3{font-size:.95rem; font-weight:700; margin-bottom:10px}
+  .footer-inner a{display:block; color:var(--muted); text-decoration:none; padding:6px 0; min-height:36px; font-size:.94rem}
+  .footer-inner a:hover{color:var(--ink)}
+  .footer-note{color:var(--muted); font-size:.9rem; max-width:340px; margin:6px 0 0}
+  .copyright{
+    border-top:1px solid var(--line); padding-top:16px; padding-bottom:20px;
+    color:var(--muted); font-size:.88rem; display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between;
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-bar">
+    <a class="brand" href="#top" aria-label="The Educational Helper — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">The Educational Helper</span>
+        <span class="brand-sub" style="display:block">Free tools for Punjab schools</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="#tools">Tools</a>
+      <a href="#about">About</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#contact">Contact</a>
+      <a class="yt" href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <h1>Every free tool for your school, in one place.</h1>
+      <p class="lead">MCQ practice for Class 3–8, PDF and photo tools that run in your browser, an NSB tax calculator, interactive science lessons, and live attendance dashboards — built for the teachers and students of Punjab government schools. No sign-up, no charges.</p>
+      <div class="hero-stats">
+        <span class="stat"><b>9</b> free tools &amp; dashboards</span>
+        <span class="stat"><b>Class 3–8</b> English · Urdu · Maths</span>
+        <span class="stat"><b>Rs 0</b> no account needed</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="#tools">Browse all tools</a>
+        <a class="btn btn-outline" href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.5v-7L15.7 12Z"/></svg>
+          Watch on YouTube
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- AdSense slot: replace this placeholder with the AdSense unit code after approval -->
+    <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-note">AdSense banner will appear here (responsive leaderboard)</div>
+    </div>
+  </div>
+
+  <section class="finder wrap" id="tools">
+    <h2>Find your tool</h2>
+    <p class="sub">Search by name or task — try “passport”, “tax” or “attendance” — or filter by who the tool is for. Every tool opens in a new tab and works on a mobile phone.</p>
+    <div class="search-row">
+      <label class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search" type="search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </label>
+    </div>
+    <div class="chips" role="group" aria-label="Filter by audience">
+      <button class="chip" data-filter="all" aria-pressed="true">All tools</button>
+      <button class="chip" data-filter="students" aria-pressed="false">For Students</button>
+      <button class="chip" data-filter="teachers" aria-pressed="false">For Teachers</button>
+      <button class="chip" data-filter="admin" aria-pressed="false">School Administration</button>
+    </div>
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <div class="no-results" id="noResults">
+      <p style="margin:0">No tool matches your search. Try a shorter word, or see the full list.</p>
+      <button id="clearSearch" type="button">Show all tools</button>
+    </div>
+  </section>
+
+  <!-- FOR STUDENTS -->
+  <section class="group wrap" data-group="students">
+    <div class="group-head">
+      <h2>For Students</h2>
+      <p>Practice tests and interactive science lessons</p>
+    </div>
+    <div class="grid">
+
+      <article class="card" data-group="students" data-search="mcq portal test practice class 3 4 5 6 7 8 english urdu mathematics slo bank pectaa exam quiz">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <div><h3>Student MCQ Portal</h3><span class="tag">Class 3–8 · Tests</span></div>
+        </div>
+        <p class="desc">The PECTAA Smart Practice Portal. Practise English, Urdu and Mathematics MCQs for Class 3 to 8, organised by SLO (Student Learning Outcome) so revision follows exactly what the syllabus asks. Teachers can build class tests from the SLO bank; students can take a class test or an AEO test and see their result straight away.</p>
+        <details>
+          <summary>How to use it</summary>
+          <ol>
+            <li>Choose your class and subject — English, Urdu or Mathematics.</li>
+            <li>Pick a chapter or SLO to practise, or start a full class test.</li>
+            <li>Answer each MCQ and submit to see your score and correct answers.</li>
+            <li>Note the SLOs you missed and practise those again before the exam.</li>
+          </ol>
+          <p>Tip for teachers: use the SLO Bank to assemble a test paper in minutes instead of typing questions by hand.</p>
+        </details>
+        <div class="open"><a href="https://sajidaeo39.github.io/Student-MCQ-Portal/" target="_blank" rel="noopener">Open MCQ Portal <span aria-hidden="true">↗</span></a></div>
+      </article>
+
+      <article class="card" data-group="students" data-search="photosynthesis virtual lab science biology plant leaf sunlight urdu simulation experiment">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-9 3-.6 6 0 8 0 0 2-.4 5-1 8-1.2 5-4.5 8-8 8Z"/><path d="M4 21c4-6 8-10 12-12"/></svg></span>
+          <div><h3>Photosynthesis Virtual Lab</h3><span class="tag">Science · Urdu</span></div>
+        </div>
+        <p class="desc">An interactive Urdu science lab where students change sunlight, water and carbon dioxide and watch how a plant makes its food. Ideal for schools without a science lab: the whole class can run the experiment on one phone or a classroom screen and discuss what changed and why.</p>
+        <details>
+          <summary>How to use it</summary>
+          <ol>
+            <li>Open the lab and read the short introduction in Urdu.</li>
+            <li>Move one slider at a time — light, water or CO₂ — and observe the plant.</li>
+            <li>Record what happens to the rate of photosynthesis each time.</li>
+            <li>Answer the questions at the end to check your understanding.</li>
+          </ol>
+          <p>Tip for teachers: ask students to predict the result before moving each slider; prediction makes the observation stick.</p>
+        </details>
+        <div class="open"><a href="https://sajidaeo39.github.io/photosynthesis-virtual-lab/" target="_blank" rel="noopener">Open Virtual Lab <span aria-hidden="true">↗</span></a></div>
+      </article>
+
+      <article class="card" data-group="students" data-search="clouds rain simulation weather water cycle evaporation condensation science geography">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.6A5 5 0 0 0 18 6.3 7 7 0 1 0 4 15.9"/><path d="M8 19v2M12 18v2M16 19v2"/></svg></span>
+          <div><h3>Clouds &amp; Rain Simulation</h3><span class="tag">Science · Weather</span></div>
+        </div>
+        <p class="desc">See how clouds form and why rain falls. Adjust temperature and humidity with simple sliders and watch evaporation, condensation and rainfall happen step by step, then test yourself with the built-in quiz. A clear visual companion for the water-cycle chapter in general science.</p>
+        <details>
+          <summary>How to use it</summary>
+          <ol>
+            <li>Start the simulation and watch water evaporate from the surface.</li>
+            <li>Raise the humidity and lower the temperature to form clouds.</li>
+            <li>Keep adjusting until the cloud is heavy enough to rain.</li>
+            <li>Take the short quiz to confirm the key ideas.</li>
+          </ol>
+          <p>Tip: connect each stage to your own weather — fog on a winter morning is condensation happening around you.</p>
+        </details>
+        <div class="open"><a href="https://sajidaeo39.github.io/clouds-rain-simulation/" target="_blank" rel="noopener">Open Simulation <span aria-hidden="true">↗</span></a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- FOR TEACHERS -->
+  <section class="group wrap" data-group="teachers">
+    <div class="group-head">
+      <h2>For Teachers</h2>
+      <p>Everyday document, photo and budget tools</p>
+    </div>
+    <div class="grid">
+
+      <article class="card" data-group="teachers" data-search="pdf image tools merge compress split rotate delete pages jpg to pdf pdf to jpg resize photo document">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h2"/></svg></span>
+          <div><h3>PDF &amp; Image Tools</h3><span class="tag">8 tools · No uploads</span></div>
+        </div>
+        <p class="desc">Eight document tools in one place: merge PDFs (with compression to 1 MB or less where possible — handy for portal uploads), compress, split, delete or rotate pages, JPG to PDF, PDF to JPG, and image resize &amp; compress. Everything runs inside your browser, so your files are never uploaded to any server.</p>
+        <details>
+          <summary>How to use it</summary>
+          <ol>
+            <li>Pick the tool you need, for example Merge PDF.</li>
+            <li>Select files from your phone or computer — they stay on your device.</li>
+            <li>Choose options such as the 1 MB size target, then process.</li>
+            <li>Download the finished file and upload it wherever it is required.</li>
+          </ol>
+          <p>Because processing is local, these tools also work well on slow connections and keep student documents private.</p>
+        </details>
+        <div class="open"><a href="https://sajidaeo39.github.io/PDF-Image-Tools/" target="_blank" rel="noopener">Open PDF &amp; Image Tools <span aria-hidden="true">↗</span></a></div>
+      </article>
+
+      <article class="card" data-group="teachers" data-search="passport photo tool pic id card picture print size background admission form">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M5 21c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span>
+          <div><h3>Passport Photo Tool</h3><span class="tag">Photo · Print-ready</span></div>
+        </div>
+        <p class="desc">Turn an ordinary phone photo into a proper passport-size picture for admission forms, board registration, service records and ID cards. Crop to the correct size, set a clean background and download a print-ready sheet — no studio visit and no charge per copy.</p>
+        <details>
+          <summary>How to use it</summary>
+          <ol>
+            <li>Take a clear front-facing photo against a plain wall in good light.</li>
+            <li>Upload it to the tool and position the face inside the guide frame.</li>
+            <li>Choose the background colour your form requires.</li>
+            <li>Download the sheet and print it at any photo shop or school printer.</li>
+          </ol>
+          <p>Tip: keep shoulders visible and avoid shadows on the face; the tool handles the sizing for you.</p>
+        </details>
+        <div class="open"><a href="https://sajidaeo39.github.io/Pic-Tool/" target="_blank" rel="noopener">Open Passport Photo Tool <span aria-hidden="true">↗</span></a></div>
+      </article>
+
+      <article class="card" data-group="teachers" data-search="nsb tax calculator non salary budget income tax sales tax service tax deduction bill voucher head teacher">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span>
+          <div><h3>NSB Tax Calculator</h3><span class="tag">Budget · Tax Year 2027</span></div>
+        </div>
+        <p class="desc">Work out tax deductions on Non-Salary Budget (NSB) purchases without manual arithmetic. Enter the bill amount and the calculator applies the NSB practice rates — income tax, sales tax and service tax — showing the deduction and the net payable amount, with an Excel export for your record file.</p>
+        <details>
+          <summary>How to use it</summary>
+          <ol>
+            <li>Enter the total bill amount from the vendor's invoice.</li>
+            <li>Select the purchase or service type so the right taxes apply.</li>
+            <li>Check the deduction breakdown and net amount payable.</li>
+            <li>Export the summary to Excel and attach it to the voucher.</li>
+          </ol>
+          <p>Note: the calculator follows standard NSB deduction practice; statutory FBR rates can vary by vendor type, so confirm unusual cases with your accounts office.</p>
+        </details>
+        <div class="open"><a href="https://sajidaeo39.github.io/NSB-Tax-Calculator/" target="_blank" rel="noopener">Open Tax Calculator <span aria-hidden="true">↗</span></a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- AdSense slot: replace this placeholder with the AdSense unit code after approval -->
+    <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-note">AdSense in-feed unit will appear here</div>
+    </div>
+  </div>
+
+  <!-- SCHOOL ADMINISTRATION -->
+  <section class="group wrap" data-group="admin">
+    <div class="group-head">
+      <h2>School Administration</h2>
+      <p>Live attendance and enrolment dashboards</p>
+    </div>
+    <div class="grid">
+
+      <article class="card" data-group="admin" data-search="okara daily live attendance dashboard schools teachers students present absent sis">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></span>
+          <div><h3>Okara Daily Live Attendance</h3><span class="tag">District Okara · Live</span></div>
+        </div>
+        <p class="desc">Today's attendance picture for government schools across District Okara — over a thousand schools with student and teacher presence updated from the School Information System. Head teachers and monitoring officers can spot schools with low attendance the same morning instead of waiting for a compiled report.</p>
+        <details>
+          <summary>How to use it</summary>
+          <ol>
+            <li>Open the dashboard to see district totals for today.</li>
+            <li>Search your school by name or EMIS code.</li>
+            <li>Compare present and absent counts for students and teachers.</li>
+            <li>Follow up with schools showing unusually low attendance.</li>
+          </ol>
+          <p>Figures refresh from SIS data during the day, so a morning check and an afternoon check may differ as schools mark attendance.</p>
+        </details>
+        <div class="open"><a href="https://sajidaeo39.github.io/Okara-Daily-Live-Attendance/" target="_blank" rel="noopener">Open Okara Attendance <span aria-hidden="true">↗</span></a></div>
+      </article>
+
+      <article class="card" data-group="admin" data-search="district wise daily attendance report punjab 40 districts students teachers dashboard">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+          <div><h3>District-Wise Daily Attendance</h3><span class="tag">Punjab · 40 districts</span></div>
+        </div>
+        <p class="desc">A province-wide view of daily attendance for all 40 districts of Punjab: total students, present and absent counts, and attendance percentage for each district in one table. Useful for comparing districts, preparing briefings, and seeing whether a dip is local or province-wide.</p>
+        <details>
+          <summary>How to use it</summary>
+          <ol>
+            <li>Check the province totals at the top of the page.</li>
+            <li>Find your district in the table to see its own figures.</li>
+            <li>Compare the attendance percentage with neighbouring districts.</li>
+            <li>Use the numbers in daily reports and review meetings.</li>
+          </ol>
+          <p>Each district row shows that district's own enrolment and attendance, refreshed with the latest SIS data.</p>
+        </details>
+        <div class="open"><a href="https://sajidaeo39.github.io/District-Wise-Daily-Attendance-Report-/" target="_blank" rel="noopener">Open District Attendance <span aria-hidden="true">↗</span></a></div>
+      </article>
+
+      <article class="card" data-group="admin" data-search="district enrollment progress enrolment target admission campaign punjab districts achievement">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+          <div><h3>District Enrollment Progress</h3><span class="tag">Punjab · Enrolment</span></div>
+        </div>
+        <p class="desc">Track the enrolment campaign district by district: current enrolment, target and percentage achieved for every district in Punjab. Education officers can see at a glance which districts are ahead, which need support, and how the province as a whole is progressing toward its target.</p>
+        <details>
+          <summary>How to use it</summary>
+          <ol>
+            <li>See the overall provincial progress at the top.</li>
+            <li>Locate your district to check its achievement percentage.</li>
+            <li>Compare with other districts to judge relative performance.</li>
+            <li>Plan enrolment drives where the remaining gap is largest.</li>
+          </ol>
+          <p>Data is refreshed regularly during the enrolment campaign, so progress moves as new admissions are entered.</p>
+        </details>
+        <div class="open"><a href="https://sajidaeo39.github.io/District-Enrollment-Progress/" target="_blank" rel="noopener">Open Enrollment Progress <span aria-hidden="true">↗</span></a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="info wrap" id="about">
+    <div class="info-card">
+      <h2>About The Educational Helper</h2>
+      <p><strong>The Educational Helper</strong> is a free collection of online tools made for the teachers, students and education officers of Punjab government schools. It began with a simple observation: the same small tasks — preparing an MCQ test, shrinking a PDF for a portal upload, making a passport photo, calculating tax on an NSB bill, checking today's attendance — were eating up teachers' time every single week. Each tool on this page removes one of those frictions.</p>
+      <p>The tools are created and maintained by <strong>M. Sajid (AEO)</strong>, who works with government schools on the ground and builds these utilities from real problems seen during school visits. That is why the MCQ Portal follows the PECTAA SLO framework for Class 3–8, why the PDF merger targets the 1 MB upload limit teachers actually face, and why the dashboards show attendance the way a monitoring officer needs it in the morning.</p>
+      <h3>What you will find here</h3>
+      <ul>
+        <li><strong>For students:</strong> SLO-based MCQ practice in English, Urdu and Mathematics, plus interactive science simulations in Urdu and English.</li>
+        <li><strong>For teachers:</strong> PDF and image tools that run entirely in the browser, a passport photo maker, and an NSB tax calculator with Excel export.</li>
+        <li><strong>For administration:</strong> live daily attendance for District Okara, district-wise attendance for all of Punjab, and enrolment progress tracking.</li>
+      </ul>
+      <h3>Our principles</h3>
+      <ul>
+        <li><strong>Free and open:</strong> no accounts, no subscriptions, no locked features.</li>
+        <li><strong>Mobile-first:</strong> every tool is designed to work on an ordinary smartphone, because that is what most teachers carry.</li>
+        <li><strong>Private by design:</strong> document and photo tools process files on your own device; nothing is uploaded.</li>
+        <li><strong>Practical over pretty:</strong> if a feature does not save a teacher time, it does not ship.</li>
+      </ul>
+      <p>Video guides for these tools, along with teaching tips and education updates, are published on the YouTube channel <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener">The Educational Helper</a>. New tools are added as new needs appear in schools — suggestions from teachers are always welcome through the channel.</p>
+    </div>
+
+    <div class="yt-card">
+      <span class="yt-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.5v-7L15.7 12Z"/></svg>
+      </span>
+      <div>
+        <h3>Learn with video guides</h3>
+        <p>Step-by-step tutorials for every tool, in simple language, on the YouTube channel.</p>
+      </div>
+      <a class="btn" href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener">Subscribe on YouTube</a>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="info wrap" id="privacy">
+    <div class="info-card">
+      <h2>Privacy Policy</h2>
+      <p><em>Last updated: 20 December 2026.</em> This policy explains what information The Educational Helper collects when you use this website and its linked tools, and how that information is handled.</p>
+
+      <h3>Information we collect</h3>
+      <p>This website does not require an account and does not ask for your name, email address, phone number or CNIC. We do not sell or rent personal information to anyone.</p>
+      <ul>
+        <li><strong>Files you process:</strong> the PDF &amp; Image Tools and the Passport Photo Tool run entirely inside your web browser. Your documents and photos are processed on your own device and are <strong>never uploaded</strong> to our servers.</li>
+        <li><strong>Dashboard data:</strong> the attendance and enrolment dashboards display aggregate school-level statistics from official education data sources. They do not publish personal information about individual students.</li>
+        <li><strong>Basic usage data:</strong> like most websites, our hosting provider may record standard technical logs (such as browser type and pages visited) for security and reliability.</li>
+      </ul>
+
+      <h3>Cookies and advertising</h3>
+      <p>This site may display advertisements served by <strong>Google AdSense</strong>. Google and its partners use cookies, including the DoubleClick cookie, to serve ads based on your visits to this and other websites. You can opt out of personalised advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, and you can learn how Google uses data from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>. Third-party vendors may also use cookies to measure ad performance. You can disable cookies in your browser settings; the tools on this site will continue to work.</p>
+
+      <h3>Children's privacy</h3>
+      <p>Some tools here are designed for school students under teacher or parent supervision. We do not knowingly collect personal information from children. The MCQ Portal and science simulations work without any sign-up or personal details.</p>
+
+      <h3>External links</h3>
+      <p>Tool cards on this page link to the individual tool websites, and this page links to our YouTube channel. Those sites have their own privacy practices; we encourage you to review them. We are not responsible for the content or privacy practices of external sites.</p>
+
+      <h3>Changes to this policy</h3>
+      <p>If this policy changes — for example when advertising is enabled — the updated version will be published on this page with a new “last updated” date.</p>
+
+      <h3>Contact about privacy</h3>
+      <p>Questions about this policy can be sent through the contact options below.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="info wrap" id="contact">
+    <div class="info-card">
+      <h2>Contact</h2>
+      <p>Found a mistake in a tool, have an idea for a new one, or need help using something on this page? The fastest way to reach <strong>M. Sajid (AEO)</strong> and The Educational Helper team is through the YouTube channel — leave a comment on the relevant tool's video, or use the channel's About section for business enquiries.</p>
+      <ul>
+        <li><strong>YouTube:</strong> <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener">youtube.com/@SajidEducationalhelper</a> — video guides, comments and channel contact.</li>
+        <li><strong>Tool problems:</strong> mention the tool name, your phone model and what happened, so the issue can be reproduced and fixed quickly.</li>
+        <li><strong>Suggestions:</strong> if a repetitive school task is wasting your time, describe it — several tools here started exactly that way.</li>
+      </ul>
+      <p>Please do not send personal documents, student records or passwords through comments. The tools on this site never ask for them.</p>
+    </div>
+
+    <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-note">AdSense unit will appear here</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="col">
+        <h3>The Educational Helper</h3>
+        <p class="footer-note">Free tools for Punjab government school teachers, students and education officers — by M. Sajid (AEO).</p>
+      </div>
+      <div class="col">
+        <h3>Popular tools</h3>
+        <a href="https://sajidaeo39.github.io/Student-MCQ-Portal/" target="_blank" rel="noopener">Student MCQ Portal</a>
+        <a href="https://sajidaeo39.github.io/PDF-Image-Tools/" target="_blank" rel="noopener">PDF &amp; Image Tools</a>
+        <a href="https://sajidaeo39.github.io/Pic-Tool/" target="_blank" rel="noopener">Passport Photo Tool</a>
+        <a href="https://sajidaeo39.github.io/NSB-Tax-Calculator/" target="_blank" rel="noopener">NSB Tax Calculator</a>
+      </div>
+      <div class="col">
+        <h3>Site</h3>
+        <a href="#tools">All tools</a>
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener">YouTube channel</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 The Educational Helper · M. Sajid (AEO)</span>
+      <span>Made for the teachers and students of Punjab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var search = document.getElementById('search');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('section.group'));
+  var count = document.getElementById('resultCount');
+  var noResults = document.getElementById('noResults');
+  var activeFilter = 'all';
+
+  function apply(){
+    var q = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var inGroup = activeFilter === 'all' || card.getAttribute('data-group') === activeFilter;
+      var hay = (card.getAttribute('data-search') + ' ' + card.textContent).toLowerCase();
+      var matches = !q || hay.indexOf(q) !== -1;
+      var show = inGroup && matches;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    groups.forEach(function(group){
+      var any = Array.prototype.some.call(group.querySelectorAll('.card'), function(c){
+        return c.style.display !== 'none';
+      });
+      group.style.display = any ? '' : 'none';
+    });
+    count.textContent = visible === cards.length
+      ? 'Showing all ' + cards.length + ' tools'
+      : 'Showing ' + visible + ' of ' + cards.length + ' tools';
+    noResults.classList.toggle('show', visible === 0);
+  }
+
+  search.addEventListener('input', apply);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeFilter = chip.getAttribute('data-filter');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  document.getElementById('clearSearch').addEventListener('click', function(){
+    search.value = '';
+    activeFilter = 'all';
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
+    apply();
+    search.focus();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sajidaeo39.github.io/The-Educational-Helper/sitemap.xml
