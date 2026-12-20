@@ -41,7 +41,7 @@ h3{color:#087e8b;margin:18px 0 6px}ul,ol{margin:6px 0;padding-left:22px}li{margi
 <button id="make">Make Lesson Plan</button>
 </section>
 <section class="panel" id="plan"></section>
-<button class="secondary no-print" id="printBtn" style="display:none">Print / Download PDF</button>
+<button class="secondary no-print" id="printBtn" style="display:none">Download Lesson Plan PDF</button>
 <p class="no-print" style="text-align:center"><a href="./">← The Educational Helper</a> · <a href="https://sajidaeo39.github.io/Student-MCQ-Portal/" target="_blank" rel="noopener">Student MCQ Portal</a></p>
 </div>
 <script>
@@ -117,5 +117,35 @@ $('make').onclick=()=>{
  $('plan').style.display='block';$('printBtn').style.display='block';
  $('plan').scrollIntoView({behavior:'smooth'});
 };
-$('printBtn').onclick=()=>window.print();
+function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
+$('printBtn').onclick=async()=>{
+ const btn=$('printBtn');btn.disabled=true;const old=btn.textContent;btn.textContent='Preparing PDF...';
+ try{
+  if(!window.html2canvas)await loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
+  if(!window.jspdf)await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
+  try{await document.fonts.ready;}catch(e){}
+  const plan=$('plan');
+  const wrap=document.createElement('div');
+  wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#17365d;font-family:Arial,sans-serif;padding:36px 40px;box-sizing:border-box';
+  wrap.innerHTML='<div style="text-align:center;border-bottom:3px solid #087e8b;padding-bottom:10px;margin-bottom:14px"><div style="font-size:24px;font-weight:800;color:#17365d">THE EDUCATIONAL HELPER</div><div style="letter-spacing:2px;color:#087e8b;font-weight:700;font-size:12px;margin-top:3px">LESSON PLAN</div></div>'+plan.innerHTML+'<div style="text-align:center;color:#5b7186;font-size:12px;margin-top:16px">The Educational Helper · Lesson Plan Maker</div>';
+  const st=document.createElement('style');
+  st.textContent='table{width:100%;border-collapse:collapse}th,td{border:1px solid #dce7ef;padding:8px;text-align:left;vertical-align:top;font-size:13px}th{background:#eef6fb}h2{text-align:center}h3{color:#087e8b}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta div{background:#f3f8fb;border:1px solid #dce7ef;border-radius:8px;padding:8px;font-size:13px}.urdu,[dir=rtl]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;line-height:2}';
+  wrap.appendChild(st);document.body.appendChild(wrap);
+  const pdf=new window.jspdf.jsPDF('p','mm','a4');
+  const pw=210,ph=297,pageCss=Math.floor(ph/pw*794),totalH=wrap.scrollHeight;
+  const rowTops=[...wrap.querySelectorAll('tr,h3')].map(el=>el.offsetTop);
+  let y=0,first=true;
+  while(y<totalH){
+   let end=Math.min(y+pageCss,totalH);
+   if(end<totalH){const cand=rowTops.filter(t=>t>y+pageCss*0.5&&t<=end);if(cand.length)end=cand[cand.length-1];}
+   const canvas=await html2canvas(wrap,{scale:1.6,useCORS:true,backgroundColor:'#ffffff',y:y,height:end-y,windowHeight:totalH});
+   if(!first){pdf.addPage();pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(23,54,93);pdf.text('THE EDUCATIONAL HELPER',pw/2,11,{align:'center'});pdf.setFontSize(7);pdf.setTextColor(8,126,139);pdf.text('LESSON PLAN',pw/2,15.5,{align:'center'});pdf.addImage(canvas.toDataURL('image/jpeg',0.8),'JPEG',0,19,pw,(end-y)*pw/794*(ph-19)/ph);}
+   else pdf.addImage(canvas.toDataURL('image/jpeg',0.8),'JPEG',0,0,pw,(end-y)*pw/794);
+   y=end;first=false;
+  }
+  wrap.remove();
+  pdf.save('Lesson-Plan-'+$('cls').value.replace(/\s+/g,'-')+'-'+$('sub').value+'-'+$('mon').value.replace(/[^A-Za-z]+/g,'-')+'.pdf');
+ }catch(e){window.print();}
+ finally{btn.disabled=false;btn.textContent=old;}
+};
 </script></body></html>
