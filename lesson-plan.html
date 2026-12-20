@@ -94,6 +94,24 @@ $('make').onclick=()=>{
  <tr><td><b>Assessment &amp; Closure</b></td><td>${t[4]} min</td><td>${txt(a.assess)} Summarise the main points and appreciate participation.</td></tr></table>
  <h3>Assessment</h3><p>${txt(a.assess)}</p>
  <h3>Homework</h3><p>${txt(a.home)}</p>
+ <h3>Teaching Observation — 7 Indicators Alignment</h3>
+ <table><tr><th style="width:6%">#</th><th style="width:34%">Indicator</th><th>How this lesson covers it</th></tr>
+ <tr><td>1</td><td><b>Lesson Planning</b></td><td>This approved, curriculum-aligned plan is available in class and followed stage by stage.</td></tr>
+ <tr><td>2</td><td><b>Learning Objectives Clarity</b></td><td>Teacher states the objectives at the start, writes them on the board, and refers back to them at closure.</td></tr>
+ <tr><td>3</td><td><b>Content Accuracy and Delivery</b></td><td>Content is correct, grade-level appropriate, and delivered with clear examples: ${sel.map(x=>txt(x.category||x.chapter)).join('; ')}.</td></tr>
+ <tr><td>4</td><td><b>Differentiated Instruction</b></td><td><b>Support:</b> guided examples, word bank / step cards and pair help for slow learners. <b>Core:</b> the main task for all students. <b>Challenge:</b> one extension question for fast learners.</td></tr>
+ <tr><td>5</td><td><b>Students' Engagement and Participation</b></td><td>Students ask questions and respond throughout: starter discussion, pair/group work, and hands-up checks after each stage.</td></tr>
+ <tr><td>6</td><td><b>Classroom and Time Management</b></td><td>Every stage is timed (${dur} minutes total); materials are ready before the lesson and transitions are quick.</td></tr>
+ <tr><td>7</td><td><b>Assessment and Response in Lesson</b></td><td>Teacher checks understanding during guided practice and at closure, and gives specific feedback to individual students.</td></tr></table>
+ <h3>Differentiated Tasks</h3>
+ <ul><li><b>Support group:</b> complete the task with the worked example / word bank in front of them.</li>
+ <li><b>Core group:</b> complete the main task independently.</li>
+ <li><b>Challenge group:</b> attempt the extension question and explain their method to the class.</li></ul>
+ <h3>Engagement Questions</h3>
+ <ol><li>What do you already know about ${txt(sel[0].chapter)}?</li>
+ <li>Can you give your own example?</li>
+ <li>How do you know your answer is correct?</li>
+ <li>What was the most important thing you learned today?</li></ol>
  <h3>Teacher Reflection</h3><p>What worked well? Which students need extra support? What will I change next time?</p>
  <p style="text-align:center;color:#5b7186;margin-top:18px">The Educational Helper · Lesson Plan Maker</p>`;
  $('plan').style.display='block';$('printBtn').style.display='block';
