@@ -160,7 +160,8 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
   <div class="wrap" id="tools">
     <div class="tabbar">
       <div class="tabs" role="tablist" aria-label="Corners">
-        <button class="tab" role="tab" id="tab-students" aria-controls="panel-students" aria-selected="true" data-tab="students">Student Corner<small>Tests &amp; lessons</small></button>
+        <button class="tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home">Home<small>Most used</small></button>
+        <button class="tab" role="tab" id="tab-students" aria-controls="panel-students" aria-selected="false" data-tab="students">Student Corner<small>Tests &amp; lessons</small></button>
         <button class="tab" role="tab" id="tab-teachers" aria-controls="panel-teachers" aria-selected="false" data-tab="teachers">Teacher Corner<small>SLOs, plans &amp; files</small></button>
         <button class="tab" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-tab="admin">Officers Corner<small>Dashboards</small></button>
       </div>
@@ -170,7 +171,7 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
       </label>
     </div>
 
-  <section class="wrap" id="mostUsed" style="padding-top:18px">
+  <section class="panel" role="tabpanel" id="panel-home" aria-labelledby="tab-home" style="padding-top:18px">
     <div class="panel-head"><h2>Most Used &amp; Recommended</h2><p>The services teachers and students use the most</p></div>
     <div class="grid">
       <article class="card"><div class="card-top"><div><h3>Student MCQ Portal</h3><span class="tag">Recommended · Class 1–8</span></div></div><p>Class 1–2 MCQs for practice. Classes 3–8 AEO Test for better preparation. Total 2,526 SLOs and 50,520 MCQs, with Urdu alongside Maths &amp; Science.</p><div class="open"><a href="https://sajidaeo39.github.io/Student-MCQ-Portal/" target="_blank" rel="noopener">Open MCQ Portal ↗</a></div></article>
@@ -387,11 +388,11 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
 <script>
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var panels={students:document.getElementById('panel-students'),teachers:document.getElementById('panel-teachers'),admin:document.getElementById('panel-admin')};
+  var panels={home:document.getElementById('panel-home'),students:document.getElementById('panel-students'),teachers:document.getElementById('panel-teachers'),admin:document.getElementById('panel-admin')};
   var search=document.getElementById('search');
   var searchBox=document.getElementById('searchBox');
   var noResults=document.getElementById('noResults');
-  var active='students';
+  var active='home';
 
   function applySearch(){
     var q=(search.value||'').trim().toLowerCase(),visible=0;
@@ -404,7 +405,7 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
     noResults.classList.toggle('show',visible===0);
   }
   function select(name,updateHash){
-    if(!panels[name])name='students';
+    if(!panels[name])name='home';
     active=name;
     tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-tab')===name?'true':'false');});
     Object.keys(panels).forEach(function(k){panels[k].hidden=k!==name;});
@@ -414,7 +415,7 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
     if(updateHash&&history.replaceState)history.replaceState(null,'','#'+name);
   }
   tabs.forEach(function(t){
-    t.addEventListener('click',function(){var mu=document.getElementById('mostUsed');if(mu)mu.style.display='none';select(t.getAttribute('data-tab'),true);document.getElementById('tools').scrollIntoView();});
+    t.addEventListener('click',function(){select(t.getAttribute('data-tab'),true);document.getElementById('tools').scrollIntoView();});
   });
   search.addEventListener('input',applySearch);
   [].forEach.call(document.querySelectorAll('[data-tab-link]'),function(a){
@@ -428,8 +429,8 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
   });
   var hash=(location.hash||'').replace('#','');
   if(panels[hash])select(hash,false);
-  else if(['about','privacy','contact'].indexOf(hash)!==-1){var d=document.getElementById(hash);if(d)d.open=true;select('students',false);}
-  else select('students',false);
+  else if(['about','privacy','contact'].indexOf(hash)!==-1){var d=document.getElementById(hash);if(d)d.open=true;select('home',false);}
+  else select('home',false);
 })();
 </script>
 </body>
