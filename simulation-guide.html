@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Make a Simulation — Step-by-Step Guide | The Educational Helper</title>
+<meta name="description" content="Complete step-by-step guide: from prompt to a live interactive science simulation on GitHub Pages, added to The Educational Helper.">
+<style>
+  *{box-sizing:border-box;font-family:system-ui,Arial,sans-serif}
+  body{margin:0;background:#eef6ff;color:#16324a;padding:16px;line-height:1.6}
+  main{max-width:860px;margin:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+  h1{font-size:26px;margin:4px 0}.sub{color:#4a6a82;margin:0 0 16px}
+  h2{font-size:20px;margin:26px 0 8px;color:#0b62b3}
+  pre{background:#0e1531;color:#dbe6ff;border-radius:12px;padding:14px;overflow-x:auto;font-size:14px;white-space:pre-wrap}
+  code{background:#e3eef8;border-radius:5px;padding:1px 6px;font-size:14px}
+  .step{background:#f4faff;border-radius:12px;padding:14px 18px;margin:12px 0}
+  .step b.n{display:inline-block;background:#0b62b3;color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;margin-right:8px}
+  a{color:#0b62b3;font-weight:600}
+  footer{color:#6a8499;font-size:13px;margin-top:22px}
+  @media(max-width:560px){h1{font-size:21px}main{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>How to Make a Simulation — Complete Step-by-Step Guide</h1>
+  <p class="sub">From the first prompt to a live simulation on this website. This is the exact process used for the Photosynthesis Virtual Lab, the Clouds &amp; Rain Simulation and the Solar System Simulation.</p>
+
+  <h2>Step 1 — Write a clear prompt</h2>
+  <div class="step"><p><b class="n">1</b> Tell the AI exactly what to build: the topic, what moves on screen, what the student can control, the language, and that it must be one single HTML file that works on mobile. Here is the actual prompt used for the Solar System simulation:</p>
+  <pre>Make an interactive Solar System simulation in a single HTML file, in the same style as my Photosynthesis Virtual Lab and Clouds &amp; Rain Simulation:
+- The Sun in the centre with all 8 planets (Mercury to Neptune) revolving around it in their orbits, each planet a different colour and size, Saturn with rings.
+- Clicking or tapping a planet shows its information below: name in English and Urdu, distance from the Sun, time for one revolution, and one interesting fact.
+- A speed slider to control how fast the planets move, a pause/play button, and buttons to show or hide planet names and orbit lines.
+- Labels and information in simple Roman Urdu, like the Clouds &amp; Rain Simulation, so students can read easily.
+- A small quiz at the end with 3 questions and instant right/wrong feedback.
+- Mobile friendly, no external files or libraries — everything inside one index.html.</pre></div>
+
+  <h2>Step 2 — Get the code and check it</h2>
+  <div class="step"><p><b class="n">2</b> The AI returns one file: <code>index.html</code>. Open it in your browser (double-click the file) and check: Does everything move? Do the buttons and sliders work? Does tapping a planet show the information? Is it readable on a phone screen? If anything is wrong, describe the problem in the next prompt and ask for the corrected full file.</p></div>
+
+  <h2>Step 3 — Create a GitHub repository</h2>
+  <div class="step"><p><b class="n">3</b> Sign in to GitHub and click <b>New repository</b>. Give it a short name with hyphens, for example <code>solar-system-simulation</code>, keep it <b>Public</b>, and click <b>Create repository</b>.</p></div>
+
+  <h2>Step 4 — Upload the file</h2>
+  <div class="step"><p><b class="n">4</b> In the new repository click <b>Add file → Upload files</b>, choose your <code>index.html</code>, then click <b>Commit changes</b>. The file name must be exactly <code>index.html</code> so it opens as the home page.</p></div>
+
+  <h2>Step 5 — Switch on GitHub Pages (make it live)</h2>
+  <div class="step"><p><b class="n">5</b> In the repository open <b>Settings → Pages</b>. Under <b>Branch</b> select <code>main</code> and folder <code>/ (root)</code>, then click <b>Save</b>. After one or two minutes your simulation is live at:</p>
+  <pre>https://sajidaeo39.github.io/solar-system-simulation/</pre>
+  <p>Open the link on your phone to confirm it works before sharing.</p></div>
+
+  <h2>Step 6 — Add it to The Educational Helper</h2>
+  <div class="step"><p><b class="n">6</b> Add a card for the simulation in the <b>Student Corner</b> of the hub site, next to the Photosynthesis and Clouds cards, linking to the live address. Push the updated hub page and open the hub to verify the new card appears and the link opens the simulation.</p></div>
+
+  <h2>Step 7 — Share it</h2>
+  <div class="step"><p><b class="n">7</b> Share the live link in your WhatsApp Channel with one line about what students can do in it, for example: “Tap any planet and see its distance from the Sun!”</p></div>
+
+  <h2>Our simulations</h2>
+  <ul>
+    <li><a href="https://sajidaeo39.github.io/photosynthesis-virtual-lab/">Photosynthesis Virtual Lab</a></li>
+    <li><a href="https://sajidaeo39.github.io/clouds-rain-simulation/">Clouds &amp; Rain Simulation</a></li>
+    <li><a href="https://sajidaeo39.github.io/solar-system-simulation/">Solar System Simulation</a></li>
+  </ul>
+  <p><a href="index.html">← Back to The Educational Helper</a></p>
+  <footer>The Educational Helper — Interactive Science Simulations</footer>
+</main>
+</body>
+</html>
