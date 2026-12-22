@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="The Educational Helper — free learning corner for Punjab schools: MCQ practice Class 1–8, SLO bank, lesson plans, PDF & image services, image resizer &amp; background changer, NSB tax calculator and attendance dashboards.">
-<link rel="icon" href="data:,">
-<title>The Educational Helper — Student, Teacher &amp; Dashboards</title>
+<meta name="description" content="Punjab Teachers &amp; Students Helper — free SLO bank, MCQ practice and AEO Test for Class 1–8, lesson plan maker, helpful PDF tools, forms and enrollment &amp; attendance dashboards for Punjab schools, teachers and students.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4f3a'/%3E%3Cpath d='M32 16 6 27l26 11 20-8.5V44h6V27z' fill='%23fff'/%3E%3Cpath d='M18 36v10c0 4 28 4 28 0V36l-14 6z' fill='%23f0b26b'/%3E%3C/svg%3E">
+<title>Punjab Teachers &amp; Students Helper — SLO, MCQ, Lesson Plan &amp; AEO Test</title>
 <style>
 :root{--bg:#f4f7f5;--surface:#fff;--surface2:#eaf2ee;--ink:#14231d;--muted:#4c5f57;--line:#d7e2dc;--green:#0b4f3a;--green2:#0e6b4f;--green-ink:#fff;--amber:#b45309;--amber-bg:#fdf3e3;--chip:#e3efe9;--shadow:0 1px 2px rgba(11,79,58,.06),0 8px 24px -12px rgba(11,79,58,.18)}
 @media(prefers-color-scheme:dark){:root{--bg:#0c1512;--surface:#13201b;--surface2:#1a2b24;--ink:#e8f1ec;--muted:#a7bcb2;--line:#263a32;--green:#2ea87e;--green2:#37bd8e;--green-ink:#06231a;--amber:#f0b26b;--amber-bg:#2b2113;--chip:#1d332a;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5)}}
@@ -50,7 +50,7 @@ nav.site-nav a.wa{color:#128c4a;font-weight:700}
 .contact-actions a.yt-btn:hover{background:#a81616}
 /* Tabs */
 .tabbar{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:14px;padding-bottom:10px}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:var(--shadow)}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:var(--shadow)}
 .tab{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.92rem;text-align:center;line-height:1.2;overflow-wrap:break-word;min-width:0;border-radius:10px;padding:11px 6px;min-height:48px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
 .tab small{font-weight:600;font-size:.72rem;opacity:.85}
 .tab:hover{color:var(--ink)}
@@ -118,7 +118,6 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
 .hero-actions a svg{flex:none;width:18px;height:18px}
 .tabbar{padding-top:10px;padding-bottom:8px}
 .tabs{grid-template-columns:1fr 1fr}
-.tab:last-child{grid-column:1/-1}
 .tab{min-height:46px;padding:8px 4px;font-size:.9rem}
 .tab small{font-size:.68rem}
 .panel-head{margin:4px 0 2px}
@@ -139,9 +138,9 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
 <body>
 <header class="site">
   <div class="wrap site-bar">
-    <a class="brand" href="#top" aria-label="The Educational Helper — home">
-      <span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span>
-      <span><span class="brand-name">The Educational Helper</span><span class="brand-sub">For Punjab schools — students, teachers &amp; officers</span></span>
+    <a class="brand" href="#top" aria-label="Punjab Teachers &amp; Students Helper — home">
+      <span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 12 4 24l28 12 22-9.4V44h6V24z" fill="currentColor"/><path d="M16 33v11c0 5 32 5 32 0V33L32 40z" fill="#f0b26b"/></svg></span>
+      <span><span class="brand-name">Punjab Teachers &amp; Students Helper</span><span class="brand-sub">SLO · MCQ · Lesson Plans for Punjab Schools</span></span>
     </a>
     <nav class="site-nav" aria-label="Site">
       <a href="#tools">Corners</a>
@@ -167,15 +166,16 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
   <div class="wrap" id="tools">
     <div class="tabbar">
       <div class="tabs" role="tablist" aria-label="Corners">
-        <button class="tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home">Home<small>Most used</small></button>
-        <button class="tab" role="tab" id="tab-students" aria-controls="panel-students" aria-selected="false" data-tab="students">Student Corner<small>Tests &amp; lessons</small></button>
-        <button class="tab" role="tab" id="tab-teachers" aria-controls="panel-teachers" aria-selected="false" data-tab="teachers">Teacher Corner<small>SLOs, plans &amp; files</small></button>
+        <button class="tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home">Home</button>
+        <button class="tab" role="tab" id="tab-students" aria-controls="panel-students" aria-selected="false" data-tab="students">Student Corner<small>Tests &amp; Simulations</small></button>
+        <button class="tab" role="tab" id="tab-teachers" aria-controls="panel-teachers" aria-selected="false" data-tab="teachers">Teacher Corner<small>Lesson Plan · SLO · NSB</small></button>
+        <button class="tab" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" data-tab="tools">Helpful Tools<small>PDF &amp; Image</small></button>
         <button class="tab" role="tab" id="tab-forms" aria-controls="panel-forms" aria-selected="false" data-tab="forms">Forms &amp; Documents<small>Word · Excel · PDF</small></button>
-        <button class="tab" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-tab="admin">Enrollment &amp; Attendance Dashboards<small>Live dashboards</small></button>
+        <button class="tab" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-tab="admin">Dashboards<small>Enrollment and Attendance — Overall Punjab</small></button>
       </div>
       <label class="search-box" id="searchBox" hidden>
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="search" type="search" placeholder="Search in Teacher Corner…" aria-label="Search in this corner" autocomplete="off">
+        <input id="search" type="search" placeholder="Search helpful tools…" aria-label="Search in this corner" autocomplete="off">
       </label>
     </div>
 
@@ -226,7 +226,7 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
 
     <!-- TEACHERS -->
     <section class="panel" role="tabpanel" id="panel-teachers" aria-labelledby="tab-teachers" hidden>
-      <div class="panel-head"><h2>Teacher Corner</h2><p>SLO bank, lesson plans, PDF &amp; image services and the NSB tax calculator — files stay on your device, nothing is uploaded</p></div>
+      <div class="panel-head"><h2>Teacher Corner</h2><p>Lesson plan maker, month-wise SLO bank, simulation guide and NSB tax calculator for Punjab school teachers</p></div>
       <div class="grid">
 <article class="card" data-search="lesson plan maker slo duration class subject month">
           <div class="card-top"><div><h3>Lesson Plan Maker</h3><span class="tag">New · SLO-based</span></div></div>
@@ -243,19 +243,23 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
           <p>The complete process, from the first prompt to a live simulation on this website — the same way our science simulations were made.</p>
           <div class="open"><a href="simulation-guide.html">Open Guide ↗</a></div>
         </article>
-<article class="card" data-search="passport photo pic id card print size background">
-          <div class="card-top"><span class="card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M5 21c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span>
-          <div><h3>Image Resizer &amp; Background Changer</h3><span class="tag">Photo · Print-ready</span></div></div>
-          <p>Make a passport-size photo from a phone picture — correct size, clean background, print-ready sheet.</p>
-          <div class="open"><a href="https://sajidaeo39.github.io/Pic-Tool/" target="_blank" rel="noopener">Open Image Resizer ↗</a></div>
-        </article>
 <article class="card" data-search="nsb tax calculator non salary budget income sales service deduction bill">
           <div class="card-top"><span class="card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span>
           <div><h3>NSB Tax Calculator</h3><span class="tag">Budget · Tax Year 2027</span></div></div>
           <p>Income, sales and service tax deductions on NSB bills, with net payable amount and Excel export.</p>
           <div class="open"><a href="https://sajidaeo39.github.io/NSB-Tax-Calculator/" target="_blank" rel="noopener">Open Tax Calculator ↗</a></div>
         </article>
-        
+      </div>
+    </section>
+    <section class="panel" role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" hidden>
+      <div class="panel-head"><h2>Helpful Tools</h2><p>Free PDF and image tools — files stay on your device, nothing is uploaded</p></div>
+      <div class="grid">
+<article class="card" data-search="passport photo pic id card print size background">
+          <div class="card-top"><span class="card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M5 21c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span>
+          <div><h3>Image Resizer &amp; Background Changer</h3><span class="tag">Photo · Print-ready</span></div></div>
+          <p>Make a passport-size photo from a phone picture — correct size, clean background, print-ready sheet.</p>
+          <div class="open"><a href="https://sajidaeo39.github.io/Pic-Tool/" target="_blank" rel="noopener">Open Image Resizer ↗</a></div>
+        </article>
 <article class="card" data-search="merge pdf combine join files 1 mb">
           <div class="card-top"><span class="card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg></span>
           <div><h3>Merge PDF</h3><span class="tag">PDF</span></div></div>
@@ -315,6 +319,7 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
     </section>
 
 
+
     <!-- FORMS & DOCUMENTS -->
     <section class="panel" role="tabpanel" id="panel-forms" aria-labelledby="tab-forms" hidden>
       <div class="panel-head"><h2>Forms &amp; Documents</h2><p>Official school forms, checklists and documents — download in Word or Excel for editing, or PDF for printing</p></div>
@@ -334,7 +339,7 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
 
     <!-- ADMINISTRATION -->
     <section class="panel" role="tabpanel" id="panel-admin" aria-labelledby="tab-admin" hidden>
-      <div class="panel-head"><h2>Enrollment &amp; Attendance Dashboards</h2><p>Live attendance and enrolment dashboards</p></div>
+      <div class="panel-head"><h2>Dashboards</h2><p>Enrollment and Attendance — Overall Punjab</p></div>
       <div class="grid">
         <article class="card" data-search="district wise daily attendance punjab districts students dashboard">
           <div class="card-top"><span class="card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
@@ -367,7 +372,7 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
   <div class="wrap">
     <div class="footer-inner">
       <div class="col">
-        <h3>The Educational Helper</h3>
+        <h3>Punjab Teachers &amp; Students Helper</h3>
         <p class="footer-note">Free services for Punjab government school teachers, students and education officers — by M. Sajid, an Assistant Education Officer from Tehsil Depalpur, District Okara.</p>
       </div>
       <div class="col">
@@ -375,7 +380,8 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
         <a href="#students" data-tab-link="students">For Students</a>
         <a href="#teachers" data-tab-link="teachers">For Teachers</a>
         <a href="#forms" data-tab-link="forms">Forms &amp; Documents</a>
-        <a href="#admin" data-tab-link="admin">School Administration</a>
+        <a href="#tools" data-tab-link="tools">Helpful Tools</a>
+        <a href="#admin" data-tab-link="admin">Dashboards</a>
       </div>
       <div class="col">
         <h3>Site</h3>
@@ -386,14 +392,14 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
         <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener">YouTube channel</a>
       </div>
     </div>
-    <div class="copyright"><span>© 2026 The Educational Helper</span></div>
+    <div class="copyright"><span>© 2026 Punjab Teachers &amp; Students Helper</span></div>
   </div>
 </footer>
 
 <script>
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var panels={home:document.getElementById('panel-home'),students:document.getElementById('panel-students'),teachers:document.getElementById('panel-teachers'),forms:document.getElementById('panel-forms'),admin:document.getElementById('panel-admin')};
+  var panels={home:document.getElementById('panel-home'),students:document.getElementById('panel-students'),teachers:document.getElementById('panel-teachers'),tools:document.getElementById('panel-tools'),forms:document.getElementById('panel-forms'),admin:document.getElementById('panel-admin')};
   var search=document.getElementById('search');
   var searchBox=document.getElementById('searchBox');
   var noResults=document.getElementById('noResults');
@@ -414,9 +420,9 @@ nav.site-nav a{padding:8px 7px;font-size:.88rem;min-height:38px}
     active=name;
     tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-tab')===name?'true':'false');});
     Object.keys(panels).forEach(function(k){panels[k].hidden=k!==name;});
-    searchBox.hidden=name!=='teachers';
+    searchBox.hidden=name!=='tools';
     var info=document.getElementById('infoSections');if(info)info.hidden=true;
-    if(name!=='teachers')search.value='';
+    if(name!=='tools')search.value='';
     applySearch();
     if(updateHash&&history.replaceState)history.replaceState(null,'','#'+name);
   }
