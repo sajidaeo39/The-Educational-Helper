@@ -2,8 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lesson Plan Maker — Sajid The Educational Helper</title>
 <meta name="description" content="Make a ready lesson plan from month-wise SLOs. Select class, subject, month, SLO and class duration.">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/fonts/jameel-noori-nastaleeq4.woff2">
 <style>
-@font-face{font-family:'Jameel Noori Nastaleeq';src:url('https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Jameel Noori Nastaleeq';src:url('https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/fonts/jameel-noori-nastaleeq4.woff2') format('woff2');font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:#f4f7f5;color:#0b4f3a}
 header{background:linear-gradient(135deg,#0b4f3a,#0e6b4f);color:#fff;text-align:center;padding:22px 14px}
 header h1{margin:0;font-size:clamp(22px,5vw,34px)}header p{margin:6px 0 0;opacity:.92}
@@ -30,25 +31,31 @@ h3{color:#0e6b4f;margin:18px 0 6px}ul,ol{margin:6px 0;padding-left:22px}li{margi
 #plan th,#plan td{text-align:right}
 #plan ul,#plan ol{padding-right:22px;padding-left:0}
 #plan .ltr{direction:ltr;text-align:left;font-family:system-ui,sans-serif;line-height:1.6}
+#plan:not(.en),#plan:not(.en) *{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1}
+#plan:not(.en) .ltr,#plan:not(.en) .ltr *{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important;line-height:1.6}
+#plan.en,#plan.en *{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important;line-height:1.6}
+#plan.en .urdu,#plan.en [dir=rtl]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1}
+.slo-list .urdu,.slo-list [dir=rtl]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1}
+@media print{#plan:not(.en),#plan:not(.en) *{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important}}
 @media print{header,.no-print{display:none!important}body{background:#fff}.panel{box-shadow:none;border:0}#plan{display:block!important}}
 </style></head><body>
-<header><h1>سبق منصوبہ ساز</h1><p class="urdu" dir="rtl" lang="ur">مہینے کے مطابق SLO منتخب کریں — آپ کا سبق منصوبہ تیار ہے</p></header>
+<header><h1>Lesson Plan Maker</h1><p>Select month-wise SLOs — your lesson plan is ready</p></header>
 <div class="wrap">
 <section class="panel no-print">
 <div class="grid">
-<div><label>جماعت (Class)</label><select id="cls"></select></div>
-<div><label>مضمون (Subject)</label><select id="sub"></select></div>
-<div><label>مہینہ (Month)</label><select id="mon"></select></div>
-<div><label>سبق کا دورانیہ (15 تا 45 منٹ)</label><select id="dur"><option value="15">15 منٹ</option><option value="20">20 منٹ</option><option value="25">25 منٹ</option><option value="30">30 منٹ</option><option value="35">35 منٹ</option><option value="40" selected>40 منٹ</option><option value="45">45 منٹ</option></select><input type="range" id="durRange" min="15" max="45" step="5" value="40" style="width:100%;margin-top:8px" aria-label="دورانیہ منٹ"></div>
-<div><label>استاد کا نام (اختیاری)</label><input id="teacher" placeholder="استاد کا نام"></div>
-<div><label>اسکول کا نام (اختیاری)</label><input id="school" placeholder="اسکول کا نام"></div>
+<div><label>Class</label><select id="cls"></select></div>
+<div><label>Subject</label><select id="sub"></select></div>
+<div><label>Month</label><select id="mon"></select></div>
+<div><label>Lesson Duration (15 to 45 minutes)</label><select id="dur"><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="25">25 minutes</option><option value="30">30 minutes</option><option value="35">35 minutes</option><option value="40" selected>40 minutes</option><option value="45">45 minutes</option></select><input type="range" id="durRange" min="15" max="45" step="5" value="40" style="width:100%;margin-top:8px" aria-label="Duration in minutes"></div>
+<div><label>Teacher Name (optional)</label><input id="teacher" placeholder="Teacher name"></div>
+<div><label>School Name (optional)</label><input id="school" placeholder="School name"></div>
 </div>
-<label style="margin-top:14px">اس مہینے کے SLOs — ایک یا زیادہ منتخب کریں</label>
+<label style="margin-top:14px">SLOs for this month — select one or more</label>
 <div class="slo-list" id="sloList"></div>
-<button id="make">سبق منصوبہ بنائیں</button>
+<button id="make">Make Lesson Plan</button>
 </section>
 <section class="panel" id="plan"></section>
-<button class="secondary no-print" id="printBtn" style="display:none">سبق منصوبہ PDF ڈاؤن لوڈ کریں</button>
+<button class="secondary no-print" id="printBtn" style="display:none">Download Lesson Plan PDF</button>
 <p class="no-print" style="text-align:center"><a href="./">← Sajid The Educational Helper</a> · <a href="https://sajidaeo39.github.io/Student-MCQ-Portal/" target="_blank" rel="noopener">Student MCQ Portal</a></p>
 </div>
 <script>
@@ -80,7 +87,7 @@ const UR2EN=[['سبق منصوبہ','Lesson Plan'],['جماعت:','Class:'],['م
 $('make').onclick=()=>{
  const rows=JSON.parse($('sloList').dataset.rows||'[]');
  const sel=[...$('sloList').querySelectorAll('input:checked')].map(c=>rows[+c.value]).filter(Boolean);
- if(!sel.length){alert('براہ کرم کم از کم ایک SLO منتخب کریں۔');return;}
+ if(!sel.length){alert('Please select at least one SLO.');return;}
  const dur=+$('dur').value, isEn=$('sub').value==='English', a=isEn?ACT_EN:(ACT[$('sub').value]||ACT.English);
  const t=[Math.max(3,Math.round(dur*.12)),Math.round(dur*.35),Math.round(dur*.25),Math.round(dur*.18)];
  t.push(Math.max(2,dur-t.reduce((x,y)=>x+y,0)));
@@ -125,24 +132,24 @@ $('make').onclick=()=>{
  <li>آپ کو کیسے معلوم کہ آپ کا جواب درست ہے؟</li>
  <li>آج آپ نے سب سے اہم چیز کیا سیکھی؟</li></ol>
  <h3>استاد کی عکاسی</h3><p>کیا اچھا رہا؟ کن طلبہ کو اضافی مدد چاہیے؟ اگلی بار میں کیا تبدیلی کروں گا؟</p>`;
- if(isEn){let h=$('plan').innerHTML;UR2EN.forEach(p=>{h=h.split(p[0]).join(p[1])});h=h.replace(/<span class="urdu urdu-block" dir="rtl" lang="ur">اردو ترجمہ \/ مفہوم:[^<]*<\/span>/g,'');$('plan').innerHTML=h;$('plan').dir='ltr';$('plan').style.direction='ltr';$('plan').style.textAlign='left';$('plan').style.fontFamily='system-ui,sans-serif';}else{$('plan').dir='rtl';$('plan').style.direction='rtl';$('plan').style.textAlign='right';$('plan').style.fontFamily="'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif";}
+ if(isEn){let h=$('plan').innerHTML;UR2EN.forEach(p=>{h=h.split(p[0]).join(p[1])});h=h.replace(/<span class="urdu urdu-block" dir="rtl" lang="ur">اردو ترجمہ \/ مفہوم:[^<]*<\/span>/g,'');$('plan').innerHTML=h;$('plan').classList.add('en');$('plan').dir='ltr';$('plan').style.direction='ltr';$('plan').style.textAlign='left';$('plan').style.fontFamily='system-ui,sans-serif';}else{$('plan').classList.remove('en');$('plan').dir='rtl';$('plan').style.direction='rtl';$('plan').style.textAlign='right';$('plan').style.fontFamily="'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif";}
  $('plan').style.display='block';$('printBtn').style.display='block';
  $('plan').scrollIntoView({behavior:'smooth'});
 };
 function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
 $('printBtn').onclick=async()=>{
- const btn=$('printBtn');btn.disabled=true;const old=btn.textContent;btn.textContent='PDF تیار ہو رہا ہے...';
+ const btn=$('printBtn');btn.disabled=true;const old=btn.textContent;btn.textContent='Preparing PDF...';
  try{
   if(!window.html2canvas)await loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
   if(!window.jspdf)await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
   try{await document.fonts.load('20px "Jameel Noori Nastaleeq"','اردو سبق');await document.fonts.ready;}catch(e){}
   const plan=$('plan');
   const wrap=document.createElement('div');
-  wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#0b4f3a;font-family:Arial,sans-serif;padding:36px 40px;box-sizing:border-box';
+  const isEnPdf=$('sub').value==='English';wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#0b4f3a;padding:36px 40px;box-sizing:border-box;direction:'+(isEnPdf?'ltr':'rtl')+';font-family:'+(isEnPdf?'system-ui,Arial,sans-serif':"'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif")+';line-height:'+(isEnPdf?'1.6':'2.1');
   const clone=plan.cloneNode(true);clone.querySelectorAll('.pdf-hide').forEach(el=>el.remove());
-  wrap.innerHTML='<div style="text-align:center;border-bottom:3px solid #0e6b4f;padding-bottom:10px;margin-bottom:14px"><div style="font-size:22px;font-weight:800;color:#0b4f3a">SAJID THE EDUCATIONAL HELPER</div><div style="letter-spacing:2px;color:#0e6b4f;font-weight:700;font-size:12px;margin-top:3px">سبق منصوبہ</div></div>'+clone.innerHTML;
+  wrap.innerHTML='<div style="text-align:center;border-bottom:3px solid #0e6b4f;padding-bottom:10px;margin-bottom:14px"><div style="font-size:22px;font-weight:800;color:#0b4f3a">SAJID THE EDUCATIONAL HELPER</div><div style="letter-spacing:2px;color:#0e6b4f;font-weight:700;font-size:12px;margin-top:3px">'+(isEnPdf?'LESSON PLAN':'سبق منصوبہ')+'</div></div>'+clone.innerHTML;
   const st=document.createElement('style');
-  st.textContent='table{width:100%;border-collapse:collapse}th,td{border:1px solid #dfe7e2;padding:8px;text-align:right;vertical-align:top;font-size:13px}th{background:#eaf2ee}h2{text-align:center}h3{color:#0e6b4f;text-align:right}body{direction:rtl}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:8px;padding:8px;font-size:13px}.urdu,[dir=rtl]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;line-height:2.1;direction:rtl;unicode-bidi:isolate}.urdu-block{display:block;text-align:right;direction:rtl}';
+  st.textContent=(isEnPdf?'*{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:left}ul,ol{padding-left:22px;padding-right:0}':'*{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:2.1}.ltr,.ltr *{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:right}ul,ol{padding-right:22px;padding-left:0}')+'table{width:100%;border-collapse:collapse}th,td{border:1px solid #dfe7e2;padding:8px;vertical-align:top;font-size:13px}th{background:#eaf2ee}h2{text-align:center}h3{color:#0e6b4f}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:8px;padding:8px;font-size:13px}.urdu,[dir=rtl]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:2.1;direction:rtl;unicode-bidi:isolate}.urdu-block{display:block;text-align:right;direction:rtl}';
   wrap.appendChild(st);document.body.appendChild(wrap);
   const pdf=new window.jspdf.jsPDF('p','mm','a4');
   const pw=210,ph=297,pageCss=Math.floor(ph/pw*794),totalH=wrap.scrollHeight;
