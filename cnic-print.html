@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNIC Print Tool — 8 CNIC Per Page | Sajid The Educational Helper</title>
+<meta name="description" content="Print 8 CNIC copies on one A4 page. Front side on page 1, back side on page 2. Free CNIC print tool for teachers and students.">
+<style>
+:root{--green:#0b4f3a;--green2:#0e6b4f;--amber:#f6b352;--ink:#14201b;--muted:#5b6b63;--line:#dfe7e2;--surface:#fff;--bg:#f4f7f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+header{background:var(--green);color:#fff;padding:22px 0}
+header h1{margin:0;font-size:1.5rem}
+header p{margin:6px 0 0;opacity:.92}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.card h2{margin:0 0 12px;font-size:1.05rem;color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+label{font-size:.88rem;font-weight:600;display:block;margin-bottom:5px}
+select,input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.upload{border:2px dashed var(--green2);border-radius:14px;padding:16px;text-align:center;background:#eef6f2}
+.upload input{display:none}
+.upload .btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:11px 18px;border-radius:10px;cursor:pointer}
+.upload p{margin:8px 0 0;color:var(--muted);font-size:.88rem}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center}
+.thumbs img{width:86px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.check{display:flex;gap:8px;align-items:center;font-size:.9rem;font-weight:600}
+.check input{width:18px;height:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions button{flex:1;min-width:180px;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;cursor:pointer}
+#printBtn{background:var(--green);color:#fff}
+#pdfBtn{background:var(--amber);color:#4a2f00}
+#clearBtn{background:#fff;border:1px solid var(--line);color:var(--ink);flex:0 1 140px}
+.note{color:var(--muted);font-size:.88rem;line-height:1.5}
+#preview{margin-top:16px}
+.sheet{background:#fff;border:1px solid var(--line);margin:0 auto 16px;position:relative;box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
+.sheet h3{position:absolute;top:-26px;left:0;margin:0;font-size:.85rem;color:var(--muted)}
+.slot{position:absolute;overflow:hidden}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot.empty{border:1px dashed #c4d2ca;background:#f7faf8}
+@media print{
+  body{background:#fff}
+  header,.card,.actions,.note,#previewTitle{display:none!important}
+  .wrap{padding:0;max-width:none}
+  #preview{margin:0}
+  .sheet{border:0;box-shadow:none;margin:0;page-break-after:always}
+  .sheet h3{display:none}
+  @page{margin:0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>CNIC Print Tool — 8 Copies Per Page</h1>
+<p>Front side page 1 par, back side page 2 par. Print karne se 8 copies ban jayengi.</p>
+</div></header>
+<div class="wrap">
+
+<div class="card">
+<h2>Step 1: CNIC ki photos upload karo</h2>
+<div class="grid">
+<div class="upload">
+<label class="btn" for="frontInput">Front Side Upload Karo</label>
+<input type="file" id="frontInput" accept="image/*" multiple>
+<p>Ek CNIC ki front photo, ya 8 alag CNICs ki front photos (max 8)</p>
+<div class="thumbs" id="frontThumbs"></div>
+</div>
+<div class="upload">
+<label class="btn" for="backInput">Back Side Upload Karo</label>
+<input type="file" id="backInput" accept="image/*" multiple>
+<p>Usi order mein back photos upload karo (max 8)</p>
+<div class="thumbs" id="backThumbs"></div>
+</div>
+</div>
+<p class="note">Agar sirf <b>1 front + 1 back</b> upload karo ge to usi CNIC ki <b>8 copies</b> ban jayengi. Agar 8 front + 8 back upload karo ge to 8 alag CNIC ek page par aayenge. Photos sirf aap ke browser mein rehti hain, kahin upload nahi hotin.</p>
+</div>
+
+<div class="card">
+<h2>Step 2: Setting</h2>
+<div class="settings">
+<div><label>Page Size</label>
+<select id="pageSize">
+<option value="a4" selected>A4 (210 × 297 mm)</option>
+<option value="letter">Letter (216 × 279 mm)</option>
+<option value="legal">Legal (216 × 356 mm)</option>
+</select></div>
+<div><label>CNIC Size</label>
+<select id="cardSize">
+<option value="standard" selected>Standard CNIC (85.6 × 54 mm)</option>
+<option value="large">Large (92 × 58 mm)</option>
+<option value="small">Small (80 × 50 mm)</option>
+</select></div>
+<div><label>Copies Per Page</label>
+<select id="copies">
+<option value="8" selected>8 copies (2 × 4)</option>
+<option value="6">6 copies (2 × 3)</option>
+<option value="4">4 copies (2 × 2)</option>
+<option value="2">2 copies (1 × 2)</option>
+</select></div>
+<div><label>Gap Between Cards (mm)</label>
+<input type="number" id="gap" value="4" min="0" max="15" step="1"></div>
+<div><label>Photo Fit</label>
+<select id="fit">
+<option value="cover" selected>Fill Card (crop edges)</option>
+<option value="contain">Full Photo (no crop)</option>
+</select></div>
+<label class="check"><input type="checkbox" id="cutLines" checked> Cut lines / border</label>
+<label class="check"><input type="checkbox" id="mirrorBack"> Back page mirror (duplex print ke liye)</label>
+</div>
+<div class="actions">
+<button id="printBtn">🖨 Print Karo (Front + Back)</button>
+<button id="pdfBtn">⬇ PDF Download Karo</button>
+<button id="clearBtn">Clear</button>
+</div>
+<p class="note"><b>Print setting:</b> Printer mein Paper Size = A4, Scale = <b>100% / Actual Size</b> rakho (Fit to Page na karo). Pehle page 1 (front) print karo, phir paper ulta kar ke page 2 (back) print karo. Agar printer duplex hai to "Flip on short edge" select karo aur upar Mirror option on kar do.</p>
+</div>
+
+<h2 id="previewTitle" style="color:var(--green)">Preview</h2>
+<div id="preview"></div>
+<p class="note" style="text-align:center">© 2026 Sajid The Educational Helper — Everything for your school, in one place.</p>
+</div>
+
+<script>
+const pages={a4:[210,297],letter:[216,279],legal:[216,356]};
+const cards={standard:[85.6,54],large:[92,58],small:[80,50]};
+let fronts=[],backs=[];
+const $=id=>document.getElementById(id);
+function readFiles(input,arr,thumbs){
+  const files=[...input.files].slice(0,8);
+  arr.length=0;thumbs.innerHTML='';
+  let done=0;
+  if(!files.length){render();return}
+  files.forEach((f,i)=>{
+    const r=new FileReader();
+    r.onload=e=>{arr[i]=e.target.result;
+      const img=document.createElement('img');img.src=e.target.result;thumbs.appendChild(img);
+      if(++done===files.length)render();};
+    r.readAsDataURL(f);
+  });
+}
+$('frontInput').addEventListener('change',e=>readFiles(e.target,fronts,$('frontThumbs')));
+$('backInput').addEventListener('change',e=>readFiles(e.target,backs,$('backThumbs')));
+['pageSize','cardSize','copies','gap','fit','cutLines','mirrorBack'].forEach(id=>$(id).addEventListener('change',render));
+$('gap').addEventListener('input',render);
+function pick(arr,i){return arr.length?arr[i%arr.length]:null}
+function layout(){
+  const [pw,ph]=pages[$('pageSize').value];
+  const [cw,ch]=cards[$('cardSize').value];
+  const n=parseInt($('copies').value);
+  const cols=n===2?1:2, rows=n/cols;
+  const gap=parseFloat($('gap').value)||0;
+  const totalW=cols*cw+(cols-1)*gap,totalH=rows*ch+(rows-1)*gap;
+  const x0=(pw-totalW)/2,y0=(ph-totalH)/2;
+  const slots=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)
+    slots.push({x:x0+c*(cw+gap),y:y0+r*(ch+gap),w:cw,h:ch,col:c,row:r,cols});
+  return {pw,ph,slots,n};
+}
+function sheetHTML(title,arr,mirror){
+  const {pw,ph,slots,n}=layout();
+  const scale=2.6; // px per mm in preview
+  let h=`<div class="sheet" style="width:${pw*scale}px;height:${ph*scale}px;max-width:100%" data-pw="${pw}" data-ph="${ph}"><h3>${title}</h3>`;
+  slots.forEach((s,i)=>{
+    let idx=i;
+    if(mirror) idx=s.row*s.cols+(s.cols-1-s.col);
+    const src=pick(arr,idx);
+    const border=$('cutLines').checked?'border:0.4mm solid #999;':'';
+    h+=`<div class="slot ${src?'':'empty'}" style="left:${s.x/pw*100}%;top:${s.y/ph*100}%;width:${s.w/pw*100}%;height:${s.h/ph*100}%;${border}">`
+      +(src?`<img src="${src}" style="object-fit:${$('fit').value}">`:'')+'</div>';
+  });
+  return h+'</div>';
+}
+function render(){
+  $('preview').innerHTML=
+    sheetHTML('Page 1 — Front Side',fronts,false)+
+    sheetHTML('Page 2 — Back Side',backs,$('mirrorBack').checked);
+  // scale sheets to fit container width
+  document.querySelectorAll('.sheet').forEach(sh=>{
+    const pw=parseFloat(sh.dataset.pw),ph=parseFloat(sh.dataset.ph);
+    const w=Math.min(sh.parentElement.clientWidth,pw*2.6);
+    sh.style.width=w+'px';sh.style.height=(w*ph/pw)+'px';
+  });
+}
+window.addEventListener('resize',render);
+render();
+$('clearBtn').onclick=()=>{fronts=[];backs=[];$('frontThumbs').innerHTML='';$('backThumbs').innerHTML='';$('frontInput').value='';$('backInput').value='';render()};
+function printSheets(){
+  if(!fronts.length&&!backs.length){alert('Pehle CNIC ki front aur back photo upload karo.');return}
+  const {pw,ph,slots}=layout();
+  const win=window.open('','_blank');
+  function page(arr,mirror){
+    let h=`<div class="page" style="width:${pw}mm;height:${ph}mm">`;
+    slots.forEach((s,i)=>{
+      let idx=i; if(mirror)idx=s.row*s.cols+(s.cols-1-s.col);
+      const src=pick(arr,idx);
+      const border=$('cutLines').checked?'border:0.3mm solid #999;':'';
+      h+=`<div class="slot" style="left:${s.x}mm;top:${s.y}mm;width:${s.w}mm;height:${s.h}mm;${border}">`
+        +(src?`<img src="${src}" style="object-fit:${$('fit').value}">`:'')+'</div>';
+    });
+    return h+'</div>';
+  }
+  win.document.write(`<!DOCTYPE html><html><head><title>CNIC Print — 8 Copies</title><style>
+  *{box-sizing:border-box}body{margin:0}
+  .page{position:relative;page-break-after:always;overflow:hidden}
+  .slot{position:absolute;overflow:hidden}
+  .slot img{width:100%;height:100%;display:block}
+  @page{size:${pw}mm ${ph}mm;margin:0}
+  </style></head><body>${page(fronts,false)}${page(backs,$('mirrorBack').checked)}
+  <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+  win.document.close();
+}
+$('printBtn').onclick=printSheets;
+$('pdfBtn').onclick=()=>{alert('PDF ke liye print window mein printer ki jagah "Save as PDF" select karo. Scale 100% / Actual Size rakho.');printSheets()};
+</script>
+</body>
+</html>
