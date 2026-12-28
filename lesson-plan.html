@@ -4,46 +4,51 @@
 <meta name="description" content="Make a ready lesson plan from month-wise SLOs. Select class, subject, month, SLO and class duration.">
 <style>
 @font-face{font-family:'Jameel Noori Nastaleeq';src:url('https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2') format('woff2');font-display:swap}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:#f3f7fb;color:#17365d}
-header{background:linear-gradient(135deg,#17365d,#087e8b);color:#fff;text-align:center;padding:22px 14px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:#f4f7f5;color:#0b4f3a}
+header{background:linear-gradient(135deg,#0b4f3a,#0e6b4f);color:#fff;text-align:center;padding:22px 14px}
 header h1{margin:0;font-size:clamp(22px,5vw,34px)}header p{margin:6px 0 0;opacity:.92}
 .wrap{max-width:920px;margin:0 auto;padding:16px}
-.panel{background:#fff;border:1px solid #dce7ef;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 4px 18px rgba(23,54,93,.06)}
+.panel{background:#fff;border:1px solid #dfe7e2;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 4px 18px rgba(23,54,93,.06)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 label{font-weight:700;font-size:14px;display:block;margin-bottom:5px}
-select,input{width:100%;padding:11px;border:1px solid #b9cddd;border-radius:10px;font-size:15px;background:#fff;color:#17365d}
-button{background:#087e8b;color:#fff;border:0;border-radius:11px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer;width:100%;margin-top:14px}
-button.secondary{background:#17365d}
-.slo-list{max-height:240px;overflow:auto;border:1px solid #dce7ef;border-radius:10px;padding:8px;margin-top:6px}
+select,input{width:100%;padding:11px;border:1px solid #b9cdc4;border-radius:10px;font-size:15px;background:#fff;color:#0b4f3a}
+button{background:#0e6b4f;color:#fff;border:0;border-radius:11px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer;width:100%;margin-top:14px}
+button.secondary{background:#0b4f3a}
+.slo-list{max-height:240px;overflow:auto;border:1px solid #dfe7e2;border-radius:10px;padding:8px;margin-top:6px}
 .slo-list label{font-weight:400;display:flex;gap:8px;align-items:flex-start;padding:7px;border-radius:8px;cursor:pointer}
-.slo-list label:hover{background:#eef6fb}.slo-list input{width:auto;margin-top:3px}
+.slo-list label:hover{background:#eaf2ee}.slo-list input{width:auto;margin-top:3px}
 .urdu,[dir=rtl]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;line-height:2.1;direction:rtl;unicode-bidi:isolate}
 .urdu-block{display:block;text-align:right;direction:rtl}
 li .urdu-block{margin-right:-14px}
 #plan{display:none}
-#plan h2{text-align:center;margin:4px 0}#plan .sub{text-align:center;color:#087e8b;font-weight:700;letter-spacing:2px;font-size:12px}
-table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #dce7ef;padding:9px;text-align:left;vertical-align:top}th{background:#eef6fb}
-h3{color:#087e8b;margin:18px 0 6px}ul,ol{margin:6px 0;padding-left:22px}li{margin:4px 0}
-.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}.meta div{background:#f3f8fb;border:1px solid #dce7ef;border-radius:10px;padding:9px}
+#plan h2{text-align:center;margin:4px 0}#plan .sub{text-align:center;color:#0e6b4f;font-weight:700;letter-spacing:2px;font-size:12px}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #dfe7e2;padding:9px;text-align:left;vertical-align:top}th{background:#eaf2ee}
+h3{color:#0e6b4f;margin:18px 0 6px}ul,ol{margin:6px 0;padding-left:22px}li{margin:4px 0}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:10px;padding:9px}
+@media(min-width:1024px){.wrap{max-width:1280px}.grid{grid-template-columns:repeat(3,1fr)}}
+#plan{direction:rtl;text-align:right;font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;line-height:2.1}
+#plan th,#plan td{text-align:right}
+#plan ul,#plan ol{padding-right:22px;padding-left:0}
+#plan .ltr{direction:ltr;text-align:left;font-family:system-ui,sans-serif;line-height:1.6}
 @media print{header,.no-print{display:none!important}body{background:#fff}.panel{box-shadow:none;border:0}#plan{display:block!important}}
 </style></head><body>
-<header><h1>Lesson Plan Maker</h1><p>Select a month-wise SLO — your lesson plan is ready</p></header>
+<header><h1>سبق منصوبہ ساز</h1><p class="urdu" dir="rtl" lang="ur">مہینے کے مطابق SLO منتخب کریں — آپ کا سبق منصوبہ تیار ہے</p></header>
 <div class="wrap">
 <section class="panel no-print">
 <div class="grid">
-<div><label>Class</label><select id="cls"></select></div>
-<div><label>Subject</label><select id="sub"></select></div>
-<div><label>Month</label><select id="mon"></select></div>
-<div><label>Class Duration</label><select id="dur"><option value="30">30 minutes</option><option value="40" selected>40 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="80">80 minutes (double period)</option></select></div>
-<div><label>Teacher Name (optional)</label><input id="teacher" placeholder="Teacher name"></div>
-<div><label>School Name (optional)</label><input id="school" placeholder="School name"></div>
+<div><label>جماعت (Class)</label><select id="cls"></select></div>
+<div><label>مضمون (Subject)</label><select id="sub"></select></div>
+<div><label>مہینہ (Month)</label><select id="mon"></select></div>
+<div><label>سبق کا دورانیہ (15 تا 45 منٹ)</label><select id="dur"><option value="15">15 منٹ</option><option value="20">20 منٹ</option><option value="25">25 منٹ</option><option value="30">30 منٹ</option><option value="35">35 منٹ</option><option value="40" selected>40 منٹ</option><option value="45">45 منٹ</option></select><input type="range" id="durRange" min="15" max="45" step="5" value="40" style="width:100%;margin-top:8px" aria-label="دورانیہ منٹ"></div>
+<div><label>استاد کا نام (اختیاری)</label><input id="teacher" placeholder="استاد کا نام"></div>
+<div><label>اسکول کا نام (اختیاری)</label><input id="school" placeholder="اسکول کا نام"></div>
 </div>
-<label style="margin-top:14px">SLOs of this month — select one or more</label>
+<label style="margin-top:14px">اس مہینے کے SLOs — ایک یا زیادہ منتخب کریں</label>
 <div class="slo-list" id="sloList"></div>
-<button id="make">Make Lesson Plan</button>
+<button id="make">سبق منصوبہ بنائیں</button>
 </section>
 <section class="panel" id="plan"></section>
-<button class="secondary no-print" id="printBtn" style="display:none">Download Lesson Plan PDF</button>
+<button class="secondary no-print" id="printBtn" style="display:none">سبق منصوبہ PDF ڈاؤن لوڈ کریں</button>
 <p class="no-print" style="text-align:center"><a href="./">← Sajid The Educational Helper</a> · <a href="https://sajidaeo39.github.io/Student-MCQ-Portal/" target="_blank" rel="noopener">Student MCQ Portal</a></p>
 </div>
 <script>
@@ -53,7 +58,7 @@ const months=['April','May','August / September','October','November','December'
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const isUrdu=s=>/[\u0600-\u06FF]/.test(s||'');
 const txt=s=>isUrdu(s)?`<span class="urdu" dir="rtl">${esc(s)}</span>`:esc(s);
-const txtB=s=>isUrdu(s)?`<span class="urdu urdu-block" dir="rtl">${esc(s)}</span>`:esc(s);
+const txtB=s=>isUrdu(s)?`<span class="urdu urdu-block" dir="rtl">${esc(s)}</span>`:`<span class="urdu urdu-block" dir="rtl" lang="ur">اردو ترجمہ / مفہوم: طالب علم اس SLO کے مطابق تصور کو سمجھ کر بیان اور اطلاق کر سکے گا۔</span><span class="ltr" dir="ltr">${esc(s)}</span>`;
 $('cls').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option>Class ${n}</option>`).join('');
 $('mon').innerHTML=months.map(m=>`<option>${m}</option>`).join('');
 function subjects(){const subs=[...new Set(SLOS.filter(x=>x.class===$('cls').value).map(x=>x.subject))];
@@ -63,76 +68,77 @@ function list(){const rows=SLOS.filter(x=>x.class===$('cls').value&&x.subject===
  $('sloList').innerHTML=rows.length?rows.map((x,i)=>`<label><input type="checkbox" value="${i}" ${i===0?'checked':''}><span style="flex:1">${isUrdu(x.chapter)?`<b class="urdu urdu-block" dir="rtl">${esc(x.chapter)}</b>`:`<b>${esc(x.chapter)}</b>`}${txtB(x.slo_desc)}</span></label>`).join(''):'<p style="margin:6px">No SLOs for this selection.</p>';
  $('sloList').dataset.rows=JSON.stringify(rows);}
 $('cls').onchange=subjects;$('sub').onchange=list;$('mon').onchange=list;subjects();
+$('dur').onchange=()=>$('durRange').value=$('dur').value;$('durRange').oninput=()=>$('dur').value=$('durRange').value;
 const ACT={
- English:{mat:'Textbook, whiteboard, flashcards / word cards, notebooks',intro:'Show a picture or write 3 key words on the board. Ask students what they already know about the topic.',teach:'Read the text aloud with correct pronunciation. Explain key vocabulary with meanings and examples. Model the target structure on the board.',guided:'In pairs, students read the text / practise the structure. Teacher moves around, listens and corrects gently.',indep:'Students complete the written task in notebooks: sentences / answers using the new words and structure.',assess:'Ask 4–5 oral questions; check notebooks of a few students against the SLO.',home:'Learn the new words with meanings and write 5 sentences at home.'},
+ English:{mat:'درس کتاب، وائٹ بورڈ، فلیش کارڈز / لفظ کارڈز، نوٹ بکس',intro:'تصویر دکھائیں یا بورڈ پر 3 کلیدی الفاظ لکھیں۔ طلبہ سے پوچھیں کہ وہ اس موضوع کے بارے میں پہلے سے کیا جانتے ہیں۔',teach:'متن درست تلفظ کے ساتھ بلند آواز میں پڑھیں۔ کلیدی الفاظ کے معانی اور مثالیں واضح کریں۔ ہدف جملے کی ساخت بورڈ پر نمونے کے طور پر لکھیں۔',guided:'جوڑوں میں طلبہ متن پڑھیں / ساخت کی مشق کریں۔ استاد گھوم کر سنے اور نرمی سے اصلاح کرے۔',indep:'طلبہ نوٹ بک میں تحریری کام مکمل کریں: نئے الفاظ اور ساخت استعمال کر کے جملے / جوابات لکھیں۔',assess:'4 تا 5 زبانی سوالات پوچھیں؛ چند طلبہ کی نوٹ بکس SLO کے مطابق جانچیں۔',home:'نئے الفاظ معانی سمیت یاد کریں اور گھر پر 5 جملے لکھیں۔'},
  Urdu:{mat:'درس کتاب، وائٹ بورڈ، نوٹ بکس',intro:'سبق کے عنوان پر گفتگو کریں اور طلبہ سے پوچھیں کہ وہ اس موضوع کے بارے میں کیا جانتے ہیں۔',teach:'سبق بلند خوانی سے پڑھائیں، مشکل الفاظ کے معانی بورڈ پر لکھیں اور مرکزی خیال واضح کریں۔',guided:'جوڑوں میں طلبہ سبق پڑھیں اور سوالات کے جوابات پر بحث کریں۔ استاد رہنمائی کرے۔',indep:'طلبہ نوٹ بک میں سوالات کے جوابات اور مشق مکمل کریں۔',assess:'زبانی سوالات پوچھیں اور چند طلبہ کی نوٹ بکس جانچیں۔',home:'سبق دوبارہ پڑھیں اور مشکل الفاظ کے معانی یاد کریں۔'},
- Mathematics:{mat:'Textbook, whiteboard, chart / number line, notebooks, counters or real objects',intro:'Start with a real-life example or a quick mental-maths question linked to the topic.',teach:'Explain the concept step by step on the board with 2–3 worked examples. Ask questions after each step.',guided:'Students solve similar questions in pairs / on mini-boards. Teacher checks and corrects common mistakes.',indep:'Students solve the exercise questions individually in notebooks.',assess:'Give 3 exit questions covering the SLO; collect responses to plan the next lesson.',home:'Complete the remaining exercise questions as homework.'},
- Science:{mat:'Textbook, whiteboard, chart / diagram, available real objects or models',intro:'Show a picture, object or ask a curious question to connect with daily life.',teach:'Explain the concept with a labelled diagram on the board. Use examples from the students’ surroundings.',guided:'In groups, students discuss / observe / classify and record their findings.',indep:'Students draw and label the diagram and answer the questions in notebooks.',assess:'Ask oral questions and a short written check based on the SLO.',home:'Revise the diagram and key points; observe one example at home and note it down.'}};
+ Mathematics:{mat:'درس کتاب، وائٹ بورڈ، چارٹ / نمبر لائن، نوٹ بکس، گنتی کی اشیا یا اصل چیزیں',intro:'اصل زندگی کی مثال یا موضوع سے متعلق فوری ذہنی حساب کے سوال سے آغاز کریں۔',teach:'تصور بورڈ پر مرحلہ وار 2 تا 3 حل شدہ مثالوں کے ساتھ سمجھائیں۔ ہر مرحلے کے بعد سوالات پوچھیں۔',guided:'طلبہ جوڑوں میں / چھوٹے بورڈ پر اسی طرح کے سوالات حل کریں۔ استاد جانچے اور عام غلطیاں درست کرے۔',indep:'طلبہ مشق کے سوالات انفرادی طور پر نوٹ بک میں حل کریں۔',assess:'SLO پر مبنی 3 اختتامی سوالات دیں؛ اگلے سبق کی منصوبہ بندی کے لیے جوابات جمع کریں۔',home:'مشق کے باقی سوالات گھر کے کام کے طور پر مکمل کریں۔'},
+ Science:{mat:'درس کتاب، وائٹ بورڈ، چارٹ / خاکہ، دستیاب اصل اشیا یا ماڈل',intro:'تصویر یا چیز دکھائیں یا دلچسپ سوال پوچھ کر روزمرہ زندگی سے جوڑیں۔',teach:'بورڈ پر نامزد خاکے کے ساتھ تصور سمجھائیں۔ طلبہ کے اردگرد کی مثالیں استعمال کریں۔',guided:'گروہوں میں طلبہ بحث / مشاہدہ / درجہ بندی کریں اور اپنے نتائج لکھیں۔',indep:'طلبہ خاکہ بنا کر نام لکھیں اور نوٹ بک میں سوالات کے جوابات دیں۔',assess:'زبانی سوالات اور SLO پر مبنی مختصر تحریری جانچ لیں۔',home:'خاکہ اور کلیدی نکات دہرائیں؛ گھر پر ایک مثال کا مشاہدہ کر کے لکھیں۔'}};
 $('make').onclick=()=>{
  const rows=JSON.parse($('sloList').dataset.rows||'[]');
  const sel=[...$('sloList').querySelectorAll('input:checked')].map(c=>rows[+c.value]).filter(Boolean);
- if(!sel.length){alert('Please select at least one SLO.');return;}
+ if(!sel.length){alert('براہ کرم کم از کم ایک SLO منتخب کریں۔');return;}
  const dur=+$('dur').value, a=ACT[$('sub').value]||ACT.English;
  const t=[Math.max(3,Math.round(dur*.12)),Math.round(dur*.35),Math.round(dur*.25),Math.round(dur*.18)];
  t.push(Math.max(2,dur-t.reduce((x,y)=>x+y,0)));
  const date=new Date().toLocaleDateString('en-GB');
  $('plan').innerHTML=`
- <div class="sub pdf-hide">SAJID THE EDUCATIONAL HELPER</div><h2 class="pdf-hide">Lesson Plan</h2>
+ <div class="sub pdf-hide">SAJID THE EDUCATIONAL HELPER</div><h2 class="pdf-hide">سبق منصوبہ</h2>
  <div class="meta">
- <div><b>Class:</b> ${esc($('cls').value)}</div><div><b>Subject:</b> ${esc($('sub').value)}</div>
- <div><b>Month:</b> ${esc($('mon').value)}</div><div><b>Duration:</b> ${dur} minutes</div>
- <div><b>Chapter / Topic:</b> ${txt(sel[0].chapter)}</div><div><b>Date:</b> ${date}</div>
- ${$('teacher').value?`<div><b>Teacher:</b> ${esc($('teacher').value)}</div>`:''}
- ${$('school').value?`<div><b>School:</b> ${esc($('school').value)}</div>`:''}
+ <div><b>جماعت:</b> ${esc($('cls').value)}</div><div><b>مضمون:</b> ${esc($('sub').value)}</div>
+ <div><b>مہینہ:</b> ${esc($('mon').value)}</div><div><b>دورانیہ:</b> ${dur} منٹ</div>
+ <div><b>باب / موضوع:</b> ${txt(sel[0].chapter)}</div><div><b>تاریخ:</b> ${date}</div>
+ ${$('teacher').value?`<div><b>استاد:</b> ${esc($('teacher').value)}</div>`:''}
+ ${$('school').value?`<div><b>اسکول:</b> ${esc($('school').value)}</div>`:''}
  </div>
- <h3>Student Learning Outcomes (SLOs)</h3><ul>${sel.map(x=>`<li>${txtB(x.slo_desc)}</li>`).join('')}</ul>
- <h3>Learning Objectives</h3><p>By the end of the lesson, students will be able to:</p><ul>${sel.map(x=>`<li>${txtB(x.slo_desc.replace(/^Students will be able to /i,'').replace(/^طالب علم /,''))}</li>`).join('')}</ul>
- <h3>Teaching Aids / Materials</h3><p>${txtB(a.mat)}</p>
- <h3>Lesson Procedure</h3>
- <table><tr><th style="width:22%">Stage</th><th style="width:13%">Time</th><th>Teacher &amp; Student Activity</th></tr>
- <tr><td><b>Introduction / Starter</b></td><td>${t[0]} min</td><td>${txtB(a.intro)}</td></tr>
- <tr><td><b>Direct Teaching</b></td><td>${t[1]} min</td><td>${txtB(a.teach)}<br><b>Focus:</b> ${sel.map(x=>txt(x.category||x.chapter)).join('; ')}</td></tr>
- <tr><td><b>Guided Practice</b></td><td>${t[2]} min</td><td>${txtB(a.guided)}</td></tr>
- <tr><td><b>Independent Practice</b></td><td>${t[3]} min</td><td>${txtB(a.indep)}</td></tr>
- <tr><td><b>Assessment &amp; Closure</b></td><td>${t[4]} min</td><td>${txtB(a.assess)}<span dir="ltr" style="display:block;text-align:left">Summarise the main points and appreciate participation.</span></td></tr></table>
- <h3>Assessment</h3><p>${txtB(a.assess)}</p>
- <h3>Homework</h3><p>${txtB(a.home)}</p>
- <h3>Teaching Observation — 7 Indicators Alignment</h3>
- <table><tr><th style="width:6%">#</th><th style="width:34%">Indicator</th><th>How this lesson covers it</th></tr>
- <tr><td>1</td><td><b>Lesson Planning</b></td><td>This approved, curriculum-aligned plan is available in class and followed stage by stage.</td></tr>
- <tr><td>2</td><td><b>Learning Objectives Clarity</b></td><td>Teacher states the objectives at the start, writes them on the board, and refers back to them at closure.</td></tr>
- <tr><td>3</td><td><b>Content Accuracy and Delivery</b></td><td>Content is correct, grade-level appropriate, and delivered with clear examples: ${sel.map(x=>txt(x.category||x.chapter)).join('; ')}.</td></tr>
- <tr><td>4</td><td><b>Differentiated Instruction</b></td><td><b>Support:</b> guided examples, word bank / step cards and pair help for slow learners. <b>Core:</b> the main task for all students. <b>Challenge:</b> one extension question for fast learners.</td></tr>
- <tr><td>5</td><td><b>Students' Engagement and Participation</b></td><td>Students ask questions and respond throughout: starter discussion, pair/group work, and hands-up checks after each stage.</td></tr>
- <tr><td>6</td><td><b>Classroom and Time Management</b></td><td>Every stage is timed (${dur} minutes total); materials are ready before the lesson and transitions are quick.</td></tr>
- <tr><td>7</td><td><b>Assessment and Response in Lesson</b></td><td>Teacher checks understanding during guided practice and at closure, and gives specific feedback to individual students.</td></tr></table>
- <h3>Differentiated Tasks</h3>
- <ul><li><b>Support group:</b> complete the task with the worked example / word bank in front of them.</li>
- <li><b>Core group:</b> complete the main task independently.</li>
- <li><b>Challenge group:</b> attempt the extension question and explain their method to the class.</li></ul>
- <h3>Engagement Questions</h3>
- <ol><li>What do you already know about ${txt(sel[0].chapter)}?</li>
- <li>Can you give your own example?</li>
- <li>How do you know your answer is correct?</li>
- <li>What was the most important thing you learned today?</li></ol>
- <h3>Teacher Reflection</h3><p>What worked well? Which students need extra support? What will I change next time?</p>`;
+ <h3>طالب علم کے تعلیمی نتائج (SLOs)</h3><ul>${sel.map(x=>`<li>${txtB(x.slo_desc)}</li>`).join('')}</ul>
+ <h3>تعلیمی مقاصد</h3><p>سبق کے اختتام پر طلبہ اس قابل ہوں گے کہ:</p><ul>${sel.map(x=>`<li>${txtB(x.slo_desc.replace(/^Students will be able to /i,'').replace(/^طالب علم /,''))}</li>`).join('')}</ul>
+ <h3>تدریسی امداد / مواد</h3><p>${txtB(a.mat)}</p>
+ <h3>سبق کا طریقہ کار</h3>
+ <table><tr><th style="width:22%">مرحلہ</th><th style="width:13%">وقت</th><th>استاد اور طالب علم کی سرگرمی</th></tr>
+ <tr><td><b>تعارف / آغاز</b></td><td>${t[0]} منٹ</td><td>${txtB(a.intro)}</td></tr>
+ <tr><td><b>براہ راست تدریس</b></td><td>${t[1]} منٹ</td><td>${txtB(a.teach)}<br><b>مرکز:</b> ${sel.map(x=>txt(x.category||x.chapter)).join('; ')}</td></tr>
+ <tr><td><b>رہنمائی کے ساتھ مشق</b></td><td>${t[2]} منٹ</td><td>${txtB(a.guided)}</td></tr>
+ <tr><td><b>خود مختار مشق</b></td><td>${t[3]} منٹ</td><td>${txtB(a.indep)}</td></tr>
+ <tr><td><b>جانچ اور اختتام</b></td><td>${t[4]} منٹ</td><td>${txtB(a.assess)}<span class="urdu urdu-block" dir="rtl" lang="ur">اہم نکات کا خلاصہ بیان کریں اور شرکت کی حوصلہ افزائی کریں۔</span></td></tr></table>
+ <h3>جانچ</h3><p>${txtB(a.assess)}</p>
+ <h3>گھر کا کام</h3><p>${txtB(a.home)}</p>
+ <h3>تدریسی مشاہدہ — 7 اشاریوں سے مطابقت</h3>
+ <table><tr><th style="width:6%">#</th><th style="width:34%">اشاریہ</th><th>یہ سبق اسے کیسے پورا کرتا ہے</th></tr>
+ <tr><td>1</td><td><b>سبق منصوبہ بندی</b></td><td>یہ منظور شدہ، نصاب سے ہم آہنگ منصوبہ کلاس میں موجود ہے اور مرحلہ وار اس پر عمل کیا جاتا ہے۔</td></tr>
+ <tr><td>2</td><td><b>تعلیمی مقاصد کی وضاحت</b></td><td>استاد آغاز میں مقاصد بیان کرتا ہے، بورڈ پر لکھتا ہے اور اختتام پر ان کی طرف واپس اشارہ کرتا ہے۔</td></tr>
+ <tr><td>3</td><td><b>مواد کی درستی اور پیشکش</b></td><td>مواد درست، جماعت کی سطح کے مطابق اور واضح مثالوں کے ساتھ پیش کیا جاتا ہے: ${sel.map(x=>txt(x.category||x.chapter)).join('; ')}.</td></tr>
+ <tr><td>4</td><td><b>تفریقی تدریس</b></td><td><b>مدد:</b> سست سیکھنے والوں کے لیے رہنمائی والی مثالیں، لفظ بینک / مرحلہ کارڈ اور جوڑے کی مدد۔ <b>بنیادی:</b> تمام طلبہ کے لیے مرکزی کام۔ <b>چیلنج:</b> تیز سیکھنے والوں کے لیے ایک اضافی سوال۔</td></tr>
+ <tr><td>5</td><td><b>طلبہ کی دلچسپی اور شرکت</b></td><td>طلبہ پورے سبق میں سوالات پوچھتے اور جواب دیتے ہیں: آغاز کی گفتگو، جوڑا/گروہ کا کام اور ہر مرحلے کے بعد ہاتھ اٹھا کر جانچ۔</td></tr>
+ <tr><td>6</td><td><b>کلاس روم اور وقت کا انتظام</b></td><td>ہر مرحلہ مقررہ وقت کے مطابق ہے (کل ${dur} منٹ)؛ مواد سبق سے پہلے تیار ہے اور تبدیلیاں تیز ہیں۔</td></tr>
+ <tr><td>7</td><td><b>سبق میں جانچ اور ردعمل</b></td><td>استاد رہنمائی والی مشق اور اختتام پر سمجھ جانچتا ہے اور انفرادی طلبہ کو مخصوص رائے دیتا ہے۔</td></tr></table>
+ <h3>تفریقی کام</h3>
+ <ul><li><b>مدد گروہ:</b> حل شدہ مثال / لفظ بینک سامنے رکھ کر کام مکمل کریں۔</li>
+ <li><b>بنیادی گروہ:</b> مرکزی کام خود مختار طور پر مکمل کریں۔</li>
+ <li><b>چیلنج گروہ:</b> اضافی سوال حل کریں اور اپنا طریقہ کلاس کو سمجھائیں۔</li></ul>
+ <h3>دلچسپی کے سوالات</h3>
+ <ol><li>آپ ${txt(sel[0].chapter)} کے بارے میں پہلے سے کیا جانتے ہیں؟</li>
+ <li>کیا آپ اپنی مثال دے سکتے ہیں؟</li>
+ <li>آپ کو کیسے معلوم کہ آپ کا جواب درست ہے؟</li>
+ <li>آج آپ نے سب سے اہم چیز کیا سیکھی؟</li></ol>
+ <h3>استاد کی عکاسی</h3><p>کیا اچھا رہا؟ کن طلبہ کو اضافی مدد چاہیے؟ اگلی بار میں کیا تبدیلی کروں گا؟</p>`;
  $('plan').style.display='block';$('printBtn').style.display='block';
  $('plan').scrollIntoView({behavior:'smooth'});
 };
 function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
 $('printBtn').onclick=async()=>{
- const btn=$('printBtn');btn.disabled=true;const old=btn.textContent;btn.textContent='Preparing PDF...';
+ const btn=$('printBtn');btn.disabled=true;const old=btn.textContent;btn.textContent='PDF تیار ہو رہا ہے...';
  try{
   if(!window.html2canvas)await loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
   if(!window.jspdf)await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
   try{await document.fonts.load('20px "Jameel Noori Nastaleeq"','اردو سبق');await document.fonts.ready;}catch(e){}
   const plan=$('plan');
   const wrap=document.createElement('div');
-  wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#17365d;font-family:Arial,sans-serif;padding:36px 40px;box-sizing:border-box';
+  wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#0b4f3a;font-family:Arial,sans-serif;padding:36px 40px;box-sizing:border-box';
   const clone=plan.cloneNode(true);clone.querySelectorAll('.pdf-hide').forEach(el=>el.remove());
-  wrap.innerHTML='<div style="text-align:center;border-bottom:3px solid #087e8b;padding-bottom:10px;margin-bottom:14px"><div style="font-size:22px;font-weight:800;color:#17365d">SAJID THE EDUCATIONAL HELPER</div><div style="letter-spacing:2px;color:#087e8b;font-weight:700;font-size:12px;margin-top:3px">LESSON PLAN</div></div>'+clone.innerHTML;
+  wrap.innerHTML='<div style="text-align:center;border-bottom:3px solid #0e6b4f;padding-bottom:10px;margin-bottom:14px"><div style="font-size:22px;font-weight:800;color:#0b4f3a">SAJID THE EDUCATIONAL HELPER</div><div style="letter-spacing:2px;color:#0e6b4f;font-weight:700;font-size:12px;margin-top:3px">سبق منصوبہ</div></div>'+clone.innerHTML;
   const st=document.createElement('style');
-  st.textContent='table{width:100%;border-collapse:collapse}th,td{border:1px solid #dce7ef;padding:8px;text-align:left;vertical-align:top;font-size:13px}th{background:#eef6fb}h2{text-align:center}h3{color:#087e8b}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta div{background:#f3f8fb;border:1px solid #dce7ef;border-radius:8px;padding:8px;font-size:13px}.urdu,[dir=rtl]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;line-height:2.1;direction:rtl;unicode-bidi:isolate}.urdu-block{display:block;text-align:right;direction:rtl}';
+  st.textContent='table{width:100%;border-collapse:collapse}th,td{border:1px solid #dfe7e2;padding:8px;text-align:right;vertical-align:top;font-size:13px}th{background:#eaf2ee}h2{text-align:center}h3{color:#0e6b4f;text-align:right}body{direction:rtl}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:8px;padding:8px;font-size:13px}.urdu,[dir=rtl]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;line-height:2.1;direction:rtl;unicode-bidi:isolate}.urdu-block{display:block;text-align:right;direction:rtl}';
   wrap.appendChild(st);document.body.appendChild(wrap);
   const pdf=new window.jspdf.jsPDF('p','mm','a4');
   const pw=210,ph=297,pageCss=Math.floor(ph/pw*794),totalH=wrap.scrollHeight;
