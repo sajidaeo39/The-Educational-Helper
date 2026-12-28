@@ -59,31 +59,31 @@ select,input[type=number]{width:100%;padding:10px;border:1px solid var(--line);b
 <body>
 <header><div class="wrap">
 <h1>CNIC Print Tool — 8 Copies Per Page</h1>
-<p>Front side page 1 par, back side page 2 par. Print karne se 8 copies ban jayengi.</p>
+<p>Front side on page 1, back side on page 2. Printing gives you 8 copies.</p>
 </div></header>
 <div class="wrap">
 
 <div class="card">
-<h2>Step 1: CNIC ki photos upload karo</h2>
+<h2>Step 1: Upload CNIC photos</h2>
 <div class="grid">
 <div class="upload">
-<label class="btn" for="frontInput">Front Side Upload Karo</label>
+<label class="btn" for="frontInput">Upload Front Side</label>
 <input type="file" id="frontInput" accept="image/*" multiple>
-<p>Ek CNIC ki front photo, ya 8 alag CNICs ki front photos (max 8)</p>
+<p>One CNIC front photo, or front photos of 8 different CNICs (max 8)</p>
 <div class="thumbs" id="frontThumbs"></div>
 </div>
 <div class="upload">
-<label class="btn" for="backInput">Back Side Upload Karo</label>
+<label class="btn" for="backInput">Upload Back Side</label>
 <input type="file" id="backInput" accept="image/*" multiple>
-<p>Usi order mein back photos upload karo (max 8)</p>
+<p>Upload back photos in the same order (max 8)</p>
 <div class="thumbs" id="backThumbs"></div>
 </div>
 </div>
-<p class="note">Agar sirf <b>1 front + 1 back</b> upload karo ge to usi CNIC ki <b>8 copies</b> ban jayengi. Agar 8 front + 8 back upload karo ge to 8 alag CNIC ek page par aayenge. Photos sirf aap ke browser mein rehti hain, kahin upload nahi hotin.</p>
+<p class="note">If you upload only <b>1 front + 1 back</b>, you get <b>8 copies</b> of the same CNIC. If you upload 8 front + 8 back photos, 8 different CNICs appear on one page. Photos stay in your browser only; they are not uploaded anywhere.</p>
 </div>
 
 <div class="card">
-<h2>Step 2: Setting</h2>
+<h2>Step 2: Settings</h2>
 <div class="settings">
 <div><label>Page Size</label>
 <select id="pageSize">
@@ -112,14 +112,14 @@ select,input[type=number]{width:100%;padding:10px;border:1px solid var(--line);b
 <option value="contain">Full Photo (no crop)</option>
 </select></div>
 <label class="check"><input type="checkbox" id="cutLines" checked> Cut lines / border</label>
-<label class="check"><input type="checkbox" id="mirrorBack"> Back page mirror (duplex print ke liye)</label>
+<label class="check"><input type="checkbox" id="mirrorBack"> Mirror back page (for duplex printing)</label>
 </div>
 <div class="actions">
-<button id="printBtn">🖨 Print Karo (Front + Back)</button>
-<button id="pdfBtn">⬇ PDF Download Karo</button>
+<button id="printBtn">🖨 Print (Front + Back)</button>
+<button id="pdfBtn">⬇ Download PDF</button>
 <button id="clearBtn">Clear</button>
 </div>
-<p class="note"><b>Print setting:</b> Printer mein Paper Size = A4, Scale = <b>100% / Actual Size</b> rakho (Fit to Page na karo). Pehle page 1 (front) print karo, phir paper ulta kar ke page 2 (back) print karo. Agar printer duplex hai to "Flip on short edge" select karo aur upar Mirror option on kar do.</p>
+<p class="note"><b>Print settings:</b> Set Paper Size = A4 and Scale = <b>100% / Actual Size</b> (do not use Fit to Page). Print page 1 (front) first, then flip the paper and print page 2 (back). If your printer supports duplex, choose "Flip on short edge" and turn on the Mirror option above.</p>
 </div>
 
 <h2 id="previewTitle" style="color:var(--green)">Preview</h2>
@@ -192,7 +192,7 @@ window.addEventListener('resize',render);
 render();
 $('clearBtn').onclick=()=>{fronts=[];backs=[];$('frontThumbs').innerHTML='';$('backThumbs').innerHTML='';$('frontInput').value='';$('backInput').value='';render()};
 function printSheets(){
-  if(!fronts.length&&!backs.length){alert('Pehle CNIC ki front aur back photo upload karo.');return}
+  if(!fronts.length&&!backs.length){alert('Please upload the CNIC front and back photos first.');return}
   const {pw,ph,slots}=layout();
   const win=window.open('','_blank');
   function page(arr,mirror){
@@ -217,7 +217,7 @@ function printSheets(){
   win.document.close();
 }
 $('printBtn').onclick=printSheets;
-$('pdfBtn').onclick=()=>{alert('PDF ke liye print window mein printer ki jagah "Save as PDF" select karo. Scale 100% / Actual Size rakho.');printSheets()};
+$('pdfBtn').onclick=()=>{alert('For PDF, choose "Save as PDF" in the print window. Keep Scale at 100% / Actual Size.');printSheets()};
 </script>
 </body>
 </html>
