@@ -30,6 +30,44 @@
 .site-footer{text-align:center;color:#5b6b63;font-size:.9rem;padding:22px 16px 26px}
 @media(min-width:1024px){.wrap{max-width:1200px;padding-left:28px;padding-right:28px}}
 @media print{.brandbar,.site-footer{display:none!important}}
+
+/* ===== Premium look (2026-12-29) ===== */
+body{background:linear-gradient(180deg,#eef5f1 0%,#f7faf8 340px,#f4f7f5 100%);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header.site,.brandbar{background:linear-gradient(120deg,#083c2c 0%,#0b4f3a 55%,#0e6b4f 100%)!important;color:#fff!important;box-shadow:0 10px 28px -14px rgba(8,60,44,.55)}
+header.site .brand-name,.brandbar .brand-name{color:#fff;font-weight:800;letter-spacing:-.01em}
+header.site .brand-sub,.brandbar .slogan,.brandbar .sub{color:rgba(255,255,255,.86)}
+header.site a,.brandbar a{color:#fff}
+.brand-mark{background:linear-gradient(135deg,#f6b352,#d97706)!important;color:#3a2400!important;box-shadow:0 6px 16px -6px rgba(217,119,6,.7)}
+.site-nav a{color:rgba(255,255,255,.92)!important}
+h1,h2,h3{letter-spacing:-.015em}
+.panel-head h2{font-size:1.55rem;font-weight:800}
+.card{border-radius:18px!important;box-shadow:0 2px 6px rgba(11,79,58,.05),0 16px 34px -18px rgba(11,79,58,.28)!important;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 4px 10px rgba(11,79,58,.07),0 24px 44px -18px rgba(11,79,58,.38)!important}
+.card-icon{background:linear-gradient(135deg,#e3efe9,#cfe6da)!important;color:#0b4f3a!important;border-radius:14px!important}
+.tag,.chip{background:#e9f4ee!important;color:#0b4f3a!important;border-radius:999px!important;font-weight:700}
+.tabs{border-radius:18px!important;box-shadow:0 14px 34px -18px rgba(11,79,58,.35)!important}
+.tab{border-radius:13px!important;transition:background .15s ease,color .15s ease}
+.tab[aria-selected="true"]{background:linear-gradient(120deg,#0b4f3a,#0e6b4f)!important;color:#fff!important;box-shadow:0 8px 20px -8px rgba(11,79,58,.65)}
+.open a,.dl-btns a,.btns a,.btn,button[type="submit"],.actions button{background:linear-gradient(120deg,#0b4f3a,#0e6b4f);color:#fff!important;border-radius:12px!important;box-shadow:0 10px 22px -10px rgba(11,79,58,.6);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.open a:hover,.dl-btns a:hover,.btns a:hover,.btn:hover,.actions button:hover{transform:translateY(-1px);filter:brightness(1.07);box-shadow:0 14px 26px -10px rgba(11,79,58,.65)}
+input[type="search"],input[type="text"],input[type="number"],select,textarea{border-radius:12px!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(14,107,79,.45);outline-offset:1px;border-color:#0e6b4f!important}
+footer.site,.site-footer{background:linear-gradient(120deg,#083c2c,#0b4f3a 60%,#0e6b4f)!important;color:rgba(255,255,255,.88)!important;margin-top:44px}
+footer.site h3,.site-footer h3{color:#fff!important}
+footer.site a,.site-footer a{color:rgba(255,255,255,.88)!important}
+footer.site a:hover,.site-footer a:hover{color:#f6b352!important}
+.footer-note{color:rgba(255,255,255,.85)!important}
+.footer-about img{border:3px solid #f6b352!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)}
+.copyright{justify-content:center!important;text-align:center!important;color:rgba(255,255,255,.8)!important;border-top:1px solid rgba(255,255,255,.18)!important}
+.urdu,[lang="ur"]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;line-height:2.1}
+@media (prefers-color-scheme:dark){
+ body{background:linear-gradient(180deg,#0a1712,#0c1512 340px)}
+ .card{box-shadow:0 16px 34px -18px rgba(0,0,0,.7)!important}
+ .card-icon{background:linear-gradient(135deg,#1d332a,#24473a)!important;color:#7fd8b8!important}
+ .tag,.chip{background:#1d332a!important;color:#a9e5cb!important}
+ footer.site,.site-footer{background:linear-gradient(120deg,#06231a,#0a3a2b)!important}
+}
+@media print{.card{box-shadow:none!important;transform:none!important}}
 </style>
 </head>
 <body>
