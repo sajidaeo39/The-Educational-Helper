@@ -116,6 +116,30 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0e6b4f!important;outl
 input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 @media print{.ste-urdu,[lang="ur"],[dir="rtl"],.urdu,.urdu-question,.urdu-option{direction:rtl!important;text-align:right!important;font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1!important}}
 </style>
+<style id="lesson-compact-v2">
+#plan{font-size:16px;line-height:1.85;padding:18px 22px}
+#plan h2{font-size:30px;line-height:1.5;margin:0}
+#plan .sub{font-size:12px}
+#plan h3{font-size:19px;line-height:1.6;margin:10px 0 3px;padding:2px 10px;background:#eef5f1;border-radius:6px}
+#plan p{margin:2px 0}
+#plan ul,#plan ol{margin:2px 0}
+#plan li{margin:1px 0}
+#plan table{margin:4px 0}
+#plan th,#plan td{padding:5px 8px;font-size:15px;line-height:1.8}
+#plan .meta{grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+#plan .meta div{padding:5px 8px;font-size:14px;line-height:1.7}
+#plan .urdu,#plan [dir=rtl],#plan .ste-urdu{line-height:1.85!important}
+#plan .aeo-note{font-size:14.5px;line-height:1.75!important;margin:1px 0}
+.plan-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.plan-sec{min-width:0}
+#plan ol{list-style:none;counter-reset:qnum}
+#plan ol li{counter-increment:qnum;position:relative;padding-right:28px}
+#plan ol li::before{content:counter(qnum) ".";position:absolute;right:0;top:0;font-weight:700;color:#0b4f3a}
+#plan.en ol li{padding-right:0;padding-left:28px}
+#plan.en ol li::before{right:auto;left:0}
+@media(max-width:900px){#plan .meta{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.plan-row{grid-template-columns:1fr}#plan{font-size:15.5px;padding:14px}#plan .meta{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head><body>
 <div class="brandbar"><a href="./">Sajid The Educational Helper<span class="slogan">Everything for your school, in one place.</span></a></div>
 <header><h1>Lesson Plan Maker</h1><p>Select month-wise SLOs — your lesson plan is ready</p></header>
@@ -191,7 +215,7 @@ $('make').onclick=()=>{
  <tr><td><b>جانچ اور اختتام</b></td><td>${t[4]} منٹ</td><td>${txtB(a.assess)}<span class="urdu urdu-block" dir="rtl" lang="ur">اہم نکات کا خلاصہ بیان کریں اور شرکت کی حوصلہ افزائی کریں۔</span></td></tr></table>
  <h3>جانچ</h3><p>${txtB(a.assess)}</p>
  <h3>گھر کا کام</h3><p>${txtB(a.home)}</p>
- <h3>تدریسی مشاہدہ — 7 اشاریوں سے مطابقت</h3><p class="urdu" dir="rtl" lang="ur" style="text-align:right">نوٹ: ان 7 اشاریوں کے مطابق AEO کلاس روم کا مشاہدہ کریں گے، اس لیے سبق کی تدریس انہی نکات کو مدنظر رکھ کر کی جائے۔</p><p class="ltr" dir="ltr" lang="en" style="text-align:left;font-family:system-ui,Arial,sans-serif">Note: The AEO will conduct classroom observation according to these 7 indicators, so the lesson should be taught keeping these points in view.</p>
+ <h3>تدریسی مشاہدہ — 7 اشاریوں سے مطابقت</h3><p class="urdu aeo-note" dir="rtl" lang="ur" style="text-align:right">نوٹ: ان 7 اشاریوں کے مطابق AEO کلاس روم کا مشاہدہ کریں گے، اس لیے سبق کی تدریس انہی نکات کو مدنظر رکھ کر کی جائے۔</p><p class="ltr aeo-note" dir="ltr" lang="en" style="text-align:left;font-family:system-ui,Arial,sans-serif">Note: The AEO will conduct classroom observation according to these 7 indicators, so the lesson should be taught keeping these points in view.</p>
  <table><tr><th style="width:6%">#</th><th style="width:34%">اشاریہ</th><th>یہ سبق اسے کیسے پورا کرتا ہے</th></tr>
  <tr><td>1</td><td><b>سبق منصوبہ بندی</b></td><td>یہ منظور شدہ، نصاب سے ہم آہنگ منصوبہ کلاس میں موجود ہے اور مرحلہ وار اس پر عمل کیا جاتا ہے۔</td></tr>
  <tr><td>2</td><td><b>تعلیمی مقاصد کی وضاحت</b></td><td>استاد آغاز میں مقاصد بیان کرتا ہے، بورڈ پر لکھتا ہے اور اختتام پر ان کی طرف واپس اشارہ کرتا ہے۔</td></tr>
@@ -211,6 +235,17 @@ $('make').onclick=()=>{
  <li>آج آپ نے سب سے اہم چیز کیا سیکھی؟</li></ol>
  <h3>استاد کی عکاسی</h3><p>کیا اچھا رہا؟ کن طلبہ کو اضافی مدد چاہیے؟ اگلی بار میں کیا تبدیلی کروں گا؟</p>`;
  if(isEn){let h=$('plan').innerHTML;UR2EN.forEach(p=>{h=h.split(p[0]).join(p[1])});h=h.replace(/<span class="urdu urdu-block" dir="rtl" lang="ur">اردو ترجمہ \/ مفہوم:[^<]*<\/span>/g,'');$('plan').innerHTML=h;$('plan').classList.add('en');$('plan').dir='ltr';$('plan').style.direction='ltr';$('plan').style.textAlign='left';$('plan').style.fontFamily='system-ui,sans-serif';}else{$('plan').classList.remove('en');$('plan').dir='rtl';$('plan').style.direction='rtl';$('plan').style.textAlign='right';$('plan').style.fontFamily="'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif";}
+ (function(){const plan=$('plan');if(plan.querySelector('.plan-row'))return;const kids=[...plan.childNodes];const secs=[];let cur=null;
+  kids.forEach(n=>{if(n.nodeType===1&&n.tagName==='H3'){cur=document.createElement('div');cur.className='plan-sec';secs.push(cur);cur.appendChild(n);}else if(cur){cur.appendChild(n);}else{secs.push(n);}});
+  const hsecs=secs.filter(x=>x.className==='plan-sec');if(hsecs.length<10)return;
+  plan.innerHTML='';const pair=(a,b)=>{const r=document.createElement('div');r.className='plan-row';if(hsecs[a])r.appendChild(hsecs[a]);if(hsecs[b])r.appendChild(hsecs[b]);return r;};
+  secs.filter(x=>x.className!=='plan-sec').forEach(x=>plan.appendChild(x));
+  plan.appendChild(pair(0,1));plan.appendChild(hsecs[2]);plan.appendChild(hsecs[3]);plan.appendChild(pair(4,5));plan.appendChild(hsecs[6]);plan.appendChild(pair(7,8));plan.appendChild(hsecs[9]);
+  for(let i=10;i<hsecs.length;i++)plan.appendChild(hsecs[i]);
+  const tbl=hsecs[6]&&hsecs[6].querySelector('table');
+  if(tbl){const rows=[...tbl.querySelectorAll('tr')];if(rows.length>5){const head=rows[0].outerHTML;const mk=rs=>{const t=document.createElement('table');t.innerHTML=head+rs.map(r=>r.outerHTML).join('');return t;};
+   const grid=document.createElement('div');grid.className='plan-row';grid.appendChild(mk(rows.slice(1,5)));grid.appendChild(mk(rows.slice(5)));tbl.replaceWith(grid);}}
+ })();
  $('plan').style.display='block';$('printBtn').style.display='block';
  $('plan').scrollIntoView({behavior:'smooth'});
 };
@@ -223,9 +258,9 @@ $('printBtn').onclick=async()=>{
   try{await Promise.all([document.fonts.load('400 16px "Jameel Noori Nastaleeq"','اردو سبق منصوبہ'),document.fonts.load('700 16px "Jameel Noori Nastaleeq"','اردو سبق منصوبہ'),document.fonts.load('400 16px "STE Jameel Urdu"','اردو سبق منصوبہ')]);await document.fonts.ready;await new Promise(r=>setTimeout(r,350));}catch(e){}
   const plan=$('plan');
   const wrap=document.createElement('div');
-  const isEnPdf=$('sub').value==='English';wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#0b4f3a;padding:14px 20px;box-sizing:border-box;font-size:'+(isEnPdf?'14':'15')+'px;letter-spacing:normal;word-spacing:normal;direction:'+(isEnPdf?'ltr':'rtl')+';text-align:'+(isEnPdf?'left':'right')+';font-family:'+(isEnPdf?'system-ui,Arial,sans-serif':"'Jameel Noori Nastaleeq','STE Jameel Urdu','Noto Nastaliq Urdu',serif")+';line-height:'+(isEnPdf?'1.45':'1.9');
+  const isEnPdf=$('sub').value==='English';wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#0b4f3a;padding:10px 16px;box-sizing:border-box;font-size:'+(isEnPdf?'14':'15.5')+'px;letter-spacing:normal;word-spacing:normal;direction:'+(isEnPdf?'ltr':'rtl')+';text-align:'+(isEnPdf?'left':'right')+';font-family:'+(isEnPdf?'system-ui,Arial,sans-serif':"'Jameel Noori Nastaleeq','STE Jameel Urdu','Noto Nastaliq Urdu',serif")+';line-height:'+(isEnPdf?'1.45':'1.78');
   const clone=plan.cloneNode(true);clone.querySelectorAll('.pdf-hide').forEach(el=>el.remove());
-  (function(){const kids=[...clone.childNodes];const secs=[];let cur=null;
+  (function(){if(clone.querySelector('.plan-row'))return;const kids=[...clone.childNodes];const secs=[];let cur=null;
    kids.forEach(n=>{if(n.nodeType===1&&n.tagName==='H3'){cur=document.createElement('div');cur.className='pdf-sec';secs.push(cur);cur.appendChild(n);}else if(cur){cur.appendChild(n);}else{secs.push(n);}});
    clone.innerHTML='';const pair=(a,b)=>{const r=document.createElement('div');r.className='pdf-row';if(secs[a])r.appendChild(secs[a]);if(secs[b])r.appendChild(secs[b]);return r;};
    const hsecs=secs.filter(x=>x.className==='pdf-sec');
@@ -237,14 +272,14 @@ $('printBtn').onclick=async()=>{
     const grid=document.createElement('div');grid.className='pdf-row';grid.appendChild(mk(rows.slice(1,5)));grid.appendChild(mk(rows.slice(5)));
     tbl.replaceWith(grid);}}
   })();
-  wrap.innerHTML='<div style="text-align:center;border-bottom:3px solid #0e6b4f;padding-bottom:6px;margin-bottom:8px"><div style="font-size:22px;font-weight:800;color:#0b4f3a">SAJID THE EDUCATIONAL HELPER</div><div style="letter-spacing:2px;color:#0e6b4f;font-weight:700;font-size:15px;margin-top:1px;line-height:1.7">'+(isEnPdf?'LESSON PLAN':'سبق منصوبہ')+'</div></div>'+clone.innerHTML;
+  wrap.innerHTML='<div style="text-align:center;border-bottom:3px solid #0e6b4f;padding-bottom:4px;margin-bottom:6px"><div style="font-size:20px;font-weight:800;color:#0b4f3a">SAJID THE EDUCATIONAL HELPER</div><div style="letter-spacing:2px;color:#0e6b4f;font-weight:700;font-size:16px;margin-top:0;line-height:1.55">'+(isEnPdf?'LESSON PLAN':'سبق منصوبہ')+'</div></div>'+clone.innerHTML;
   const st=document.createElement('style');
-  st.textContent=(isEnPdf?'*{font-family:system-ui,Arial,sans-serif!important;line-height:1.45;letter-spacing:normal}th,td,h3,p,li{text-align:left}ul,ol{padding-left:20px;padding-right:0}':'*{font-family:"Jameel Noori Nastaleeq","STE Jameel Urdu","Noto Nastaliq Urdu",serif!important;line-height:1.9;letter-spacing:normal!important;word-spacing:normal!important}.ltr,.ltr *{font-family:system-ui,Arial,sans-serif!important;line-height:1.45;direction:ltr}th,td,h3,p,li,div{text-align:right}ul,ol{padding-right:20px;padding-left:0}')
-   +'*{box-sizing:border-box}table{width:100%;border-collapse:collapse;margin:2px 0 4px}th,td{border:1px solid #cfddd4;padding:3px 7px;vertical-align:top;font-size:14px}th{background:#eaf2ee}h2{text-align:center;font-size:18px;margin:2px 0}h3{color:#0b4f3a;background:#eef5f1;border-radius:5px;padding:2px 9px;margin:8px 0 3px;font-size:16px}p{margin:1px 0}ul,ol{margin:1px 0}li{margin:0}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:4px}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:6px;padding:3px 7px;font-size:13.5px}.pdf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.pdf-sec{min-width:0}.urdu,[dir=rtl],.ste-urdu,.ste-urdu-inline{font-family:"Jameel Noori Nastaleeq","STE Jameel Urdu","Noto Nastaliq Urdu",serif!important;line-height:1.9!important;direction:rtl!important;text-align:right!important;letter-spacing:normal!important}';
+  st.textContent=(isEnPdf?'*{font-family:system-ui,Arial,sans-serif!important;line-height:1.45;letter-spacing:normal}th,td,h3,p,li{text-align:left}ul,ol{padding-left:20px;padding-right:0}':'*{font-family:"Jameel Noori Nastaleeq","STE Jameel Urdu","Noto Nastaliq Urdu",serif!important;line-height:1.78;letter-spacing:normal!important;word-spacing:normal!important}.ltr,.ltr *{font-family:system-ui,Arial,sans-serif!important;line-height:1.45;direction:ltr}th,td,h3,p,li,div{text-align:right}ul,ol{padding-right:20px;padding-left:0}')
+   +'*{box-sizing:border-box}table{width:100%;border-collapse:collapse;margin:2px 0 4px}th,td{border:1px solid #cfddd4;padding:2px 6px;vertical-align:top;font-size:14.5px;line-height:1.72}th{background:#eaf2ee}h2{text-align:center;font-size:18px;margin:2px 0}h3{color:#0b4f3a;background:#eef5f1;border-radius:5px;padding:1px 9px;margin:6px 0 2px;font-size:16.5px;line-height:1.55}p{margin:1px 0}ul,ol{margin:1px 0}li{margin:0}.meta{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:4px}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:6px;padding:2px 6px;font-size:12.5px;line-height:1.6}.pdf-row,.plan-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.pdf-sec,.plan-sec{min-width:0}.aeo-note{font-size:13.5px!important;line-height:1.65!important;margin:0}ol{list-style:none;counter-reset:qnum}ol li{counter-increment:qnum;position:relative;padding-right:26px}ol li::before{content:counter(qnum) \".\";position:absolute;right:0;top:0;font-weight:700;color:#0b4f3a}.urdu,[dir=rtl],.ste-urdu,.ste-urdu-inline{font-family:"Jameel Noori Nastaleeq","STE Jameel Urdu","Noto Nastaliq Urdu",serif!important;line-height:1.78!important;direction:rtl!important;text-align:right!important;letter-spacing:normal!important}';
   wrap.appendChild(st);document.body.appendChild(wrap);try{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}catch(e){}
   const pdf=new window.jspdf.jsPDF('p','mm','a4');
   const pw=210,ph=297,pageCss=Math.floor(ph/pw*794),totalH=wrap.scrollHeight;
-  if(totalH<=pageCss*1.06){
+  if(totalH<=pageCss*1.10){
    const canvas=await html2canvas(wrap,{scale:2,useCORS:true,backgroundColor:'#ffffff',windowHeight:totalH});
    const imgH=Math.min(ph,totalH*pw/794),imgW=imgH<ph?pw:pageCss/totalH*pw;
    pdf.addImage(canvas.toDataURL('image/jpeg',0.92),'JPEG',(pw-imgW)/2,0,imgW,imgH);
