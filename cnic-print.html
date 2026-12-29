@@ -169,7 +169,10 @@ label{margin-bottom:3px!important;font-size:.82rem!important}
 .actions{margin-top:10px!important}
 .actions button{min-height:44px!important;padding:10px!important}
 .note{margin:8px 0 0!important;font-size:.82rem!important}
-#preview{margin-top:6px!important;gap:18px!important}
+#preview{margin-top:6px!important;gap:18px!important;flex-wrap:nowrap!important;align-items:flex-start!important}
+#preview .sheet{flex:1 1 0!important;min-width:0!important}
+.sheet h3{background:#0b4f3a;color:#fff;padding:3px 12px;border-radius:999px;font-size:.82rem!important}
+@media(max-width:760px){#preview{flex-wrap:wrap!important}#preview .sheet{flex:1 1 100%!important}}
 #preview .sheet{margin:24px 0 6px!important}
 .site-footer{padding:12px!important;margin-top:14px!important}
 </style>
@@ -323,7 +326,7 @@ async function reprocess(){
   bt.innerHTML=backs.map(src=>`<img src="${src}" alt="Back">`).join('');
   render();
 }
-function readFiles(input,raw,thumbs){
+function readFiles(input,raw,thumbs,side){
   const files=[...input.files].slice(0,8);
   raw.length=0;thumbs.innerHTML='';
   let done=0;
@@ -332,12 +335,15 @@ function readFiles(input,raw,thumbs){
     const r=new FileReader();
     r.onload=e=>{raw[i]=e.target.result;
       const img=document.createElement('img');img.src=e.target.result;thumbs.appendChild(img);
+      // Foran preview: front left side, back right side — enhance baad mein hoga
+      if(side==='front')fronts=frontsRaw.filter(Boolean);else backs=backsRaw.filter(Boolean);
+      render();
       if(++done===files.length)reprocess();};
     r.readAsDataURL(f);
   });
 }
-$('frontInput').addEventListener('change',e=>readFiles(e.target,frontsRaw,$('frontThumbs')));
-$('backInput').addEventListener('change',e=>readFiles(e.target,backsRaw,$('backThumbs')));
+$('frontInput').addEventListener('change',e=>readFiles(e.target,frontsRaw,$('frontThumbs'),'front'));
+$('backInput').addEventListener('change',e=>readFiles(e.target,backsRaw,$('backThumbs'),'back'));
 ['pageSize','cardSize','copies','gap','fit','cutLines','mirrorBack'].forEach(id=>$(id).addEventListener('change',render));
 $('gap').addEventListener('input',render);
 function pick(arr,i){return arr.length?arr[i%arr.length]:null}
