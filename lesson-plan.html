@@ -31,10 +31,15 @@ h3{color:#0e6b4f;margin:18px 0 6px}ul,ol{margin:6px 0;padding-left:22px}li{margi
 #plan th,#plan td{text-align:right}
 #plan ul,#plan ol{padding-right:22px;padding-left:0}
 #plan .ltr{direction:ltr;text-align:left;font-family:system-ui,sans-serif;line-height:1.6}
-#plan:not(.en),#plan:not(.en) *{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1}
-#plan:not(.en) .ltr,#plan:not(.en) .ltr *{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important;line-height:1.6}
+#plan:not(.en):not(.bi),#plan:not(.en):not(.bi) *{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1}
+#plan:not(.en):not(.bi) .ltr,#plan:not(.en):not(.bi) .ltr *{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important;line-height:1.6}
 #plan.en,#plan.en *{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important;line-height:1.6}
-#plan.en .urdu,#plan.en [dir=rtl]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1}
+#plan.bi{direction:ltr;text-align:left;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.6}
+#plan.bi th,#plan.bi td{text-align:left}
+#plan.bi ul,#plan.bi ol{padding-left:22px;padding-right:0}
+#plan.bi .urdu-block{display:block;text-align:right;direction:rtl}
+#plan.bi li .urdu-block{display:block}
+#plan.en .urdu,#plan.en [dir=rtl],#plan.bi .urdu,#plan.bi [dir=rtl]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1}
 .slo-list .urdu,.slo-list [dir=rtl]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1}
 @media print{#plan:not(.en),#plan:not(.en) *{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important}}
 @media print{header,.no-print{display:none!important}body{background:#fff}.panel{box-shadow:none;border:0}#plan{display:block!important}}
@@ -66,6 +71,7 @@ const months=['April','May','August / September','October','November','December'
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const isUrdu=s=>/[\u0600-\u06FF]/.test(s||'');
 const txt=s=>isUrdu(s)?`<span class="urdu" dir="rtl">${esc(s)}</span>`:esc(s);
+const bi=(en,ur)=>`<span class="ltr" dir="ltr">${en}</span><span class="urdu urdu-block" dir="rtl" lang="ur">${ur}</span>`;
 const txtB=s=>isUrdu(s)?`<span class="urdu urdu-block" dir="rtl">${esc(s)}</span>`:`<span class="urdu urdu-block" dir="rtl" lang="ur">اردو ترجمہ / مفہوم: طالب علم اس SLO کے مطابق تصور کو سمجھ کر بیان اور اطلاق کر سکے گا۔</span><span class="ltr" dir="ltr">${esc(s)}</span>`;
 $('cls').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option>Class ${n}</option>`).join('');
 $('mon').innerHTML=months.map(m=>`<option>${m}</option>`).join('');
@@ -82,13 +88,19 @@ const ACT={
  Mathematics:{mat:'درس کتاب، وائٹ بورڈ، چارٹ / نمبر لائن، نوٹ بکس، گنتی کی اشیا یا اصل چیزیں',intro:'اصل زندگی کی مثال یا موضوع سے متعلق فوری ذہنی حساب کے سوال سے آغاز کریں۔',teach:'تصور بورڈ پر مرحلہ وار 2 تا 3 حل شدہ مثالوں کے ساتھ سمجھائیں۔ ہر مرحلے کے بعد سوالات پوچھیں۔',guided:'طلبہ جوڑوں میں / چھوٹے بورڈ پر اسی طرح کے سوالات حل کریں۔ استاد جانچے اور عام غلطیاں درست کرے۔',indep:'طلبہ مشق کے سوالات انفرادی طور پر نوٹ بک میں حل کریں۔',assess:'SLO پر مبنی 3 اختتامی سوالات دیں؛ اگلے سبق کی منصوبہ بندی کے لیے جوابات جمع کریں۔',home:'مشق کے باقی سوالات گھر کے کام کے طور پر مکمل کریں۔',proj:'روزمرہ زندگی سے موضوع کی ایک مثال چارٹ یا ماڈل کی صورت میں بنا کر لائیں۔',oral:'ایک سوال حل کرنے کا طریقہ مرحلہ وار زبانی سمجھائیں۔'},
  Science:{mat:'درس کتاب، وائٹ بورڈ، چارٹ / خاکہ، دستیاب اصل اشیا یا ماڈل',intro:'تصویر یا چیز دکھائیں یا دلچسپ سوال پوچھ کر روزمرہ زندگی سے جوڑیں۔',teach:'بورڈ پر نامزد خاکے کے ساتھ تصور سمجھائیں۔ طلبہ کے اردگرد کی مثالیں استعمال کریں۔',guided:'گروہوں میں طلبہ بحث / مشاہدہ / درجہ بندی کریں اور اپنے نتائج لکھیں۔',indep:'طلبہ خاکہ بنا کر نام لکھیں اور نوٹ بک میں سوالات کے جوابات دیں۔',assess:'زبانی سوالات اور SLO پر مبنی مختصر تحریری جانچ لیں۔',home:'خاکہ اور کلیدی نکات دہرائیں؛ گھر پر ایک مثال کا مشاہدہ کر کے لکھیں۔',proj:'موضوع کا نامزد خاکہ یا ماڈل بنا کر لائیں۔',oral:'اپنے مشاہدے کے نتائج زبانی کلاس کو بتائیں۔'}};
 const ACT_EN={mat:'Textbook, whiteboard, flashcards / word cards, notebooks',intro:'Show a picture or write 3 key words on the board. Ask students what they already know about the topic.',teach:'Read the text aloud with correct pronunciation. Explain key vocabulary with meanings and examples. Model the target structure on the board.',guided:'In pairs, students read the text / practise the structure. Teacher moves around, listens and corrects gently.',indep:'Students complete the written task in notebooks: sentences / answers using the new words and structure.',assess:'Ask 4-5 oral questions; check notebooks of a few students against the SLO.',home:'Learn the new words with meanings and write 5 sentences at home.',proj:'Make flashcards of the new words or a small poster on the topic.',oral:'Speak 5 sentences using the new words in class.'};
+const ACT_EN_SUB={
+ Mathematics:{mat:'Textbook, whiteboard, chart / number line, notebooks, counters or real objects',intro:'Start with a real-life example or a quick mental-math question related to the topic.',teach:'Explain the concept step by step on the board with 2-3 solved examples. Ask questions after each step.',guided:'Students solve similar questions in pairs / on small boards. Teacher checks and corrects common mistakes.',indep:'Students solve the exercise questions individually in notebooks.',assess:'Give 3 exit questions based on the SLO; collect responses to plan the next lesson.',home:'Complete the remaining exercise questions as homework.',proj:'Bring one real-life example of the topic as a chart or model.',oral:'Explain the method of solving one question step by step orally.'},
+ Science:{mat:'Textbook, whiteboard, chart / diagram, available real objects or models',intro:'Show a picture or object, or ask an interesting question and connect it to daily life.',teach:'Explain the concept with a labelled diagram on the board. Use examples from students\' surroundings.',guided:'In groups, students discuss / observe / classify and record their findings.',indep:'Students draw and label the diagram and answer questions in notebooks.',assess:'Take oral questions and a short written check based on the SLO.',home:'Revise the diagram and key points; observe one example at home and write about it.',proj:'Bring a labelled diagram or model of the topic.',oral:'Tell the class your observation findings orally.'}};
+const INFO_EN_SUB={
+ Mathematics:{words:'Explain the mathematics terms of the topic in simple words with an example.',mist:'Skipping steps, not writing units, and starting calculations without reading the question.',tips:'Do one solved example step by step on the board, then let students try a similar question. Show the common mistake on the board and correct it.'},
+ Science:{words:'Explain scientific terms with a labelled diagram; write difficult words on the board.',mist:'Labelling the diagram at the wrong place, and copying book sentences instead of observing.',tips:'Start by showing a real object or picture; let students guess first, then explain the concept.'}};
 const UR2EN=[['سبق منصوبہ','Lesson Plan'],['جماعت:','Class:'],['مضمون:','Subject:'],['مہینہ:','Month:'],['دورانیہ:','Duration:'],['منٹ','minutes'],['باب / موضوع:','Chapter / Topic:'],['تاریخ:','Date:'],['استاد:','Teacher:'],['اسکول:','School:'],['طالب علم کے تعلیمی نتائج (SLOs)','Student Learning Outcomes (SLOs)'],['تعلیمی مقاصد','Learning Objectives'],['سبق کے اختتام پر طلبہ اس قابل ہوں گے کہ:','By the end of the lesson, students will be able to:'],['تدریسی امداد / مواد','Teaching Aids / Materials'],['سبق کا طریقہ کار','Lesson Procedure'],['مرحلہ','Stage'],['وقت','Time'],['استاد اور طالب علم کی سرگرمی','Teacher and Student Activity'],['تعارف / آغاز','Introduction / Starter'],['براہ راست تدریس','Direct Teaching'],['رہنمائی کے ساتھ مشق','Guided Practice'],['خود مختار مشق','Independent Practice'],['جانچ اور اختتام','Assessment and Closure'],['مرکز:','Focus:'],['اہم نکات کا خلاصہ بیان کریں اور شرکت کی حوصلہ افزائی کریں۔','Summarise the main points and appreciate participation.'],['جانچ','Assessment'],['گھر کا کام','Homework'],['تدریسی مشاہدہ — 7 اشاریوں سے مطابقت','Teaching Observation - 7 Indicators Alignment'],['اشاریہ','Indicator'],['یہ سبق اسے کیسے پورا کرتا ہے','How this lesson covers it'],['سبق منصوبہ بندی','Lesson Planning'],['یہ منظور شدہ، نصاب سے ہم آہنگ منصوبہ کلاس میں موجود ہے اور مرحلہ وار اس پر عمل کیا جاتا ہے۔','This approved, curriculum-aligned plan is available in class and followed stage by stage.'],['تعلیمی مقاصد کی وضاحت','Learning Objectives Clarity'],['استاد آغاز میں مقاصد بیان کرتا ہے، بورڈ پر لکھتا ہے اور اختتام پر ان کی طرف واپس اشارہ کرتا ہے۔','Teacher states the objectives at the start, writes them on the board, and refers back to them at closure.'],['مواد کی درستی اور پیشکش','Content Accuracy and Delivery'],['مواد درست، جماعت کی سطح کے مطابق اور واضح مثالوں کے ساتھ پیش کیا جاتا ہے:','Content is correct, grade-level appropriate, and delivered with clear examples:'],['تفریقی تدریس','Differentiated Instruction'],['مدد:','Support:'],['سست سیکھنے والوں کے لیے رہنمائی والی مثالیں، لفظ بینک / مرحلہ کارڈ اور جوڑے کی مدد۔','guided examples, word bank / step cards and pair help for slow learners.'],['بنیادی:','Core:'],['تمام طلبہ کے لیے مرکزی کام۔','the main task for all students.'],['چیلنج:','Challenge:'],['تیز سیکھنے والوں کے لیے ایک اضافی سوال۔','one extension question for fast learners.'],['طلبہ کی دلچسپی اور شرکت','Students Engagement and Participation'],['طلبہ پورے سبق میں سوالات پوچھتے اور جواب دیتے ہیں: آغاز کی گفتگو، جوڑا/گروہ کا کام اور ہر مرحلے کے بعد ہاتھ اٹھا کر جانچ۔','Students ask questions and respond throughout: starter discussion, pair/group work, and hands-up checks after each stage.'],['کلاس روم اور وقت کا انتظام','Classroom and Time Management'],['ہر مرحلہ مقررہ وقت کے مطابق ہے (کل ','Every stage is timed ('],['مواد سبق سے پہلے تیار ہے اور تبدیلیاں تیز ہیں۔','materials are ready before the lesson and transitions are quick.'],['سبق میں جانچ اور ردعمل','Assessment and Response in Lesson'],['استاد رہنمائی والی مشق اور اختتام پر سمجھ جانچتا ہے اور انفرادی طلبہ کو مخصوص رائے دیتا ہے۔','Teacher checks understanding during guided practice and at closure, and gives specific feedback to individual students.'],['تفریقی کام','Differentiated Tasks'],['مدد گروہ:','Support group:'],['حل شدہ مثال / لفظ بینک سامنے رکھ کر کام مکمل کریں۔','complete the task with the worked example / word bank in front of them.'],['بنیادی گروہ:','Core group:'],['مرکزی کام خود مختار طور پر مکمل کریں۔','complete the main task independently.'],['چیلنج گروہ:','Challenge group:'],['اضافی سوال حل کریں اور اپنا طریقہ کلاس کو سمجھائیں۔','attempt the extension question and explain their method to the class.'],['دلچسپی کے سوالات','Engagement Questions'],['آپ ','What do you already know about '],[' کے بارے میں پہلے سے کیا جانتے ہیں؟','?'],['کیا آپ اپنی مثال دے سکتے ہیں؟','Can you give your own example?'],['آپ کو کیسے معلوم کہ آپ کا جواب درست ہے؟','How do you know your answer is correct?'],['آج آپ نے سب سے اہم چیز کیا سیکھی؟','What was the most important thing you learned today?'],['استاد کی عکاسی','Teacher Reflection'],['کیا اچھا رہا؟ کن طلبہ کو اضافی مدد چاہیے؟ اگلی بار میں کیا تبدیلی کروں گا؟','What worked well? Which students need extra support? What will I change next time?'],['استاد کے لیے معلومات','Information for Teachers'],['کلیدی تصورات:','Key Concepts:'],['مشکل الفاظ:','Difficult Words:'],['عام غلطیاں:','Common Mistakes:'],['تدریسی مشورے:','Teaching Tips:'],['ترقی / سرگرمیاں','Development'],['سرگرمی 1','Activity 1'],['سرگرمی 2','Activity 2'],['اختتام / خلاصہ','Conclusion / Wrap Up'],['پیروی کا کام','Follow Up'],['منصوبہ (پراجیکٹ):','Project:'],['زبانی کام:','Oral Assignment:'],['گھر کا کام:','Homework:'],['درسی کتاب کا صفحہ:','Textbook Page:']];
 
 $('make').onclick=()=>{
  const rows=JSON.parse($('sloSel').dataset.rows||'[]');
  const sel=rows[+$('sloSel').value]?[rows[+$('sloSel').value]]:[];
  if(!sel.length){alert('Please select an SLO.');return;}
- const dur=+$('dur').value, isEn=$('sub').value==='English', a=isEn?ACT_EN:(ACT[$('sub').value]||ACT.English);
+ const dur=+$('dur').value, isEn=$('sub').value==='English', isBi=$('sub').value==='Mathematics'||$('sub').value==='Science', a=isEn?ACT_EN:(ACT[$('sub').value]||ACT.English);
  const t=[Math.max(3,Math.round(dur*.12)),Math.round(dur*.35),Math.round(dur*.25),Math.round(dur*.18)];
  t.push(Math.max(2,dur-t.reduce((x,y)=>x+y,0)));
  const date=new Date().toLocaleDateString('en-GB');
@@ -142,7 +154,81 @@ $('make').onclick=()=>{
  <li>آپ کو کیسے معلوم کہ آپ کا جواب درست ہے؟</li>
  <li>آج آپ نے سب سے اہم چیز کیا سیکھی؟</li></ol>
  <h3>استاد کی عکاسی</h3><p>کیا اچھا رہا؟ کن طلبہ کو اضافی مدد چاہیے؟ اگلی بار میں کیا تبدیلی کروں گا؟</p><div class="plan-footer pdf-hide">SAJID THE EDUCATIONAL HELPER</div>`;
- if(isEn){let h=$('plan').innerHTML;UR2EN.forEach(p=>{h=h.split(p[0]).join(p[1])});h=h.replace(/<span class="urdu urdu-block" dir="rtl" lang="ur">اردو ترجمہ \/ مفہوم:[^<]*<\/span>/g,'');$('plan').innerHTML=h;$('plan').classList.add('en');$('plan').dir='ltr';$('plan').style.direction='ltr';$('plan').style.textAlign='left';$('plan').style.fontFamily='system-ui,sans-serif';}else{$('plan').classList.remove('en');$('plan').dir='rtl';$('plan').style.direction='rtl';$('plan').style.textAlign='right';$('plan').style.fontFamily="'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif";}
+ if(isEn){$('plan').classList.remove('bi');let h=$('plan').innerHTML;UR2EN.forEach(p=>{h=h.split(p[0]).join(p[1])});h=h.replace(/<span class="urdu urdu-block" dir="rtl" lang="ur">اردو ترجمہ \/ مفہوم:[^<]*<\/span>/g,'');$('plan').innerHTML=h;$('plan').classList.add('en');$('plan').dir='ltr';$('plan').style.direction='ltr';$('plan').style.textAlign='left';$('plan').style.fontFamily='system-ui,sans-serif';}else{$('plan').classList.remove('en');$('plan').classList.remove('bi');$('plan').dir='rtl';$('plan').style.direction='rtl';$('plan').style.textAlign='right';$('plan').style.fontFamily="'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif";}
+
+ if(isBi){
+  const aEn=ACT_EN_SUB[$('sub').value], infoEn=INFO_EN_SUB[$('sub').value], infoUr=INFO_UR[$('sub').value];
+  const H=(en,ur)=>`<h3>${en} <span class="urdu" dir="rtl" lang="ur">/ ${ur}</span></h3>`;
+  const sloUr='اردو مفہوم: طالب علم اس SLO کے مطابق تصور کو سمجھ کر بیان اور اطلاق کر سکے گا۔';
+  $('plan').innerHTML=`
+  <div class="sub pdf-hide">SAJID THE EDUCATIONAL HELPER</div><h2 class="pdf-hide">Lesson Plan <span class="urdu" dir="rtl" lang="ur">/ سبق منصوبہ</span></h2>
+  <div class="meta">
+  <div><b>Class / <span class="urdu" dir="rtl">جماعت</span>:</b> ${esc($('cls').value)}</div>
+  <div><b>Subject / <span class="urdu" dir="rtl">مضمون</span>:</b> ${esc($('sub').value)}</div>
+  <div><b>Month / <span class="urdu" dir="rtl">مہینہ</span>:</b> ${esc($('mon').value)}</div>
+  <div><b>Duration / <span class="urdu" dir="rtl">دورانیہ</span>:</b> ${dur} minutes / <span class="urdu" dir="rtl">منٹ</span></div>
+  <div><b>Chapter / Topic / <span class="urdu" dir="rtl">باب / موضوع</span>:</b> ${txt(sel[0].chapter)}</div>
+  <div><b>Date / <span class="urdu" dir="rtl">تاریخ</span>:</b> ${date}</div>
+  ${$('teacher').value?`<div><b>Teacher / <span class="urdu" dir="rtl">استاد</span>:</b> ${esc($('teacher').value)}</div>`:''}
+  ${$('school').value?`<div><b>School / <span class="urdu" dir="rtl">اسکول</span>:</b> ${esc($('school').value)}</div>`:''}
+  ${$('tbpage').value?`<div><b>Textbook Page / <span class="urdu" dir="rtl">درسی کتاب کا صفحہ</span>:</b> ${esc($('tbpage').value)}</div>`:''}
+  </div>
+  ${H('Student Learning Outcomes (SLOs)','طالب علم کے تعلیمی نتائج')}
+  <ul>${sel.map(x=>`<li>${bi(esc(x.slo_desc),sloUr)}</li>`).join('')}</ul>
+  ${H('Learning Objectives','تعلیمی مقاصد')}
+  <p>${bi('By the end of the lesson, students will be able to:','سبق کے اختتام پر طلبہ اس قابل ہوں گے کہ:')}</p>
+  <ul>${sel.map(x=>`<li>${bi(esc(x.slo_desc.replace(/^Students will be able to /i,'')),sloUr)}</li>`).join('')}</ul>
+  ${H('Teaching Aids / Materials','تدریسی امداد / مواد')}
+  <p>${bi(esc(aEn.mat)+($('tbpage').value?' (Textbook Page: '+esc($('tbpage').value)+')':''),esc(a.mat)+($('tbpage').value?' (درسی کتاب کا صفحہ: '+esc($('tbpage').value)+')':''))}</p>
+  ${H('Information for Teachers','استاد کے لیے معلومات')}
+  <ul>
+  <li>${bi('<b>Key Concepts:</b> '+esc(topic)+' - '+sel.map(x=>esc(x.slo_desc)).join('; '),'<b>کلیدی تصورات:</b> '+esc(topic)+' - '+sel.map(x=>esc(x.slo_desc)).join('; '))}</li>
+  <li>${bi('<b>Difficult Words:</b> '+infoEn.words,'<b>مشکل الفاظ:</b> '+infoUr.words)}</li>
+  <li>${bi('<b>Common Mistakes:</b> '+infoEn.mist,'<b>عام غلطیاں:</b> '+infoUr.mist)}</li>
+  <li>${bi('<b>Teaching Tips:</b> '+infoEn.tips,'<b>تدریسی مشورے:</b> '+infoUr.tips)}</li>
+  </ul>
+  ${H('Lesson Procedure','سبق کا طریقہ کار')}
+  <table><tr><th style="width:22%">Stage / <span class="urdu" dir="rtl">مرحلہ</span></th><th style="width:13%">Time / <span class="urdu" dir="rtl">وقت</span></th><th>Teacher and Student Activity / <span class="urdu" dir="rtl">استاد اور طالب علم کی سرگرمی</span></th></tr>
+  <tr><td><b>Introduction / Starter</b><span class="urdu urdu-block" dir="rtl">تعارف / آغاز</span></td><td>${t[0]} minutes / <span class="urdu" dir="rtl">منٹ</span></td><td>${bi(esc(aEn.intro),esc(a.intro))}</td></tr>
+  <tr><td><b>Development — Activity 1 (Direct Teaching)</b><span class="urdu urdu-block" dir="rtl">ترقی / سرگرمیاں — سرگرمی 1 (براہ راست تدریس)</span></td><td>${t[1]} minutes / <span class="urdu" dir="rtl">منٹ</span></td><td>${bi(esc(aEn.teach)+'<br><b>Focus:</b> '+sel.map(x=>esc(x.category||x.chapter)).join('; '),esc(a.teach)+'<br><b>مرکز:</b> '+sel.map(x=>esc(x.category||x.chapter)).join('; '))}</td></tr>
+  <tr><td><b>Development — Activity 2 (Guided + Independent Practice)</b><span class="urdu urdu-block" dir="rtl">ترقی / سرگرمیاں — سرگرمی 2 (رہنمائی اور خود مختار مشق)</span></td><td>${t[2]+t[3]} minutes / <span class="urdu" dir="rtl">منٹ</span></td><td>${bi(esc(aEn.guided)+'<br>'+esc(aEn.indep),esc(a.guided)+'<br>'+esc(a.indep))}</td></tr>
+  <tr><td><b>Conclusion / Wrap Up</b><span class="urdu urdu-block" dir="rtl">اختتام / خلاصہ</span></td><td>${t[4]} minutes / <span class="urdu" dir="rtl">منٹ</span></td><td>${bi('Summarise the main points, refer back to the objectives and appreciate participation.','اہم نکات کا خلاصہ بیان کریں، مقاصد کی طرف واپس اشارہ کریں اور شرکت کی حوصلہ افزائی کریں۔')}</td></tr></table>
+  ${H('Assessment','جانچ')}
+  <p>${bi(esc(aEn.assess),esc(a.assess))}</p>
+  ${H('Follow Up','پیروی کا کام')}
+  <ul>
+  <li>${bi('<b>Homework:</b> '+esc(aEn.home),'<b>گھر کا کام:</b> '+esc(a.home))}</li>
+  <li>${bi('<b>Project:</b> '+esc(aEn.proj),'<b>منصوبہ (پراجیکٹ):</b> '+esc(a.proj||a.home))}</li>
+  <li>${bi('<b>Oral Assignment:</b> '+esc(aEn.oral),'<b>زبانی کام:</b> '+esc(a.oral||a.home))}</li>
+  </ul>
+  ${H('Teaching Observation — 7 Indicators Alignment','تدریسی مشاہدہ — 7 اشاریوں سے مطابقت')}
+  <table><tr><th style="width:6%">#</th><th style="width:34%">Indicator / <span class="urdu" dir="rtl">اشاریہ</span></th><th>How this lesson covers it / <span class="urdu" dir="rtl">یہ سبق اسے کیسے پورا کرتا ہے</span></th></tr>
+  <tr><td>1</td><td>${bi('<b>Lesson Planning</b>','<b>سبق منصوبہ بندی</b>')}</td><td>${bi('This approved, curriculum-aligned plan is available in class and followed stage by stage.','یہ منظور شدہ، نصاب سے ہم آہنگ منصوبہ کلاس میں موجود ہے اور مرحلہ وار اس پر عمل کیا جاتا ہے۔')}</td></tr>
+  <tr><td>2</td><td>${bi('<b>Learning Objectives Clarity</b>','<b>تعلیمی مقاصد کی وضاحت</b>')}</td><td>${bi('Teacher states the objectives at the start, writes them on the board, and refers back to them at closure.','استاد آغاز میں مقاصد بیان کرتا ہے، بورڈ پر لکھتا ہے اور اختتام پر ان کی طرف واپس اشارہ کرتا ہے۔')}</td></tr>
+  <tr><td>3</td><td>${bi('<b>Content Accuracy and Delivery</b>','<b>مواد کی درستی اور پیشکش</b>')}</td><td>${bi('Content is correct, grade-level appropriate, and delivered with clear examples: '+sel.map(x=>esc(x.category||x.chapter)).join('; ')+'.','مواد درست، جماعت کی سطح کے مطابق اور واضح مثالوں کے ساتھ پیش کیا جاتا ہے: '+sel.map(x=>esc(x.category||x.chapter)).join('; ')+'.')}</td></tr>
+  <tr><td>4</td><td>${bi('<b>Differentiated Instruction</b>','<b>تفریقی تدریس</b>')}</td><td>${bi('<b>Support:</b> guided examples, word bank / step cards and pair help for slow learners. <b>Core:</b> the main task for all students. <b>Challenge:</b> one extension question for fast learners.','<b>مدد:</b> سست سیکھنے والوں کے لیے رہنمائی والی مثالیں، لفظ بینک / مرحلہ کارڈ اور جوڑے کی مدد۔ <b>بنیادی:</b> تمام طلبہ کے لیے مرکزی کام۔ <b>چیلنج:</b> تیز سیکھنے والوں کے لیے ایک اضافی سوال۔')}</td></tr>
+  <tr><td>5</td><td>${bi('<b>Students Engagement and Participation</b>','<b>طلبہ کی دلچسپی اور شرکت</b>')}</td><td>${bi('Students ask questions and respond throughout: starter discussion, pair/group work, and hands-up checks after each stage.','طلبہ پورے سبق میں سوالات پوچھتے اور جواب دیتے ہیں: آغاز کی گفتگو، جوڑا/گروہ کا کام اور ہر مرحلے کے بعد ہاتھ اٹھا کر جانچ۔')}</td></tr>
+  <tr><td>6</td><td>${bi('<b>Classroom and Time Management</b>','<b>کلاس روم اور وقت کا انتظام</b>')}</td><td>${bi('Every stage is timed ('+dur+' minutes in total); materials are ready before the lesson and transitions are quick.','ہر مرحلہ مقررہ وقت کے مطابق ہے (کل '+dur+' منٹ)؛ مواد سبق سے پہلے تیار ہے اور تبدیلیاں تیز ہیں۔')}</td></tr>
+  <tr><td>7</td><td>${bi('<b>Assessment and Response in Lesson</b>','<b>سبق میں جانچ اور ردعمل</b>')}</td><td>${bi('Teacher checks understanding during guided practice and at closure, and gives specific feedback to individual students.','استاد رہنمائی والی مشق اور اختتام پر سمجھ جانچتا ہے اور انفرادی طلبہ کو مخصوص رائے دیتا ہے۔')}</td></tr></table>
+  ${H('Differentiated Tasks','تفریقی کام')}
+  <ul>
+  <li>${bi('<b>Support group:</b> complete the task with the worked example / word bank in front of them.','<b>مدد گروہ:</b> حل شدہ مثال / لفظ بینک سامنے رکھ کر کام مکمل کریں۔')}</li>
+  <li>${bi('<b>Core group:</b> complete the main task independently.','<b>بنیادی گروہ:</b> مرکزی کام خود مختار طور پر مکمل کریں۔')}</li>
+  <li>${bi('<b>Challenge group:</b> attempt the extension question and explain their method to the class.','<b>چیلنج گروہ:</b> اضافی سوال حل کریں اور اپنا طریقہ کلاس کو سمجھائیں۔')}</li>
+  </ul>
+  ${H('Engagement Questions','دلچسپی کے سوالات')}
+  <ol>
+  <li>${bi('What do you already know about '+esc(sel[0].chapter)+'?','آپ '+esc(sel[0].chapter)+' کے بارے میں پہلے سے کیا جانتے ہیں؟')}</li>
+  <li>${bi('Can you give your own example?','کیا آپ اپنی مثال دے سکتے ہیں؟')}</li>
+  <li>${bi('How do you know your answer is correct?','آپ کو کیسے معلوم کہ آپ کا جواب درست ہے؟')}</li>
+  <li>${bi('What was the most important thing you learned today?','آج آپ نے سب سے اہم چیز کیا سیکھی؟')}</li>
+  </ol>
+  ${H('Teacher Reflection','استاد کی عکاسی')}
+  <p>${bi('What worked well? Which students need extra support? What will I change next time?','کیا اچھا رہا؟ کن طلبہ کو اضافی مدد چاہیے؟ اگلی بار میں کیا تبدیلی کروں گا؟')}</p>
+  <div class="plan-footer pdf-hide">SAJID THE EDUCATIONAL HELPER</div>`;
+  $('plan').classList.remove('en');$('plan').classList.add('bi');$('plan').dir='ltr';
+  $('plan').style.direction='ltr';$('plan').style.textAlign='left';$('plan').style.fontFamily='system-ui,sans-serif';
+ }
  $('plan').style.display='block';$('printBtn').style.display='block';
  $('plan').scrollIntoView({behavior:'smooth'});
 };
@@ -155,11 +241,11 @@ $('printBtn').onclick=async()=>{
   try{await document.fonts.load('20px "Jameel Noori Nastaleeq"','اردو سبق');await document.fonts.ready;}catch(e){}
   const plan=$('plan');
   const wrap=document.createElement('div');
-  const isEnPdf=$('sub').value==='English';wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#0b4f3a;padding:6px 10px;box-sizing:border-box;font-size:14px;direction:'+(isEnPdf?'ltr':'rtl')+';font-family:'+(isEnPdf?'system-ui,Arial,sans-serif':"'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif")+';line-height:'+(isEnPdf?'1.6':'1.9');
+  const isBiPdf=$('sub').value==='Mathematics'||$('sub').value==='Science';const isEnPdf=$('sub').value==='English'||isBiPdf;wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#0b4f3a;padding:6px 10px;box-sizing:border-box;font-size:14px;direction:'+(isEnPdf?'ltr':'rtl')+';font-family:'+(isEnPdf?'system-ui,Arial,sans-serif':"'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif")+';line-height:'+(isEnPdf?'1.6':'1.9');
   const clone=plan.cloneNode(true);clone.querySelectorAll('.pdf-hide').forEach(el=>el.remove());
-  wrap.innerHTML='<div style="text-align:center;margin-bottom:10px"><div style="letter-spacing:2px;color:#0e6b4f;font-weight:700;font-size:13px">'+(isEnPdf?'LESSON PLAN':'سبق منصوبہ')+'</div></div>'+clone.innerHTML;
+  wrap.innerHTML='<div style="text-align:center;margin-bottom:10px"><div style="letter-spacing:2px;color:#0e6b4f;font-weight:700;font-size:13px">'+(isBiPdf?'LESSON PLAN / <span class="urdu" dir="rtl">سبق منصوبہ</span>':isEnPdf?'LESSON PLAN':'سبق منصوبہ')+'</div></div>'+clone.innerHTML;
   const st=document.createElement('style');
-  st.textContent=(isEnPdf?'*{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:left}ul,ol{padding-left:22px;padding-right:0}':'*{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:1.9}.ltr,.ltr *{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:right}ul,ol{padding-right:22px;padding-left:0}')+'table{width:100%;border-collapse:collapse}th,td{border:1px solid #dfe7e2;padding:8px;vertical-align:top;font-size:13px}th{background:#eaf2ee}h2{text-align:center}h3{color:#0e6b4f;font-size:16px;margin:14px 0 4px}ul,ol{list-style:none;margin:4px 0;padding-right:6px;padding-left:6px}li{margin:2px 0}li .urdu-block{display:inline}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:8px;padding:8px;font-size:13px}.urdu,[dir=rtl]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:2.1;direction:rtl;unicode-bidi:isolate}.urdu-block{display:block;text-align:right;direction:rtl}';
+  st.textContent=(isEnPdf?'*{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:left}ul,ol{padding-left:22px;padding-right:0}':'*{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:1.9}.ltr,.ltr *{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:right}ul,ol{padding-right:22px;padding-left:0}')+'table{width:100%;border-collapse:collapse}th,td{border:1px solid #dfe7e2;padding:8px;vertical-align:top;font-size:13px}th{background:#eaf2ee}h2{text-align:center}h3{color:#0e6b4f;font-size:16px;margin:14px 0 4px}ul,ol{list-style:none;margin:4px 0;padding-right:6px;padding-left:6px}li{margin:2px 0}li .urdu-block{display:inline}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:8px;padding:8px;font-size:13px}.urdu,[dir=rtl]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:2.1;direction:rtl;unicode-bidi:isolate}.urdu-block{display:block;text-align:right;direction:rtl}'+(isBiPdf?'li .urdu-block{display:block!important;text-align:right}.ltr{display:block;text-align:left}':'');
   wrap.appendChild(st);document.body.appendChild(wrap);
   const pdf=new window.jspdf.jsPDF('p','mm','a4');
   const pw=210,ph=297,margin=15,contentW=pw-margin*2,topY=24,bottomY=ph-14;
