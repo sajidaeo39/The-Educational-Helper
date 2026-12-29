@@ -147,36 +147,60 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0e6b4f!important;outl
 input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 @media print{.ste-urdu,[lang="ur"],[dir="rtl"],.urdu,.urdu-question,.urdu-option{direction:rtl!important;text-align:right!important;font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1!important}}
 </style>
+<style id="cnic-compact">
+.wrap{padding:10px 16px!important}
+.brandbar{padding:8px 16px!important}
+.brandbar a{font-size:1.05rem!important}
+.brandbar .slogan{display:inline!important;margin-left:10px;font-size:.8rem!important}
+header{padding:10px 0!important}
+header h1{font-size:1.2rem!important}
+.card{padding:12px 14px!important;margin-top:10px!important;border-radius:14px!important}
+.card h2{margin:0 0 8px!important;font-size:.98rem!important}
+.grid{gap:10px!important}
+.upload{padding:10px!important;border-radius:12px!important}
+.upload .btn{padding:9px 16px!important}
+.upload p{margin:5px 0 0!important;font-size:.8rem!important}
+.thumbs{margin-top:6px!important}
+.thumbs img{width:72px!important;height:45px!important}
+.settings{gap:8px 14px!important}
+.settings select,.settings input[type=number]{min-height:38px!important;padding:7px 10px!important}
+.settings .check{min-height:38px!important}
+label{margin-bottom:3px!important;font-size:.82rem!important}
+.actions{margin-top:10px!important}
+.actions button{min-height:44px!important;padding:10px!important}
+.note{margin:8px 0 0!important;font-size:.82rem!important}
+#preview{margin-top:6px!important;gap:18px!important}
+#preview .sheet{margin:24px 0 6px!important}
+.site-footer{padding:12px!important;margin-top:14px!important}
+</style>
 </head>
 <body>
 <div class="brandbar"><a href="./">Sajid The Educational Helper<span class="slogan">Everything for your school, in one place.</span></a></div>
 <header><div class="wrap">
 <h1>CNIC Print Tool — 8 Copies Per Page</h1>
-<p>Page 1 is the Front Side and Page 2 is the Back Side. In the preview, both pages appear side by side, with print-friendly quality.</p>
 </div></header>
 <div class="wrap">
 
 <div class="card">
-<h2>Step 1: Upload CNIC photos</h2>
+<h2>1. Upload CNIC photos</h2>
 <div class="grid">
 <div class="upload">
 <label class="btn" for="frontInput">Upload Front Side</label>
 <input type="file" id="frontInput" accept="image/*" multiple>
-<p>One CNIC front photo, or front photos of 8 different CNICs (max 8)</p>
+<p>1 photo = 8 copies · max 8</p>
 <div class="thumbs" id="frontThumbs"></div>
 </div>
 <div class="upload">
 <label class="btn" for="backInput">Upload Back Side</label>
 <input type="file" id="backInput" accept="image/*" multiple>
-<p>Upload back photos in the same order (max 8)</p>
+<p>Same order · max 8</p>
 <div class="thumbs" id="backThumbs"></div>
 </div>
 </div>
-<p class="note">If you upload only <b>1 front + 1 back</b>, you get <b>8 copies</b> of the same CNIC. If you upload 8 front + 8 back photos, 8 different CNICs appear on one page. Photos stay in your browser only; they are not uploaded anywhere.</p>
 </div>
 
 <div class="card">
-<h2>Step 2: Settings</h2>
+<h2>2. Settings</h2>
 <div class="settings">
 <div><label>Page Size</label>
 <select id="pageSize">
@@ -212,10 +236,10 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <button id="pdfBtn">⬇ Download PDF</button>
 <button id="clearBtn">Clear</button>
 </div>
-<p class="note"><b>Print settings:</b> Set Paper Size = A4 and Scale = <b>100% / Actual Size</b> (do not use Fit to Page). Page 1 prints the Front Side and Page 2 prints the Back Side. Photo quality is adjusted automatically for print (brightened on the photo itself), so the copy does not come out black or too dark and stays readable in preview, print and PDF. Use <b>Download PDF</b> for a direct PDF file (Page 1 Front, Page 2 Back).</p>
+<p class="note">Print: Paper A4, Scale <b>100%</b>. Photos stay in your browser.</p>
 </div>
 
-<h2 id="previewTitle" style="color:var(--green)">Preview</h2>
+<h2 id="previewTitle" style="color:var(--green);margin:10px 0 0;font-size:1rem">Preview — Page 1 Front · Page 2 Back</h2>
 <div id="preview"></div>
 <p class="note" style="text-align:center">© 2026 Sajid The Educational Helper — Everything for your school, in one place.</p>
 </div>
@@ -231,7 +255,7 @@ function enhance(src){
     const img=new Image();
     img.onload=()=>{
       try{
-        const maxW=2200,scale=Math.min(1,maxW/img.naturalWidth);
+        const maxW=2800,scale=Math.min(1,maxW/img.naturalWidth);
         const c=document.createElement('canvas');
         c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
         const x=c.getContext('2d',{willReadFrequently:true});
@@ -251,19 +275,40 @@ function enhance(src){
         const lut=new Uint8ClampedArray(256);
         for(let v=0;v<256;v++){
           let t=(v-lo)/(hi-lo);t=Math.max(0,Math.min(1,t));
-          t=Math.pow(t,0.72);              // gamma: lift shadows/midtones strongly
+          t=Math.pow(t,0.80);              // gamma: lift shadows, keep detail
           let o=t*255;
-          o=o*0.94+16;                     // lift pure black to dark grey (no black print)
+          o=o*0.96+10;                     // lift pure black (no black print), keep contrast
           if(o>242)o=255;                  // clean white background
           lut[v]=o;
         }
         for(let i=0;i<d.length;i+=4){
           let r=lut[d[i]],g=lut[d[i+1]],b=lut[d[i+2]];
-          const avg=(r+g+b)/3, sat=0.92;  // slight desaturate for clean print
+          const avg=(r+g+b)/3, sat=0.97;  // keep colours natural
           d[i]=avg+(r-avg)*sat; d[i+1]=avg+(g-avg)*sat; d[i+2]=avg+(b-avg)*sat; d[i+3]=255;
         }
         x.putImageData(id,0,0);
-        res(c.toDataURL('image/jpeg',0.96));
+        // Unsharp mask: text aur chehra wazeh (sharp) karo
+        try{
+          const blur=document.createElement('canvas');
+          blur.width=Math.max(1,Math.round(c.width/3));blur.height=Math.max(1,Math.round(c.height/3));
+          const bx=blur.getContext('2d');bx.imageSmoothingEnabled=true;bx.imageSmoothingQuality='high';
+          bx.drawImage(c,0,0,blur.width,blur.height);
+          const soft=document.createElement('canvas');soft.width=c.width;soft.height=c.height;
+          const sx2=soft.getContext('2d',{willReadFrequently:true});
+          sx2.imageSmoothingEnabled=true;sx2.imageSmoothingQuality='high';
+          sx2.drawImage(blur,0,0,c.width,c.height);
+          const sharp=x.getImageData(0,0,c.width,c.height),sd=sharp.data;
+          const softData=sx2.getImageData(0,0,c.width,c.height).data;
+          const amt=0.85;
+          for(let i=0;i<sd.length;i+=4){
+            for(let k=0;k<3;k++){
+              const v=sd[i+k]+(sd[i+k]-softData[i+k])*amt;
+              sd[i+k]=v<0?0:v>255?255:v;
+            }
+          }
+          x.putImageData(sharp,0,0);
+        }catch(e2){}
+        res(c.toDataURL('image/jpeg',0.98));
       }catch(e){res(src);}
     };
     img.onerror=()=>res(src);
@@ -360,7 +405,7 @@ function render(){
   // scale sheets to fit container width
   document.querySelectorAll('.sheet').forEach(sh=>{
     const pw=parseFloat(sh.dataset.pw),ph=parseFloat(sh.dataset.ph);
-    const avail=sh.parentElement.clientWidth;const w=Math.min(avail>760?(avail-28)/2:avail,pw*2.6);
+    const avail=sh.parentElement.clientWidth;const w=Math.min(avail>760?(avail-18)/2:avail,560);
     sh.style.width=w+'px';sh.style.height=(w*ph/pw)+'px';
   });
 }
@@ -423,7 +468,7 @@ function slotImage(src,wMm,hMm){
         else{sw=img.naturalWidth;sh=sw/target;sx=0;sy=(img.naturalHeight-sh)/2;}
         x.drawImage(img,sx,sy,sw,sh,0,0,W,H);
       }
-      res(c.toDataURL('image/jpeg',0.96));
+      res(c.toDataURL('image/jpeg',0.98));
     };
     img.onerror=()=>res(src);img.src=src;
   });
