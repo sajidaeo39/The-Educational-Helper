@@ -199,7 +199,7 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <button id="pdfBtn">⬇ Download PDF</button>
 <button id="clearBtn">Clear</button>
 </div>
-<p class="note"><b>Print settings:</b> Set Paper Size = A4 and Scale = <b>100% / Actual Size</b> (do not use Fit to Page). Page 1 prints the Front Side and Page 2 prints the Back Side. Image quality is adjusted automatically for print, so the copy does not come out black or too dark and stays readable.</p>
+<p class="note"><b>Print settings:</b> Set Paper Size = A4 and Scale = <b>100% / Actual Size</b> (do not use Fit to Page). Page 1 prints the Front Side and Page 2 prints the Back Side. Photo quality is adjusted automatically for print (brightened on the photo itself), so the copy does not come out black or too dark and stays readable in preview, print and PDF. Use <b>Download PDF</b> for a direct PDF file (Page 1 Front, Page 2 Back).</p>
 </div>
 
 <h2 id="previewTitle" style="color:var(--green)">Preview</h2>
@@ -207,6 +207,7 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <p class="note" style="text-align:center">© 2026 Sajid The Educational Helper — Everything for your school, in one place.</p>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const pages={a4:[210,297],letter:[216,279],legal:[216,356]};
 const cards={standard:[85.6,54],large:[92,58],small:[80,50]};
@@ -216,23 +217,52 @@ function enhance(src){
   return new Promise(res=>{
     const img=new Image();
     img.onload=()=>{
-      const maxW=2000,scale=Math.min(1,maxW/img.naturalWidth);
-      const c=document.createElement('canvas');
-      c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);
-      const x=c.getContext('2d');
-      x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);
-      x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
-      x.filter='brightness(114%) contrast(108%) saturate(96%)';
-      x.drawImage(img,0,0,c.width,c.height);
-      res(c.toDataURL('image/jpeg',0.96));
+      try{
+        const maxW=2200,scale=Math.min(1,maxW/img.naturalWidth);
+        const c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        const x=c.getContext('2d',{willReadFrequently:true});
+        x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);
+        x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+        x.drawImage(img,0,0,c.width,c.height);
+        // Pixel-level print adjustment (no CSS filter): levels + gamma + shadow lift
+        const id=x.getImageData(0,0,c.width,c.height),d=id.data;
+        const hist=new Uint32Array(256);let total=0;
+        for(let i=0;i<d.length;i+=16){const l=Math.round(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]);hist[l]++;total++;}
+        let lo=0,hi=255,acc=0;
+        for(let i=0;i<256;i++){acc+=hist[i];if(acc>=total*0.01){lo=i;break;}}
+        acc=0;
+        for(let i=255;i>=0;i--){acc+=hist[i];if(acc>=total*0.02){hi=i;break;}}
+        if(hi-lo<60){lo=Math.max(0,lo-20);hi=Math.min(255,hi+20);}
+        // lookup table: stretch levels, gamma lift (dark photo -> bright), lift blacks so print is not black, push near-white to white
+        const lut=new Uint8ClampedArray(256);
+        for(let v=0;v<256;v++){
+          let t=(v-lo)/(hi-lo);t=Math.max(0,Math.min(1,t));
+          t=Math.pow(t,0.72);              // gamma: lift shadows/midtones strongly
+          let o=t*255;
+          o=o*0.94+16;                     // lift pure black to dark grey (no black print)
+          if(o>242)o=255;                  // clean white background
+          lut[v]=o;
+        }
+        for(let i=0;i<d.length;i+=4){
+          let r=lut[d[i]],g=lut[d[i+1]],b=lut[d[i+2]];
+          const avg=(r+g+b)/3, sat=0.92;  // slight desaturate for clean print
+          d[i]=avg+(r-avg)*sat; d[i+1]=avg+(g-avg)*sat; d[i+2]=avg+(b-avg)*sat; d[i+3]=255;
+        }
+        x.putImageData(id,0,0);
+        res(c.toDataURL('image/jpeg',0.96));
+      }catch(e){res(src);}
     };
     img.onerror=()=>res(src);
     img.src=src;
   });
 }
 async function reprocess(){
-  fronts=await Promise.all(frontsRaw.map(enhance));
-  backs=await Promise.all(backsRaw.map(enhance));
+  fronts=await Promise.all(frontsRaw.filter(Boolean).map(enhance));
+  backs=await Promise.all(backsRaw.filter(Boolean).map(enhance));
+  const ft=$('frontThumbs'),bt=$('backThumbs');
+  ft.innerHTML=fronts.map(src=>`<img src="${src}" alt="Front">`).join('');
+  bt.innerHTML=backs.map(src=>`<img src="${src}" alt="Back">`).join('');
   render();
 }
 function readFiles(input,raw,thumbs){
@@ -258,7 +288,9 @@ function layout(){
   const [cw,ch]=cards[$('cardSize').value];
   const n=parseInt($('copies').value);
   const cols=n===2?1:2, rows=n/cols;
-  const gap=parseFloat($('gap').value)||0;
+  let gap=Math.max(0,Math.min(15,parseFloat($('gap').value)||0));
+  if(cols*cw+(cols-1)*gap>pw-8)gap=Math.max(0,(pw-8-cols*cw)/(cols-1||1));
+  if(rows*ch+(rows-1)*gap>ph-8)gap=Math.min(gap,Math.max(0,(ph-8-rows*ch)/(rows-1||1)));
   const totalW=cols*cw+(cols-1)*gap,totalH=rows*ch+(rows-1)*gap;
   const x0=(pw-totalW)/2,y0=(ph-totalH)/2;
   const slots=[];
@@ -359,7 +391,55 @@ function printSheets(){
   win.document.close();
 }
 $('printBtn').onclick=printSheets;
-$('pdfBtn').onclick=printSheets;
+function slotImage(src,wMm,hMm){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onload=()=>{
+      const dpi=300, W=Math.round(wMm/25.4*dpi), H=Math.round(hMm/25.4*dpi);
+      const c=document.createElement('canvas');c.width=W;c.height=H;
+      const x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+      x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+      if($('fit').value==='contain'){
+        const sc=Math.min(W/img.naturalWidth,H/img.naturalHeight);
+        const dw=img.naturalWidth*sc,dh=img.naturalHeight*sc;
+        x.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
+      }else{
+        const target=W/H, srcA=img.naturalWidth/img.naturalHeight;
+        let sw,sh,sx,sy;
+        if(srcA>target){sh=img.naturalHeight;sw=sh*target;sx=(img.naturalWidth-sw)/2;sy=0;}
+        else{sw=img.naturalWidth;sh=sw/target;sx=0;sy=(img.naturalHeight-sh)/2;}
+        x.drawImage(img,sx,sy,sw,sh,0,0,W,H);
+      }
+      res(c.toDataURL('image/jpeg',0.96));
+    };
+    img.onerror=()=>res(src);img.src=src;
+  });
+}
+async function downloadPDF(){
+  if(!fronts.length&&!backs.length){alert('Please upload the CNIC front and back photos first.');return}
+  if(!window.jspdf){alert('PDF library could not load. Please check internet and try again, or use Print.');return}
+  const btn=$('pdfBtn');btn.disabled=true;const old=btn.textContent;btn.textContent='Making PDF...';
+  try{
+    const {pw,ph,slots}=layout();
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({unit:'mm',format:[pw,ph],orientation:pw>ph?'landscape':'portrait',compress:true});
+    const sides=[[fronts,false],[backs,$('mirrorBack').checked]];
+    for(let p=0;p<2;p++){
+      if(p>0)doc.addPage([pw,ph],pw>ph?'landscape':'portrait');
+      doc.setFillColor(255,255,255);doc.rect(0,0,pw,ph,'F');
+      const [arr,mirror]=sides[p];
+      for(let i=0;i<slots.length;i++){
+        const s=slots[i];let idx=i;if(mirror)idx=s.row*s.cols+(s.cols-1-s.col);
+        const src=pick(arr,idx);
+        if(src){const im=await slotImage(src,s.w,s.h);doc.addImage(im,'JPEG',s.x,s.y,s.w,s.h,undefined,'FAST');}
+        if($('cutLines').checked){doc.setDrawColor(150);doc.setLineWidth(0.2);doc.rect(s.x,s.y,s.w,s.h);}
+      }
+    }
+    doc.save('CNIC-Print-Front-Back.pdf');
+  }catch(e){alert('PDF could not be made. Please use Print and choose Save as PDF.');}
+  btn.disabled=false;btn.textContent=old;
+}
+$('pdfBtn').onclick=downloadPDF;
 </script>
 <script id="ste-urdu-rtl-v1-js">
 (function(){
