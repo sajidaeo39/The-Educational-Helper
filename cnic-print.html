@@ -255,7 +255,6 @@ function readFiles(input,raw,thumbs){
 $('frontInput').addEventListener('change',e=>readFiles(e.target,frontsRaw,$('frontThumbs')));
 $('backInput').addEventListener('change',e=>readFiles(e.target,backsRaw,$('backThumbs')));
 ['pageSize','cardSize','copies','gap','fit','cutLines','mirrorBack','layoutMode'].forEach(id=>$(id).addEventListener('change',render));
-let adjTimer;['brightness','contrast'].forEach(id=>$(id).addEventListener('input',()=>{$('brightVal').textContent=$('brightness').value+'%';$('contrastVal').textContent=$('contrast').value+'%';clearTimeout(adjTimer);adjTimer=setTimeout(reprocess,250)}));
 $('gap').addEventListener('input',render);
 function pick(arr,i){return arr.length?arr[i%arr.length]:null}
 function layout(){
