@@ -110,6 +110,16 @@ footer{background:linear-gradient(120deg,#083c2c,#0b4f3a 55%,#0e6b4f)!important;
 footer a{color:#f6b352!important}
 input:focus,select:focus,textarea:focus{outline:2px solid #0e6b4f!important;outline-offset:1px}
 </style>
+
+<style id="edge-margins-fix">
+html,body{overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+@media(max-width:760px){
+ .wrap{padding-left:20px!important;padding-right:20px!important}
+ main{padding-left:20px;padding-right:20px}
+ footer{padding-left:20px;padding-right:20px}
+}
+</style>
 </head>
 <body>
 <div class="brandbar"><a href="../">Sajid The Educational Helper<span class="slogan">Everything for your school, in one place.</span></a></div>
