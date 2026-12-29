@@ -42,9 +42,18 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);f
 @font-face{font-family:'Jameel Noori Nastaleeq';src:url('https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2') format('woff2');font-display:swap}
 .urdu,[lang=ur]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;line-height:2.1;direction:rtl;text-align:right}
 @media(min-width:1024px){.wrap{max-width:1440px}main{max-width:1200px}}
+
+/* Site brand + desktop layout */
+.brandbar{background:#0b4f3a;color:#fff;padding:14px 20px;text-align:left}
+.brandbar a{color:#fff;text-decoration:none;font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+.brandbar .slogan{display:block;font-weight:400;font-size:.88rem;opacity:.92;margin-top:2px}
+.site-footer{text-align:center;color:#5b6b63;font-size:.9rem;padding:22px 16px 26px}
+@media(min-width:1024px){.wrap{max-width:1440px;padding-left:28px;padding-right:28px}}
+@media print{.brandbar,.site-footer{display:none!important}}
 </style>
 </head>
 <body>
+<div class="brandbar"><a href="../">Sajid The Educational Helper<span class="slogan">Everything for your school, in one place.</span></a></div>
 <header class="site"><div class="wrap site-bar">
 <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">🎓</span><span><span class="brand-name">Sajid The Educational Helper</span><span class="brand-sub">Teacher Corner</span></span></a>
 <a class="back" href="../#teachers">← Back to Teacher Corner</a>
@@ -189,5 +198,6 @@ q.addEventListener('input',apply);
 document.querySelectorAll('.chip').forEach(function(ch){ch.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});ch.classList.add('active');filter=ch.dataset.filter;apply();});});
 apply();
 </script>
+<footer class="site-footer">© 2026 Sajid The Educational Helper</footer>
 </body>
 </html>
