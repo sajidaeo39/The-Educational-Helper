@@ -34,7 +34,8 @@ select,input[type=number]{width:100%;padding:10px;border:1px solid var(--line);b
 #pdfBtn{background:var(--amber);color:#4a2f00}
 #clearBtn{background:#fff;border:1px solid var(--line);color:var(--ink);flex:0 1 140px}
 .note{color:var(--muted);font-size:.88rem;line-height:1.5}
-#preview{margin-top:16px}
+#preview{margin-top:16px;display:flex;gap:28px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+#preview .sheet{flex:0 1 auto;margin:30px 0 16px}
 .sheet{background:#fff;border:1px solid var(--line);margin:30px auto 16px;position:relative;box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
 .sheet h3{position:absolute;top:-26px;left:0;margin:0;font-size:.85rem;color:var(--muted)}
 .slot{position:absolute;overflow:hidden}
@@ -138,7 +139,7 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <div class="brandbar"><a href="./">Sajid The Educational Helper<span class="slogan">Everything for your school, in one place.</span></a></div>
 <header><div class="wrap">
 <h1>CNIC Print Tool — 8 Copies Per Page</h1>
-<p>Front and back side by side on the same page, with print-friendly quality.</p>
+<p>Page 1 is the Front Side and Page 2 is the Back Side. In the preview, both pages appear side by side, with print-friendly quality.</p>
 </div></header>
 <div class="wrap">
 
@@ -176,11 +177,6 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <option value="large">Large (92 × 58 mm)</option>
 <option value="small">Small (80 × 50 mm)</option>
 </select></div>
-<div><label>Layout</label>
-<select id="layoutMode">
-<option value="pairs" selected>Front + Back Side by Side</option>
-<option value="separate">Front Page + Back Page (8 + 8)</option>
-</select></div>
 <div><label>Copies</label>
 <select id="copies">
 <option value="8" selected>8 copies</option>
@@ -203,7 +199,7 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <button id="pdfBtn">⬇ Download PDF</button>
 <button id="clearBtn">Clear</button>
 </div>
-<p class="note"><b>Print settings:</b> Set Paper Size = A4 and Scale = <b>100% / Actual Size</b> (do not use Fit to Page). In Front + Back layout, each front has its back beside it on the same page. Image quality is adjusted automatically for print, so the copy does not come out black or too dark and stays readable.</p>
+<p class="note"><b>Print settings:</b> Set Paper Size = A4 and Scale = <b>100% / Actual Size</b> (do not use Fit to Page). Page 1 prints the Front Side and Page 2 prints the Back Side. Image quality is adjusted automatically for print, so the copy does not come out black or too dark and stays readable.</p>
 </div>
 
 <h2 id="previewTitle" style="color:var(--green)">Preview</h2>
@@ -254,7 +250,7 @@ function readFiles(input,raw,thumbs){
 }
 $('frontInput').addEventListener('change',e=>readFiles(e.target,frontsRaw,$('frontThumbs')));
 $('backInput').addEventListener('change',e=>readFiles(e.target,backsRaw,$('backThumbs')));
-['pageSize','cardSize','copies','gap','fit','cutLines','mirrorBack','layoutMode'].forEach(id=>$(id).addEventListener('change',render));
+['pageSize','cardSize','copies','gap','fit','cutLines','mirrorBack'].forEach(id=>$(id).addEventListener('change',render));
 $('gap').addEventListener('input',render);
 function pick(arr,i){return arr.length?arr[i%arr.length]:null}
 function layout(){
@@ -315,13 +311,11 @@ function pairSheetHTML(pg){
   return h+'</div>';
 }
 function render(){
-  $('preview').innerHTML=$('layoutMode').value==='pairs'
-    ? pairSheets().map(pairSheetHTML).join('')
-    : sheetHTML('Page 1 — Front Side',fronts,false)+sheetHTML('Page 2 — Back Side',backs,$('mirrorBack').checked);
+  $('preview').innerHTML=sheetHTML('Page 1 — Front Side',fronts,false)+sheetHTML('Page 2 — Back Side',backs,$('mirrorBack').checked);
   // scale sheets to fit container width
   document.querySelectorAll('.sheet').forEach(sh=>{
     const pw=parseFloat(sh.dataset.pw),ph=parseFloat(sh.dataset.ph);
-    const w=Math.min(sh.parentElement.clientWidth,pw*2.6);
+    const avail=sh.parentElement.clientWidth;const w=Math.min(avail>760?(avail-28)/2:avail,pw*2.6);
     sh.style.width=w+'px';sh.style.height=(w*ph/pw)+'px';
   });
 }
@@ -352,7 +346,7 @@ function printSheets(){
     });
     return h+'</div>';
   }
-  const bodyHTML=$('layoutMode').value==='pairs'?pairSheets().map(pairPage).join(''):page(fronts,false)+page(backs,$('mirrorBack').checked);
+  const bodyHTML=page(fronts,false)+page(backs,$('mirrorBack').checked);
   win.document.write(`<!DOCTYPE html><html><head><title>CNIC Print — Front + Back</title><style>
   *{box-sizing:border-box}body{margin:0;background:#fff}
   .page{position:relative;page-break-after:always;overflow:hidden;background:#fff}
