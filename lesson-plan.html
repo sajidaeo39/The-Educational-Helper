@@ -4,7 +4,7 @@
 <meta name="description" content="Create a ready lesson plan from month-wise SLOs. Select class, subject, month, SLO and class duration.">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/fonts/jameel-noori-nastaleeq4.woff2">
 <style>
-@font-face{font-family:'Jameel Noori Nastaleeq';src:url('https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/fonts/jameel-noori-nastaleeq4.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Jameel Noori Nastaleeq';src:url('https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/fonts/jameel-noori-nastaleeq4.woff2') format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:#f4f7f5;color:#0b4f3a}
 header{background:linear-gradient(135deg,#0b4f3a,#0e6b4f);color:#fff;text-align:center;padding:22px 14px}
 header h1{margin:0;font-size:clamp(22px,5vw,34px)}header p{margin:6px 0 0;opacity:.92}
@@ -18,7 +18,9 @@ button.secondary{background:#0b4f3a}
 .slo-list{max-height:240px;overflow:auto;border:1px solid #dfe7e2;border-radius:10px;padding:8px;margin-top:6px}
 .slo-list label{font-weight:400;display:flex;gap:8px;align-items:flex-start;padding:7px;border-radius:8px;cursor:pointer}
 .slo-list label:hover{background:#eaf2ee}.slo-list input{width:auto;margin-top:3px}
-.urdu,[dir=rtl]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;line-height:2.1;direction:rtl;unicode-bidi:isolate}
+.urdu,[dir=rtl]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;font-size:1.3em;line-height:2.2;direction:rtl;unicode-bidi:isolate;letter-spacing:0!important}
+.urdu *,[dir=rtl] *{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;font-size:1em;line-height:inherit;letter-spacing:0!important}
+h2 .urdu,h3 .urdu{font-size:1.18em}
 .urdu-block{display:block;text-align:right;direction:rtl}
 li .urdu-block{display:inline}ul,ol{list-style-position:inside}
 #plan{display:none}
@@ -39,7 +41,7 @@ h3{color:#0e6b4f;margin:18px 0 6px}ul,ol{margin:6px 0;padding-left:22px}li{margi
 #plan.bi ul,#plan.bi ol{padding-left:22px;padding-right:0}
 #plan.bi .urdu-block{display:block;text-align:right;direction:rtl}
 #plan.bi li .urdu-block{display:block}
-#plan.en .urdu,#plan.en [dir=rtl],#plan.bi .urdu,#plan.bi [dir=rtl]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1}
+#plan.en .urdu,#plan.en [dir=rtl],#plan.bi .urdu,#plan.bi [dir=rtl],#plan.en .urdu *,#plan.en [dir=rtl] *,#plan.bi .urdu *,#plan.bi [dir=rtl] *{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.2;letter-spacing:0!important}
 .slo-list .urdu,.slo-list [dir=rtl]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important;line-height:2.1}
 @media print{#plan:not(.en),#plan:not(.en) *{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important}}
 @media print{header,.no-print{display:none!important}body{background:#fff}.panel{box-shadow:none;border:0}#plan{display:block!important}}
@@ -240,15 +242,15 @@ $('printBtn').onclick=async()=>{
  try{
   if(!window.html2canvas)await loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
   if(!window.jspdf)await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
-  try{await document.fonts.load('20px "Jameel Noori Nastaleeq"','اردو سبق');await document.fonts.ready;}catch(e){}
+  for(let i=0;i<12;i++){try{await Promise.all([document.fonts.load('400 20px "Jameel Noori Nastaleeq"','سبقی خاکہ اردو'),document.fonts.load('700 20px "Jameel Noori Nastaleeq"','سبقی خاکہ اردو')]);await document.fonts.ready;}catch(e){}if(document.fonts.check('20px "Jameel Noori Nastaleeq"','سبقی خاکہ'))break;await new Promise(r=>setTimeout(r,500));}
   const plan=$('plan');
   const wrap=document.createElement('div');
   const isBiPdf=$('sub').value==='Mathematics'||$('sub').value==='Science';const isEnPdf=$('sub').value==='English'||isBiPdf;wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#0b4f3a;padding:6px 10px;box-sizing:border-box;font-size:14px;direction:'+(isEnPdf?'ltr':'rtl')+';font-family:'+(isEnPdf?'system-ui,Arial,sans-serif':"'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif")+';line-height:'+(isEnPdf?'1.6':'1.9');
   const clone=plan.cloneNode(true);clone.querySelectorAll('.pdf-hide').forEach(el=>el.remove());
   wrap.innerHTML='<div style="text-align:center;margin-bottom:10px"><div style="letter-spacing:2px;color:#0e6b4f;font-weight:700;font-size:13px">'+(isBiPdf?'LESSON PLAN / <span class="urdu" dir="rtl">سبقی خاکہ</span>':isEnPdf?'LESSON PLAN':'سبقی خاکہ')+'</div></div>'+clone.innerHTML;
   const st=document.createElement('style');
-  st.textContent=(isEnPdf?'*{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:left}ul,ol{padding-left:22px;padding-right:0}':'*{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:1.9}.ltr,.ltr *{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:right}ul,ol{padding-right:22px;padding-left:0}')+'table{width:100%;border-collapse:collapse}th,td{border:1px solid #dfe7e2;padding:8px;vertical-align:top;font-size:13px}th{background:#eaf2ee}h2{text-align:center}h3{color:#0e6b4f;font-size:16px;margin:14px 0 4px}ul,ol{list-style:none;margin:4px 0;padding-right:6px;padding-left:6px}li{margin:2px 0}li .urdu-block{display:inline}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:8px;padding:8px;font-size:13px}.urdu,[dir=rtl]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:2.1;direction:rtl;unicode-bidi:isolate}.urdu-block{display:block;text-align:right;direction:rtl}'+(isBiPdf?'li .urdu-block{display:block!important;text-align:right}.ltr{display:block;text-align:left}':'');
-  wrap.appendChild(st);document.body.appendChild(wrap);
+  st.textContent=(isEnPdf?'*{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:left}ul,ol{padding-left:22px;padding-right:0}':'*{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:1.9}.ltr,.ltr *{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:right}ul,ol{padding-right:22px;padding-left:0}')+'table{width:100%;border-collapse:collapse}th,td{border:1px solid #dfe7e2;padding:8px;vertical-align:top;font-size:13px}th{background:#eaf2ee}h2{text-align:center}h3{color:#0e6b4f;font-size:16px;margin:14px 0 4px}ul,ol{list-style:none;margin:4px 0;padding-right:6px;padding-left:6px}li{margin:2px 0}li .urdu-block{display:inline}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:8px;padding:8px;font-size:13px}.urdu,[dir=rtl]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;font-size:1.32em!important;line-height:2.25!important;direction:rtl;unicode-bidi:isolate;letter-spacing:0!important;display:inline-block;vertical-align:middle;padding:3px 0}.urdu *,[dir=rtl] *{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;font-size:1em!important;line-height:inherit!important;letter-spacing:0!important}h3 .urdu{font-size:1.2em!important}.urdu-block{display:block!important;text-align:right;direction:rtl}'+(isBiPdf?'li .urdu-block{display:block!important;text-align:right}.ltr{display:block;text-align:left}':'');
+  wrap.appendChild(st);document.body.appendChild(wrap);try{await document.fonts.ready;}catch(e){}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   const pdf=new window.jspdf.jsPDF('p','mm','a4');
   const tName=$('teacher').value.trim(),sName=$('school').value.trim();
   const hdrLine=[tName?'Teacher: '+tName:'',sName?'School: '+sName:''].filter(Boolean).join('   |   ');
