@@ -275,6 +275,14 @@ html,body{overflow-x:hidden}
  .footer-about{gap:14px}
 }
 </style>
+
+<style id="footer-two-col">
+@media(max-width:760px){
+ .footer-inner{display:grid!important;grid-template-columns:1fr 1fr;gap:20px 16px}
+ .footer-inner .col:first-child{grid-column:1/-1}
+ .footer-inner .col a{display:block;padding:4px 0}
+}
+</style>
 </head>
 <body>
 <header class="site">
