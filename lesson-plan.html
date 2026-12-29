@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lesson Plan Maker — Sajid The Educational Helper</title>
-<meta name="description" content="Make a ready lesson plan from month-wise SLOs. Select class, subject, month, SLO and class duration.">
+<meta name="description" content="Create a ready lesson plan from month-wise SLOs. Select class, subject, month, SLO and class duration.">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/fonts/jameel-noori-nastaleeq4.woff2">
 <style>
 @font-face{font-family:'Jameel Noori Nastaleeq';src:url('https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/fonts/jameel-noori-nastaleeq4.woff2') format('woff2');font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:#f4f7f5;color:#0b4f3a}
 header{background:linear-gradient(135deg,#0b4f3a,#0e6b4f);color:#fff;text-align:center;padding:22px 14px}
 header h1{margin:0;font-size:clamp(22px,5vw,34px)}header p{margin:6px 0 0;opacity:.92}
-.wrap{max-width:920px;margin:0 auto;padding:16px}
-.panel{background:#fff;border:1px solid #dfe7e2;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 4px 18px rgba(23,54,93,.06)}
+.wrap{max-width:960px;margin:0 auto;padding:20px 22px}
+.panel{background:#fff;border:1px solid #cfddd5;border-radius:16px;padding:22px 24px;margin-bottom:18px;box-shadow:0 4px 18px rgba(23,54,93,.06)}#plan{padding:28px 30px}.plan-footer{margin-top:22px;padding-top:12px;border-top:2px solid #0e6b4f;text-align:center;color:#0e6b4f;font-weight:700;letter-spacing:2px;font-size:12px}@media(max-width:640px){.wrap{padding:14px 12px}.panel{padding:18px 16px}#plan{padding:22px 18px}.grid{grid-template-columns:1fr 1fr}.meta{grid-template-columns:1fr 1fr}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 label{font-weight:700;font-size:14px;display:block;margin-bottom:5px}
 select,input{width:100%;padding:11px;border:1px solid #b9cdc4;border-radius:10px;font-size:15px;background:#fff;color:#0b4f3a}
@@ -20,7 +20,7 @@ button.secondary{background:#0b4f3a}
 .slo-list label:hover{background:#eaf2ee}.slo-list input{width:auto;margin-top:3px}
 .urdu,[dir=rtl]{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;line-height:2.1;direction:rtl;unicode-bidi:isolate}
 .urdu-block{display:block;text-align:right;direction:rtl}
-li .urdu-block{margin-right:-14px}
+li .urdu-block{display:inline}ul,ol{list-style-position:inside}
 #plan{display:none}
 #plan h2{text-align:center;margin:4px 0}#plan .sub{text-align:center;color:#0e6b4f;font-weight:700;letter-spacing:2px;font-size:12px}
 table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #dfe7e2;padding:9px;text-align:left;vertical-align:top}th{background:#eaf2ee}
@@ -53,7 +53,7 @@ h3{color:#0e6b4f;margin:18px 0 6px}ul,ol{margin:6px 0;padding-left:22px}li{margi
 </div>
 <label style="margin-top:14px">Select SLO for this month</label>
 <select id="sloSel"></select>
-<button id="make">Make Lesson Plan</button>
+<button id="make">Create Lesson Plan</button>
 </section>
 <section class="panel" id="plan"></section>
 <button class="secondary no-print" id="printBtn" style="display:none">Download Lesson Plan PDF</button>
@@ -141,7 +141,7 @@ $('make').onclick=()=>{
  <li>کیا آپ اپنی مثال دے سکتے ہیں؟</li>
  <li>آپ کو کیسے معلوم کہ آپ کا جواب درست ہے؟</li>
  <li>آج آپ نے سب سے اہم چیز کیا سیکھی؟</li></ol>
- <h3>استاد کی عکاسی</h3><p>کیا اچھا رہا؟ کن طلبہ کو اضافی مدد چاہیے؟ اگلی بار میں کیا تبدیلی کروں گا؟</p>`;
+ <h3>استاد کی عکاسی</h3><p>کیا اچھا رہا؟ کن طلبہ کو اضافی مدد چاہیے؟ اگلی بار میں کیا تبدیلی کروں گا؟</p><div class="plan-footer pdf-hide">SAJID THE EDUCATIONAL HELPER</div>`;
  if(isEn){let h=$('plan').innerHTML;UR2EN.forEach(p=>{h=h.split(p[0]).join(p[1])});h=h.replace(/<span class="urdu urdu-block" dir="rtl" lang="ur">اردو ترجمہ \/ مفہوم:[^<]*<\/span>/g,'');$('plan').innerHTML=h;$('plan').classList.add('en');$('plan').dir='ltr';$('plan').style.direction='ltr';$('plan').style.textAlign='left';$('plan').style.fontFamily='system-ui,sans-serif';}else{$('plan').classList.remove('en');$('plan').dir='rtl';$('plan').style.direction='rtl';$('plan').style.textAlign='right';$('plan').style.fontFamily="'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif";}
  $('plan').style.display='block';$('printBtn').style.display='block';
  $('plan').scrollIntoView({behavior:'smooth'});
@@ -155,23 +155,31 @@ $('printBtn').onclick=async()=>{
   try{await document.fonts.load('20px "Jameel Noori Nastaleeq"','اردو سبق');await document.fonts.ready;}catch(e){}
   const plan=$('plan');
   const wrap=document.createElement('div');
-  const isEnPdf=$('sub').value==='English';wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#0b4f3a;padding:36px 40px;box-sizing:border-box;direction:'+(isEnPdf?'ltr':'rtl')+';font-family:'+(isEnPdf?'system-ui,Arial,sans-serif':"'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif")+';line-height:'+(isEnPdf?'1.6':'2.1');
+  const isEnPdf=$('sub').value==='English';wrap.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#0b4f3a;padding:6px 10px;box-sizing:border-box;font-size:14px;direction:'+(isEnPdf?'ltr':'rtl')+';font-family:'+(isEnPdf?'system-ui,Arial,sans-serif':"'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif")+';line-height:'+(isEnPdf?'1.6':'1.9');
   const clone=plan.cloneNode(true);clone.querySelectorAll('.pdf-hide').forEach(el=>el.remove());
-  wrap.innerHTML='<div style="text-align:center;border-bottom:3px solid #0e6b4f;padding-bottom:10px;margin-bottom:14px"><div style="font-size:22px;font-weight:800;color:#0b4f3a">SAJID THE EDUCATIONAL HELPER</div><div style="letter-spacing:2px;color:#0e6b4f;font-weight:700;font-size:12px;margin-top:3px">'+(isEnPdf?'LESSON PLAN':'سبق منصوبہ')+'</div></div>'+clone.innerHTML;
+  wrap.innerHTML='<div style="text-align:center;margin-bottom:10px"><div style="letter-spacing:2px;color:#0e6b4f;font-weight:700;font-size:13px">'+(isEnPdf?'LESSON PLAN':'سبق منصوبہ')+'</div></div>'+clone.innerHTML;
   const st=document.createElement('style');
-  st.textContent=(isEnPdf?'*{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:left}ul,ol{padding-left:22px;padding-right:0}':'*{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:2.1}.ltr,.ltr *{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:right}ul,ol{padding-right:22px;padding-left:0}')+'table{width:100%;border-collapse:collapse}th,td{border:1px solid #dfe7e2;padding:8px;vertical-align:top;font-size:13px}th{background:#eaf2ee}h2{text-align:center}h3{color:#0e6b4f}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:8px;padding:8px;font-size:13px}.urdu,[dir=rtl]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:2.1;direction:rtl;unicode-bidi:isolate}.urdu-block{display:block;text-align:right;direction:rtl}';
+  st.textContent=(isEnPdf?'*{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:left}ul,ol{padding-left:22px;padding-right:0}':'*{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:1.9}.ltr,.ltr *{font-family:system-ui,Arial,sans-serif!important;line-height:1.6}th,td,h3{text-align:right}ul,ol{padding-right:22px;padding-left:0}')+'table{width:100%;border-collapse:collapse}th,td{border:1px solid #dfe7e2;padding:8px;vertical-align:top;font-size:13px}th{background:#eaf2ee}h2{text-align:center}h3{color:#0e6b4f;font-size:16px;margin:14px 0 4px}ul,ol{list-style:none;margin:4px 0;padding-right:6px;padding-left:6px}li{margin:2px 0}li .urdu-block{display:inline}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta div{background:#f4f7f5;border:1px solid #dfe7e2;border-radius:8px;padding:8px;font-size:13px}.urdu,[dir=rtl]{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif!important;line-height:2.1;direction:rtl;unicode-bidi:isolate}.urdu-block{display:block;text-align:right;direction:rtl}';
   wrap.appendChild(st);document.body.appendChild(wrap);
   const pdf=new window.jspdf.jsPDF('p','mm','a4');
-  const pw=210,ph=297,pageCss=Math.floor(ph/pw*794),totalH=wrap.scrollHeight;
+  const pw=210,ph=297,margin=15,contentW=pw-margin*2,topY=24,bottomY=ph-14;
+  const pageCss=Math.floor((bottomY-topY)/contentW*794),totalH=wrap.scrollHeight;
   const rowTops=[...wrap.querySelectorAll('tr,h3')].map(el=>el.offsetTop);
   let y=0,first=true,pageNo=1;
   while(y<totalH){
    let end=Math.min(y+pageCss,totalH);
-   if(end<totalH){const cand=rowTops.filter(t=>t>y+pageCss*0.5&&t<=end);if(cand.length)end=cand[cand.length-1];}
+   if(end<totalH){const cand=rowTops.filter(t=>t>y+pageCss*0.72&&t<=end);if(cand.length)end=cand[cand.length-1];}
    const canvas=await html2canvas(wrap,{scale:1.6,useCORS:true,backgroundColor:'#ffffff',y:y,height:end-y,windowHeight:totalH});
    if(!first)pdf.addPage();
-   pdf.addImage(canvas.toDataURL('image/jpeg',0.85),'JPEG',0,0,pw,(end-y)*pw/794);
-   pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(120,140,155);pdf.text(String(pageNo),pw/2,ph-6,{align:'center'});
+   pdf.setFont('helvetica','bold');pdf.setFontSize(13);pdf.setTextColor(11,79,58);
+   pdf.text('SAJID THE EDUCATIONAL HELPER',pw/2,13,{align:'center'});
+   pdf.setDrawColor(14,107,79);pdf.setLineWidth(0.6);pdf.line(margin,16.5,pw-margin,16.5);
+   pdf.addImage(canvas.toDataURL('image/jpeg',0.85),'JPEG',margin,topY,contentW,(end-y)*contentW/794);
+   pdf.setDrawColor(14,107,79);pdf.setLineWidth(0.4);pdf.line(margin,ph-11,pw-margin,ph-11);
+   pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(14,107,79);
+   pdf.text('SAJID THE EDUCATIONAL HELPER',pw/2,ph-7,{align:'center'});
+   pdf.setFont('helvetica','normal');pdf.setTextColor(120,140,155);
+   pdf.text(String(pageNo),pw-margin,ph-7,{align:'right'});
    y=end;first=false;pageNo++;
   }
   wrap.remove();
