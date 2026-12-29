@@ -195,10 +195,6 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <option value="cover" selected>Fill Card (crop edges)</option>
 <option value="contain">Full Photo (no crop)</option>
 </select></div>
-<div><label>Brightness <span id="brightVal">112%</span></label>
-<input type="range" id="brightness" min="80" max="140" value="112" step="1" style="width:100%"></div>
-<div><label>Contrast <span id="contrastVal">108%</span></label>
-<input type="range" id="contrast" min="80" max="140" value="108" step="1" style="width:100%"></div>
 <label class="check"><input type="checkbox" id="cutLines" checked> Cut lines / border</label>
 <label class="check"><input type="checkbox" id="mirrorBack"> Mirror back page (for duplex printing)</label>
 </div>
@@ -207,7 +203,7 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <button id="pdfBtn">⬇ Download PDF</button>
 <button id="clearBtn">Clear</button>
 </div>
-<p class="note"><b>Print settings:</b> Set Paper Size = A4 and Scale = <b>100% / Actual Size</b> (do not use Fit to Page). In Front + Back layout, each front has its back beside it on the same page. Brightness is set a little high by default so the print does not come out black or too dark; adjust the sliders if needed.</p>
+<p class="note"><b>Print settings:</b> Set Paper Size = A4 and Scale = <b>100% / Actual Size</b> (do not use Fit to Page). In Front + Back layout, each front has its back beside it on the same page. Image quality is adjusted automatically for print, so the copy does not come out black or too dark and stays readable.</p>
 </div>
 
 <h2 id="previewTitle" style="color:var(--green)">Preview</h2>
@@ -230,7 +226,7 @@ function enhance(src){
       const x=c.getContext('2d');
       x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);
       x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
-      x.filter=`brightness(${$('brightness').value}%) contrast(${$('contrast').value}%) saturate(96%)`;
+      x.filter='brightness(114%) contrast(108%) saturate(96%)';
       x.drawImage(img,0,0,c.width,c.height);
       res(c.toDataURL('image/jpeg',0.96));
     };
