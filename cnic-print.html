@@ -138,7 +138,7 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <div class="brandbar"><a href="./">Sajid The Educational Helper<span class="slogan">Everything for your school, in one place.</span></a></div>
 <header><div class="wrap">
 <h1>CNIC Print Tool — 8 Copies Per Page</h1>
-<p>Front side on page 1, back side on page 2. Printing gives you 8 copies.</p>
+<p>Front and back side by side on the same page, with print-friendly quality.</p>
 </div></header>
 <div class="wrap">
 
@@ -176,12 +176,17 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <option value="large">Large (92 × 58 mm)</option>
 <option value="small">Small (80 × 50 mm)</option>
 </select></div>
-<div><label>Copies Per Page</label>
+<div><label>Layout</label>
+<select id="layoutMode">
+<option value="pairs" selected>Front + Back Side by Side</option>
+<option value="separate">Front Page + Back Page (8 + 8)</option>
+</select></div>
+<div><label>Copies</label>
 <select id="copies">
-<option value="8" selected>8 copies (2 × 4)</option>
-<option value="6">6 copies (2 × 3)</option>
-<option value="4">4 copies (2 × 2)</option>
-<option value="2">2 copies (1 × 2)</option>
+<option value="8" selected>8 copies</option>
+<option value="6">6 copies</option>
+<option value="4">4 copies</option>
+<option value="2">2 copies</option>
 </select></div>
 <div><label>Gap Between Cards (mm)</label>
 <input type="number" id="gap" value="4" min="0" max="15" step="1"></div>
@@ -190,6 +195,10 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <option value="cover" selected>Fill Card (crop edges)</option>
 <option value="contain">Full Photo (no crop)</option>
 </select></div>
+<div><label>Brightness <span id="brightVal">112%</span></label>
+<input type="range" id="brightness" min="80" max="140" value="112" step="1" style="width:100%"></div>
+<div><label>Contrast <span id="contrastVal">108%</span></label>
+<input type="range" id="contrast" min="80" max="140" value="108" step="1" style="width:100%"></div>
 <label class="check"><input type="checkbox" id="cutLines" checked> Cut lines / border</label>
 <label class="check"><input type="checkbox" id="mirrorBack"> Mirror back page (for duplex printing)</label>
 </div>
@@ -198,7 +207,7 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <button id="pdfBtn">⬇ Download PDF</button>
 <button id="clearBtn">Clear</button>
 </div>
-<p class="note"><b>Print settings:</b> Set Paper Size = A4 and Scale = <b>100% / Actual Size</b> (do not use Fit to Page). Print page 1 (front) first, then flip the paper and print page 2 (back). If your printer supports duplex, choose "Flip on short edge" and turn on the Mirror option above.</p>
+<p class="note"><b>Print settings:</b> Set Paper Size = A4 and Scale = <b>100% / Actual Size</b> (do not use Fit to Page). In Front + Back layout, each front has its back beside it on the same page. Brightness is set a little high by default so the print does not come out black or too dark; adjust the sliders if needed.</p>
 </div>
 
 <h2 id="previewTitle" style="color:var(--green)">Preview</h2>
@@ -209,24 +218,48 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <script>
 const pages={a4:[210,297],letter:[216,279],legal:[216,356]};
 const cards={standard:[85.6,54],large:[92,58],small:[80,50]};
-let fronts=[],backs=[];
+let fronts=[],backs=[],frontsRaw=[],backsRaw=[];
 const $=id=>document.getElementById(id);
-function readFiles(input,arr,thumbs){
+function enhance(src){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onload=()=>{
+      const maxW=2000,scale=Math.min(1,maxW/img.naturalWidth);
+      const c=document.createElement('canvas');
+      c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);
+      const x=c.getContext('2d');
+      x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);
+      x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+      x.filter=`brightness(${$('brightness').value}%) contrast(${$('contrast').value}%) saturate(96%)`;
+      x.drawImage(img,0,0,c.width,c.height);
+      res(c.toDataURL('image/jpeg',0.96));
+    };
+    img.onerror=()=>res(src);
+    img.src=src;
+  });
+}
+async function reprocess(){
+  fronts=await Promise.all(frontsRaw.map(enhance));
+  backs=await Promise.all(backsRaw.map(enhance));
+  render();
+}
+function readFiles(input,raw,thumbs){
   const files=[...input.files].slice(0,8);
-  arr.length=0;thumbs.innerHTML='';
+  raw.length=0;thumbs.innerHTML='';
   let done=0;
-  if(!files.length){render();return}
+  if(!files.length){reprocess();return}
   files.forEach((f,i)=>{
     const r=new FileReader();
-    r.onload=e=>{arr[i]=e.target.result;
+    r.onload=e=>{raw[i]=e.target.result;
       const img=document.createElement('img');img.src=e.target.result;thumbs.appendChild(img);
-      if(++done===files.length)render();};
+      if(++done===files.length)reprocess();};
     r.readAsDataURL(f);
   });
 }
-$('frontInput').addEventListener('change',e=>readFiles(e.target,fronts,$('frontThumbs')));
-$('backInput').addEventListener('change',e=>readFiles(e.target,backs,$('backThumbs')));
-['pageSize','cardSize','copies','gap','fit','cutLines','mirrorBack'].forEach(id=>$(id).addEventListener('change',render));
+$('frontInput').addEventListener('change',e=>readFiles(e.target,frontsRaw,$('frontThumbs')));
+$('backInput').addEventListener('change',e=>readFiles(e.target,backsRaw,$('backThumbs')));
+['pageSize','cardSize','copies','gap','fit','cutLines','mirrorBack','layoutMode'].forEach(id=>$(id).addEventListener('change',render));
+let adjTimer;['brightness','contrast'].forEach(id=>$(id).addEventListener('input',()=>{$('brightVal').textContent=$('brightness').value+'%';$('contrastVal').textContent=$('contrast').value+'%';clearTimeout(adjTimer);adjTimer=setTimeout(reprocess,250)}));
 $('gap').addEventListener('input',render);
 function pick(arr,i){return arr.length?arr[i%arr.length]:null}
 function layout(){
@@ -256,10 +289,40 @@ function sheetHTML(title,arr,mirror){
   });
   return h+'</div>';
 }
+function pairSheets(){
+  const [pw,ph]=pages[$('pageSize').value];
+  const [cw,ch]=cards[$('cardSize').value];
+  const n=parseInt($('copies').value);
+  const gap=parseFloat($('gap').value)||0;
+  const rowsPerPage=Math.max(1,Math.floor((ph+gap)/(ch+gap)));
+  const pagesOut=[];
+  for(let start=0;start<n;start+=rowsPerPage){
+    const rows=Math.min(rowsPerPage,n-start);
+    const totalW=2*cw+gap,totalH=rows*ch+(rows-1)*gap;
+    const x0=(pw-totalW)/2,y0=(ph-totalH)/2;
+    const slots=[];
+    for(let r=0;r<rows;r++){
+      slots.push({x:x0,y:y0+r*(ch+gap),w:cw,h:ch,src:pick(fronts,start+r),label:'Front'});
+      slots.push({x:x0+cw+gap,y:y0+r*(ch+gap),w:cw,h:ch,src:pick(backs,start+r),label:'Back'});
+    }
+    pagesOut.push({pw,ph,slots,title:'Page '+(pagesOut.length+1)+' — Front + Back Side by Side'});
+  }
+  return pagesOut;
+}
+function pairSheetHTML(pg){
+  const scale=2.6;
+  let h=`<div class="sheet" style="width:${pg.pw*scale}px;height:${pg.ph*scale}px;max-width:100%" data-pw="${pg.pw}" data-ph="${pg.ph}"><h3>${pg.title}</h3>`;
+  pg.slots.forEach(s=>{
+    const border=$('cutLines').checked?'border:0.4mm solid #999;':'';
+    h+=`<div class="slot ${s.src?'':'empty'}" style="left:${s.x/pg.pw*100}%;top:${s.y/pg.ph*100}%;width:${s.w/pg.pw*100}%;height:${s.h/pg.ph*100}%;${border}">`
+      +(s.src?`<img src="${s.src}" style="object-fit:${$('fit').value}">`:`<span style="position:absolute;inset:auto 0 4px;text-align:center;font-size:11px;color:#789">${s.label}</span>`)+'</div>';
+  });
+  return h+'</div>';
+}
 function render(){
-  $('preview').innerHTML=
-    sheetHTML('Page 1 — Front Side',fronts,false)+
-    sheetHTML('Page 2 — Back Side',backs,$('mirrorBack').checked);
+  $('preview').innerHTML=$('layoutMode').value==='pairs'
+    ? pairSheets().map(pairSheetHTML).join('')
+    : sheetHTML('Page 1 — Front Side',fronts,false)+sheetHTML('Page 2 — Back Side',backs,$('mirrorBack').checked);
   // scale sheets to fit container width
   document.querySelectorAll('.sheet').forEach(sh=>{
     const pw=parseFloat(sh.dataset.pw),ph=parseFloat(sh.dataset.ph);
@@ -269,7 +332,7 @@ function render(){
 }
 window.addEventListener('resize',render);
 render();
-$('clearBtn').onclick=()=>{fronts=[];backs=[];$('frontThumbs').innerHTML='';$('backThumbs').innerHTML='';$('frontInput').value='';$('backInput').value='';render()};
+$('clearBtn').onclick=()=>{fronts=[];backs=[];frontsRaw=[];backsRaw=[];$('frontThumbs').innerHTML='';$('backThumbs').innerHTML='';$('frontInput').value='';$('backInput').value='';render()};
 function printSheets(){
   if(!fronts.length&&!backs.length){alert('Please upload the CNIC front and back photos first.');return}
   const {pw,ph,slots}=layout();
@@ -285,13 +348,23 @@ function printSheets(){
     });
     return h+'</div>';
   }
-  win.document.write(`<!DOCTYPE html><html><head><title>CNIC Print — 8 Copies</title><style>
-  *{box-sizing:border-box}body{margin:0}
-  .page{position:relative;page-break-after:always;overflow:hidden}
-  .slot{position:absolute;overflow:hidden}
-  .slot img{width:100%;height:100%;display:block}
+  function pairPage(pg){
+    let h=`<div class="page" style="width:${pg.pw}mm;height:${pg.ph}mm">`;
+    pg.slots.forEach(s=>{
+      const border=$('cutLines').checked?'border:0.3mm solid #999;':'';
+      h+=`<div class="slot" style="left:${s.x}mm;top:${s.y}mm;width:${s.w}mm;height:${s.h}mm;${border}">`
+        +(s.src?`<img src="${s.src}" style="object-fit:${$('fit').value}">`:'')+'</div>';
+    });
+    return h+'</div>';
+  }
+  const bodyHTML=$('layoutMode').value==='pairs'?pairSheets().map(pairPage).join(''):page(fronts,false)+page(backs,$('mirrorBack').checked);
+  win.document.write(`<!DOCTYPE html><html><head><title>CNIC Print — Front + Back</title><style>
+  *{box-sizing:border-box}body{margin:0;background:#fff}
+  .page{position:relative;page-break-after:always;overflow:hidden;background:#fff}
+  .slot{position:absolute;overflow:hidden;background:#fff}
+  .slot img{width:100%;height:100%;display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   @page{size:${pw}mm ${ph}mm;margin:0}
-  </style></head><body>${page(fronts,false)}${page(backs,$('mirrorBack').checked)}
+  </style></head><body>${bodyHTML}
   <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script><script id="ste-urdu-rtl-v1-js">
 (function(){
 var UR=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
