@@ -125,7 +125,7 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 <div><label>Class</label><select id="cls"></select></div>
 <div><label>Subject</label><select id="sub"></select></div>
 <div><label>Month</label><select id="mon"></select></div>
-<div><label>Lesson Duration (15 to 45 minutes)</label><select id="dur"><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="25">25 minutes</option><option value="30">30 minutes</option><option value="35">35 minutes</option><option value="40" selected>40 minutes</option><option value="45">45 minutes</option></select><input type="range" id="durRange" min="15" max="45" step="5" value="40" style="width:100%;margin-top:8px" aria-label="Duration in minutes"></div>
+<div><label>Lesson Duration (15 to 45 minutes)</label><select id="dur"><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="25">25 minutes</option><option value="30">30 minutes</option><option value="35">35 minutes</option><option value="40" selected>40 minutes</option><option value="45">45 minutes</option></select></div>
 <div><label>Teacher Name (optional)</label><input id="teacher" placeholder="Teacher name"></div>
 <div><label>School Name (optional)</label><input id="school" placeholder="School name"></div>
 </div>
@@ -154,7 +154,6 @@ function list(){const rows=SLOS.filter(x=>x.class===$('cls').value&&x.subject===
  $('sloList').innerHTML=rows.length?rows.map((x,i)=>`<label><input type="checkbox" value="${i}" ${i===0?'checked':''}><span style="flex:1">${isUrdu(x.chapter)?`<b class="urdu urdu-block" dir="rtl">${esc(x.chapter)}</b>`:`<b>${esc(x.chapter)}</b>`}${txtB(x.slo_desc)}</span></label>`).join(''):'<p style="margin:6px">No SLOs for this selection.</p>';
  $('sloList').dataset.rows=JSON.stringify(rows);}
 $('cls').onchange=subjects;$('sub').onchange=list;$('mon').onchange=list;subjects();
-$('dur').onchange=()=>$('durRange').value=$('dur').value;$('durRange').oninput=()=>$('dur').value=$('durRange').value;
 const ACT={
  English:{mat:'درس کتاب، وائٹ بورڈ، فلیش کارڈز / لفظ کارڈز، نوٹ بکس',intro:'تصویر دکھائیں یا بورڈ پر 3 کلیدی الفاظ لکھیں۔ طلبہ سے پوچھیں کہ وہ اس موضوع کے بارے میں پہلے سے کیا جانتے ہیں۔',teach:'متن درست تلفظ کے ساتھ بلند آواز میں پڑھیں۔ کلیدی الفاظ کے معانی اور مثالیں واضح کریں۔ ہدف جملے کی ساخت بورڈ پر نمونے کے طور پر لکھیں۔',guided:'جوڑوں میں طلبہ متن پڑھیں / ساخت کی مشق کریں۔ استاد گھوم کر سنے اور نرمی سے اصلاح کرے۔',indep:'طلبہ نوٹ بک میں تحریری کام مکمل کریں: نئے الفاظ اور ساخت استعمال کر کے جملے / جوابات لکھیں۔',assess:'4 تا 5 زبانی سوالات پوچھیں؛ چند طلبہ کی نوٹ بکس SLO کے مطابق جانچیں۔',home:'نئے الفاظ معانی سمیت یاد کریں اور گھر پر 5 جملے لکھیں۔'},
  Urdu:{mat:'درس کتاب، وائٹ بورڈ، نوٹ بکس',intro:'سبق کے عنوان پر گفتگو کریں اور طلبہ سے پوچھیں کہ وہ اس موضوع کے بارے میں کیا جانتے ہیں۔',teach:'سبق بلند خوانی سے پڑھائیں، مشکل الفاظ کے معانی بورڈ پر لکھیں اور مرکزی خیال واضح کریں۔',guided:'جوڑوں میں طلبہ سبق پڑھیں اور سوالات کے جوابات پر بحث کریں۔ استاد رہنمائی کرے۔',indep:'طلبہ نوٹ بک میں سوالات کے جوابات اور مشق مکمل کریں۔',assess:'زبانی سوالات پوچھیں اور چند طلبہ کی نوٹ بکس جانچیں۔',home:'سبق دوبارہ پڑھیں اور مشکل الفاظ کے معانی یاد کریں۔'},
