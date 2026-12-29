@@ -250,6 +250,17 @@ nav.site-nav a:hover{background:rgba(255,255,255,.14)!important;color:#fff!impor
 footer{background:linear-gradient(120deg,#083c2c,#0b4f3a 55%,#0e6b4f)!important;color:#e8f5ee!important;border-top:3px solid #f6b352!important}
 footer a{color:#f6b352!important}
 input:focus,select:focus,textarea:focus{outline:2px solid #0e6b4f!important;outline-offset:1px}
+
+/* alignment-fix-v1 */
+@media(min-width:1024px){
+ html,body{height:100%}
+ body{display:flex!important;flex-direction:column;min-height:100vh}
+ main{max-width:1440px!important;width:100%;margin:0 auto!important;flex:1 0 auto;box-sizing:border-box}
+ main>.wrap,header.site .wrap,footer.site .wrap{max-width:1440px!important;margin:0 auto!important;width:100%}
+ .grid{grid-template-columns:repeat(4,1fr)!important}
+ footer.site{margin-top:auto!important}
+ .footer-inner{display:grid!important;grid-template-columns:2fr 1fr 1fr;gap:32px;width:100%}
+}
 </style>
 </head>
 <body>
