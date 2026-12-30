@@ -294,6 +294,15 @@ html,body{overflow-x:hidden}
  .footer-note{max-width:100%!important}
 }
 </style>
+<style>
+/* Header center on mobile; About/Privacy/Contact only in footer */
+@media(max-width:760px){
+ header.site .site-bar{justify-content:center!important;text-align:center}
+ header.site .brand{justify-content:center;margin:0 auto}
+ header.site .brand-name,header.site .brand-sub{text-align:left}
+ header.site nav.site-nav{display:none!important}
+}
+</style>
 </head>
 <body>
 <header class="site">
@@ -302,11 +311,6 @@ html,body{overflow-x:hidden}
       <span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 12 4 24l28 12 22-9.4V44h6V24z" fill="currentColor"/><path d="M16 33v11c0 5 32 5 32 0V33L32 40z" fill="#f0b26b"/></svg></span>
       <span><span class="brand-name">Sajid The Educational Helper</span><span class="brand-sub">Everything for your school, in one place.</span></span>
     </a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="contact.html">Contact</a>
-    </nav>
   </div>
 </header>
 
