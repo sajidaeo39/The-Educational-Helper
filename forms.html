@@ -184,17 +184,17 @@ document.getElementById('search').addEventListener('input',function(){var q=this
 document.querySelectorAll('.card-head').forEach(function(h){h.addEventListener('click',function(){var card=h.parentElement,wrap=card.querySelector('.dl-wrap'),open=wrap.hidden;document.querySelectorAll('.card.open').forEach(function(o){if(o!==card){o.classList.remove('open');o.querySelector('.dl-wrap').hidden=true;o.querySelector('.card-head').setAttribute('aria-expanded','false')}});wrap.hidden=!open;card.classList.toggle('open',open);h.setAttribute('aria-expanded',open?'true':'false')})});
 document.querySelectorAll('a.dl').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var old=a.textContent;a.textContent='Downloading…';Promise.all(a.dataset.file.split(',').map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})})).then(function(ps){return ps.join('')}).then(function(b64){var bin=atob(b64.trim()),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([arr]));var l=document.createElement('a');l.href=url;l.download=a.dataset.name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000);a.textContent=old}).catch(function(){a.textContent='Try again'})})});
 (function(){var q=new URLSearchParams(location.search).get('q');if(q){var s=document.getElementById('search');s.value=q;s.dispatchEvent(new Event('input'))}})();
-</script><footer class="site-footer eh-brand-footer" style="background:#0b4f3a;color:#fff;text-align:center;padding:26px 20px;margin-top:0;line-height:1.6">
+</script><footer class="site-footer eh-brand-footer" style="background:#0b4f3a;color:#fff;text-align:center;padding:22px 20px;margin-top:0;line-height:1.6;border-top:4px solid #f6b352">
 <div style="max-width:900px;margin:0 auto">
 <div style="font-weight:800;font-size:1.15rem;color:#f6b352">The Educational Helper</div>
-<div style="font-weight:700;margin-top:4px">Empowering Education Through Technology</div>
-<div style="opacity:.92;margin-top:4px">Free Digital Resources for Punjab Government Teachers &amp; Students.</div>
-<div style="opacity:.92;margin-top:6px;font-size:.94rem">Created by M. Sajid, Assistant Education Officer, Tehsil Depalpur, District Okara. Helping Teachers Since 2017.</div>
-<div style="margin-top:12px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-<a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener" style="color:#0b4f3a;background:#f6b352;font-weight:700;text-decoration:none;padding:7px 16px;border-radius:999px">YouTube Channel</a>
-<a href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener" style="color:#fff;background:#128c4a;font-weight:700;text-decoration:none;padding:7px 16px;border-radius:999px">WhatsApp Channel</a>
+<div style="margin-top:10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+<a href="about.html" style="color:#fff;text-decoration:none;font-weight:600">About</a>
+<a href="privacy.html" style="color:#fff;text-decoration:none;font-weight:600">Privacy Policy</a>
+<a href="contact.html" style="color:#fff;text-decoration:none;font-weight:600">Contact</a>
+<a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener" style="color:#0b4f3a;background:#f6b352;font-weight:700;text-decoration:none;padding:6px 16px;border-radius:999px">YouTube Channel</a>
+<a href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener" style="color:#fff;background:#128c4a;font-weight:700;text-decoration:none;padding:6px 16px;border-radius:999px">WhatsApp Channel</a>
 </div>
-<div style="margin-top:14px;opacity:.9">&copy; <span class="eh-year">2027</span> Sajid The Educational Helper</div>
+<div style="margin-top:12px;opacity:.92">&copy; <span class="eh-year">2027</span> The Educational Helper</div>
 </div></footer>
 <script id="ste-urdu-rtl-v1-js">
 (function(){
