@@ -157,10 +157,12 @@ pre{overflow-x:auto}
 <section class="ste-form" id="report-problem"><h3>Report a Problem</h3><p>Tell us what went wrong so we can fix it.</p>
 <form data-ste-mailto data-subject="Problem Report - Sajid The Educational Helper">
 <label for="report-problem-name">Your name (optional)</label><input id="report-problem-name" name="name" type="text" autocomplete="name">
-<label for="report-problem-extra">Tool / page name</label><input id="report-problem-extra" name="extra" type="text" placeholder="e.g. Lesson Plan Maker">
-<label for="report-problem-message">Message</label><textarea id="report-problem-message" name="message" required placeholder="Write here..."></textarea>
+<label for="report-problem-extra">Tool Name</label><input id="report-problem-extra" name="extra" type="text" required placeholder="e.g. Lesson Plan Maker">
+<label for="report-problem-device">Device</label><input id="report-problem-device" name="device" type="text" placeholder="e.g. Samsung Galaxy A15, laptop">
+<label for="report-problem-browser">Browser</label><input id="report-problem-browser" name="browser" type="text" placeholder="e.g. Chrome, Firefox, Safari">
+<label for="report-problem-message">Error Description</label><textarea id="report-problem-message" name="message" required placeholder="What happened? What did you tap or type before the problem appeared?"></textarea>
 <button type="submit">Send by Email</button>
-<p class="ste-note">This opens your email app with the message ready to send to educationalhelper1@gmail.com. Please do not send CNIC images, passwords or personal documents.</p>
+<p class="ste-note">This opens your email app with the message ready to send to educationalhelper1@gmail.com. There is no file-upload facility here. Please do not send CNIC images, passwords, student records or personal documents.</p>
 </form></section>
 <section class="ste-form" id="suggest-tool"><h3>Suggest a New Tool</h3><p>Describe the school task that takes too much time. Several services here started this way.</p>
 <form data-ste-mailto data-subject="New Tool Suggestion - Sajid The Educational Helper">
@@ -170,7 +172,7 @@ pre{overflow-x:auto}
 <button type="submit">Send by Email</button>
 <p class="ste-note">This opens your email app with the message ready to send to educationalhelper1@gmail.com. Please do not send CNIC images, passwords or personal documents.</p>
 </form></section>
-<section class="ste-form" id="feedback"><h3>Feedback</h3><p>Tell us what you liked, or what should be improved.</p>
+<section class="ste-form" id="feedback"><h3>Send Feedback</h3><p>Tell us what you liked, or what should be improved.</p>
 <form data-ste-mailto data-subject="Feedback - Sajid The Educational Helper">
 <label for="feedback-name">Your name (optional)</label><input id="feedback-name" name="name" type="text" autocomplete="name">
 <label for="feedback-extra">Tool / page name (optional)</label><input id="feedback-extra" name="extra" type="text" placeholder="e.g. Forms &amp; Documents">
@@ -186,7 +188,9 @@ if(tool){var e=document.getElementById('report-problem-extra');if(e)e.value=tool
 document.querySelectorAll('form[data-ste-mailto]').forEach(function(f){
 f.addEventListener('submit',function(ev){ev.preventDefault();
 var name=f.querySelector('[name=name]').value.trim(),extra=f.querySelector('[name=extra]').value.trim(),msg=f.querySelector('[name=message]').value.trim();
-var body=(name?'Name: '+name+'\n':'')+(extra?'Tool / Idea: '+extra+'\n':'')+'\n'+msg+'\n\nSent from www.theeducationalhelper.com/contact.html';
+var devEl=f.querySelector('[name=device]'),brEl=f.querySelector('[name=browser]');
+var device=devEl?devEl.value.trim():'',browser=brEl?brEl.value.trim():'';
+var body=(name?'Name: '+name+'\n':'')+(extra?'Tool / Idea: '+extra+'\n':'')+(device?'Device: '+device+'\n':'')+(browser?'Browser: '+browser+'\n':'')+'\n'+msg+'\n\nSent from www.theeducationalhelper.com/contact.html';
 location.href='mailto:educationalhelper1@gmail.com?subject='+encodeURIComponent(f.getAttribute('data-subject')+(extra?' - '+extra:''))+'&body='+encodeURIComponent(body);
 });});
 })();
