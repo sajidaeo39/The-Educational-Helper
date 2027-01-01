@@ -310,19 +310,14 @@ $('printBtn').onclick=async()=>{
   };
   let headImg=null,headHmm=0;
   if(totalH>pageCss*1.15){
-   const hc=document.createElement('canvas');hc.width=1588;hc.height=110;
-   const ctx=hc.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,1588,110);
-   ctx.fillStyle='#0e6b4f';ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.direction=isEnPdf?'ltr':'rtl';
-   const headText=isEnPdf?('Teacher: '+(tName||'________________')+'  |  School: '+(sName||'________________')):('استاد: '+(tName||'________________')+'  |  اسکول: '+(sName||'________________'));
-   let fs=isEnPdf?27:32;
-   const setFont=()=>{ctx.font='700 '+fs+'px '+(isEnPdf?'system-ui,Arial,sans-serif':'"Jameel Noori Nastaleeq","STE Jameel Urdu","Noto Nastaliq Urdu",serif');};
-   setFont();while(ctx.measureText(headText).width>1520&&fs>14){fs-=1;setFont();}
-   ctx.fillText(headText,794,48);
-   ctx.fillRect(24,100,1540,4);
-   headImg=hc.toDataURL('image/jpeg',0.95);headHmm=14;
+   const hd=document.createElement('div');
+   hd.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;box-sizing:border-box;padding:2px 12px 3px;text-align:center;color:#0e6b4f;font-weight:700;font-size:'+(isEnPdf?'13':'15')+'px;line-height:1.5;border-bottom:2px solid #0e6b4f;direction:'+(isEnPdf?'ltr':'rtl')+';font-family:'+(isEnPdf?'system-ui,Arial,sans-serif':"'Jameel Noori Nastaleeq','STE Jameel Urdu','Noto Nastaliq Urdu',serif");
+   hd.innerHTML=headLine;document.body.appendChild(hd);
+   try{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}catch(e){}
+   const hc=await html2canvas(hd,{scale:2,useCORS:true,backgroundColor:'#ffffff'});
+   headImg=hc.toDataURL('image/jpeg',0.92);headHmm=hd.scrollHeight*scaleMm+2;hd.remove();
   }
-  const drawHeader=()=>{if(headImg)pdf.addImage(headImg,'JPEG',marginX,topY,contentW,13.2);};
+  const drawHeader=()=>{if(headImg)pdf.addImage(headImg,'JPEG',marginX,topY,contentW,headHmm-2);};
   if(totalH<=pageCss*1.15){
    const canvas=await html2canvas(wrap,{scale:2,useCORS:true,backgroundColor:'#ffffff',windowHeight:totalH});
    const imgH=Math.min(availH,totalH*scaleMm),imgW=imgH<availH?contentW:contentW*availH/(totalH*scaleMm);
@@ -344,9 +339,8 @@ $('printBtn').onclick=async()=>{
    for(let i=0;i<slices.length;i++){
     const sy=slices[i][0],ey=slices[i][1];
     const canvas=await html2canvas(wrap,{scale:2,useCORS:true,backgroundColor:'#ffffff',y:sy,height:ey-sy,windowHeight:totalH});
-    if(i>0)pdf.addPage();
+    if(i>0){pdf.addPage();drawHeader();}
     pdf.addImage(canvas.toDataURL('image/jpeg',0.92),'JPEG',marginX,i>0?topY+headHmm:topY,contentW,(ey-sy)*scaleMm);
-    if(i>0)drawHeader();
     drawFooter(i+1,slices.length);
    }
   }
@@ -406,4 +400,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 window.__steUrduScan=scan;
 })();
 </script>
+<!-- ste-contact-system-v1 -->
+<style id="ste-report-bug-css">.ste-report-bug{text-align:center;padding:16px 20px 24px;font-size:.92rem}.ste-report-bug a{color:#0e6b4f;font-weight:700}@media print{.ste-report-bug{display:none!important}}</style>
+<div class="ste-report-bug">Found a mistake in this tool? <a href="contact.html?tool=Lesson%20Plan%20Maker#report-problem">Report a Bug</a></div>
 </body></html>
