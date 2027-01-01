@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NP3ZS2KHBN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NP3ZS2KHBN');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -109,6 +112,23 @@ nav.site-nav a:hover{background:rgba(255,255,255,.14)!important;color:#fff!impor
 footer{background:linear-gradient(120deg,#083c2c,#0b4f3a 55%,#0e6b4f)!important;color:#e8f5ee!important;border-top:3px solid #f6b352!important}
 footer a{color:#f6b352!important}
 input:focus,select:focus,textarea:focus{outline:2px solid #0e6b4f!important;outline-offset:1px}
+
+/* Guides filters + class-wise download (2027-01-02) */
+.filter-label{font-weight:800;color:var(--green2);margin:16px 2px 2px;font-size:.92rem}
+.chips{margin-top:6px}
+.class-dl{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin:18px 0 4px}
+.class-dl h2{margin:0 0 6px;font-size:1.2rem}
+.class-dl p{margin:0 0 12px;color:var(--muted)}
+.class-dl-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.class-dl-row label{font-weight:800}
+.class-dl-row select{font:inherit;font-weight:700;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:44px}
+.class-total{font-weight:800;color:var(--green2)}
+.class-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.class-list li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.class-list .t{flex:1;min-width:200px;font-weight:700}
+.class-list .sz{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.class-list a{font-weight:800;color:var(--green2);text-decoration:none;padding:8px 10px}
+@media(max-width:640px){.class-dl{padding:14px}.class-list .t{min-width:150px}}
 </style>
 <!-- ste-urdu-rtl-v1: Urdu hamesha right side (RTL), Jameel Noori Nastaleeq, screen/print/PDF -->
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2" as="font" type="font/woff2" crossorigin>
@@ -144,127 +164,138 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 </div></section>
 <main class="wrap">
 <div class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search guide — subject or class…" aria-label="Search teaching guides"></div>
+<div class="filter-label">Class</div>
+<div class="chips" id="classChips"><button class="chip cchip active" data-classfilter="All">All Classes</button><button class="chip cchip" data-classfilter="ECCE">ECCE</button><button class="chip cchip" data-classfilter="1">Class 1</button><button class="chip cchip" data-classfilter="2">Class 2</button><button class="chip cchip" data-classfilter="3">Class 3</button><button class="chip cchip" data-classfilter="4">Class 4</button><button class="chip cchip" data-classfilter="5">Class 5</button></div>
+<div class="filter-label">Subject</div>
 <div class="chips"><button class="chip active" data-filter="All">All Subjects</button><button class="chip" data-filter="ECCE">ECCE</button><button class="chip" data-filter="English">English</button><button class="chip" data-filter="General Knowledge">General Knowledge</button><button class="chip" data-filter="Islamiyat">Islamiyat</button><button class="chip" data-filter="Mathematics">Mathematics</button><button class="chip" data-filter="Science">Science</button><button class="chip" data-filter="Social Studies">Social Studies</button><button class="chip" data-filter="Urdu">Urdu</button></div>
+<section class="class-dl" aria-label="Class-wise download">
+<h2>Class-wise Download</h2>
+<p>Select a class to see all its guides in one place, with the total download size. On slow internet, open <strong>View Guide</strong> first and download only the guide you need.</p>
+<div class="class-dl-row"><label for="classSelect">Class</label>
+<select id="classSelect"><option value="ECCE">ECCE</option><option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option><option value="5">Class 5</option></select>
+<span class="class-total" id="classTotal"></span></div>
+<ul class="class-list" id="classList"></ul>
+</section>
 <p class="count" id="count"></p>
 <div class="list" id="list">
-<article class="guide" data-subject="ECCE" data-search="ecce ecce teacher guide book-1">
-<div class="guide-main"><span class="tag">ECCE</span><h3>ECCE Teacher Guide Book-1</h3><p>PECTAA Revised · PDF · 16.7 MB</p></div>
+<article class="guide" data-class="ECCE" data-subject="ECCE" data-search="ecce ecce teacher guide book-1">
+<div class="guide-main"><span class="tag">ECCE</span><h3>ECCE Teacher Guide Book-1</h3><p>PECTAA Revised · Original PDF size: 16.7 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/12KmjOr_0rzQa5_Ij6jons3fAZKrybobD/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=12KmjOr_0rzQa5_Ij6jons3fAZKrybobD" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="ECCE" data-search="ecce ecce teacher guide book-2">
-<div class="guide-main"><span class="tag">ECCE</span><h3>ECCE Teacher Guide Book-2</h3><p>PECTAA Revised · PDF · 18.4 MB</p></div>
+<article class="guide" data-class="ECCE" data-subject="ECCE" data-search="ecce ecce teacher guide book-2">
+<div class="guide-main"><span class="tag">ECCE</span><h3>ECCE Teacher Guide Book-2</h3><p>PECTAA Revised · Original PDF size: 18.4 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1nvyXJkzEzGbOb5RhCc9H-FIN78VgvBtv/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1nvyXJkzEzGbOb5RhCc9H-FIN78VgvBtv" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="ECCE" data-search="ecce ecce teacher guide book-3">
-<div class="guide-main"><span class="tag">ECCE</span><h3>ECCE Teacher Guide Book-3</h3><p>PECTAA Revised · PDF · 15.4 MB</p></div>
+<article class="guide" data-class="ECCE" data-subject="ECCE" data-search="ecce ecce teacher guide book-3">
+<div class="guide-main"><span class="tag">ECCE</span><h3>ECCE Teacher Guide Book-3</h3><p>PECTAA Revised · Original PDF size: 15.4 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1G01M2MXDu5rGA4i_xu48qrmJ6Eha6615/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1G01M2MXDu5rGA4i_xu48qrmJ6Eha6615" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="English" data-search="english english teachers guide grade 1 pectaa revised">
-<div class="guide-main"><span class="tag">English</span><h3>English Teachers Guide Grade 1 PECTAA revised</h3><p>PECTAA Revised · PDF · 9.8 MB</p></div>
+<article class="guide" data-class="1" data-subject="English" data-search="english english teachers guide grade 1 pectaa revised">
+<div class="guide-main"><span class="tag">English · Class 1</span><h3>English Teachers Guide Grade 1 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 9.8 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1rJnlseVwvN5iP3mqg1TQXEEqa7dX7jXx/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1rJnlseVwvN5iP3mqg1TQXEEqa7dX7jXx" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="English" data-search="english english teachers guide grade 2 pectaa revised">
-<div class="guide-main"><span class="tag">English</span><h3>English Teachers Guide Grade 2 PECTAA revised</h3><p>PECTAA Revised · PDF · 22.4 MB</p></div>
+<article class="guide" data-class="2" data-subject="English" data-search="english english teachers guide grade 2 pectaa revised">
+<div class="guide-main"><span class="tag">English · Class 2</span><h3>English Teachers Guide Grade 2 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 22.4 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1uRMqTGMUKuyFaZcuDBJ-6FgcfwNqPmro/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1uRMqTGMUKuyFaZcuDBJ-6FgcfwNqPmro" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="English" data-search="english english teachers guide grade 3 pectaa revised">
-<div class="guide-main"><span class="tag">English</span><h3>English Teachers Guide Grade 3 PECTAA revised</h3><p>PECTAA Revised · PDF · 23.1 MB</p></div>
+<article class="guide" data-class="3" data-subject="English" data-search="english english teachers guide grade 3 pectaa revised">
+<div class="guide-main"><span class="tag">English · Class 3</span><h3>English Teachers Guide Grade 3 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 23.1 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1unZ75GGxXKXLezxvhdzWpGwFQMf4w63_/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1unZ75GGxXKXLezxvhdzWpGwFQMf4w63_" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="English" data-search="english english teachers guide grade 4 pectaa revised">
-<div class="guide-main"><span class="tag">English</span><h3>English Teachers Guide Grade 4 PECTAA revised</h3><p>PECTAA Revised · PDF · 28.6 MB</p></div>
+<article class="guide" data-class="4" data-subject="English" data-search="english english teachers guide grade 4 pectaa revised">
+<div class="guide-main"><span class="tag">English · Class 4</span><h3>English Teachers Guide Grade 4 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 28.6 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1CzcXEX8co7eKwQkl9qTZ5Bq-WreBrdtq/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1CzcXEX8co7eKwQkl9qTZ5Bq-WreBrdtq" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="English" data-search="english english teachers guide grade 5 pectaa revised">
-<div class="guide-main"><span class="tag">English</span><h3>English Teachers Guide Grade 5 PECTAA revised</h3><p>PECTAA Revised · PDF · 26.4 MB</p></div>
+<article class="guide" data-class="5" data-subject="English" data-search="english english teachers guide grade 5 pectaa revised">
+<div class="guide-main"><span class="tag">English · Class 5</span><h3>English Teachers Guide Grade 5 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 26.4 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1COKy-txQeu0GgTS9LmuEAgPxFFVVA1UO/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1COKy-txQeu0GgTS9LmuEAgPxFFVVA1UO" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="General Knowledge" data-search="general knowledge gk teacher guide grade 1 pectaa revised">
-<div class="guide-main"><span class="tag">General Knowledge</span><h3>GK Teacher Guide Grade 1 PECTAA revised</h3><p>PECTAA Revised · PDF · 28.8 MB</p></div>
+<article class="guide" data-class="1" data-subject="General Knowledge" data-search="general knowledge gk teacher guide grade 1 pectaa revised">
+<div class="guide-main"><span class="tag">General Knowledge · Class 1</span><h3>GK Teacher Guide Grade 1 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 28.8 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/10kN02hA-QX2pvZDRSAxmIBCv-JEae3oh/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=10kN02hA-QX2pvZDRSAxmIBCv-JEae3oh" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="General Knowledge" data-search="general knowledge gk teacher guide grade 2 pectaa revised">
-<div class="guide-main"><span class="tag">General Knowledge</span><h3>GK Teacher Guide Grade 2 PECTAA revised</h3><p>PECTAA Revised · PDF · 33.9 MB</p></div>
+<article class="guide" data-class="2" data-subject="General Knowledge" data-search="general knowledge gk teacher guide grade 2 pectaa revised">
+<div class="guide-main"><span class="tag">General Knowledge · Class 2</span><h3>GK Teacher Guide Grade 2 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 33.9 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1tL3q9khrRlD5iwfl7dwDGbNlZAojsgy2/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1tL3q9khrRlD5iwfl7dwDGbNlZAojsgy2" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="General Knowledge" data-search="general knowledge gk teacher guide grade 3 pectaa revised">
-<div class="guide-main"><span class="tag">General Knowledge</span><h3>GK Teacher Guide Grade 3 PECTAA revised</h3><p>PECTAA Revised · PDF · 30.4 MB</p></div>
+<article class="guide" data-class="3" data-subject="General Knowledge" data-search="general knowledge gk teacher guide grade 3 pectaa revised">
+<div class="guide-main"><span class="tag">General Knowledge · Class 3</span><h3>GK Teacher Guide Grade 3 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 30.4 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1kpXBSMQH3NrbIr0hlbRUcJ-ms0UjhcYa/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1kpXBSMQH3NrbIr0hlbRUcJ-ms0UjhcYa" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Islamiyat" data-search="islamiyat islamiyat teacher guide grade 1 pectaa revised">
-<div class="guide-main"><span class="tag">Islamiyat</span><h3>Islamiyat Teacher Guide Grade 1 PECTAA revised</h3><p>PECTAA Revised · PDF · 15.2 MB</p></div>
+<article class="guide" data-class="1" data-subject="Islamiyat" data-search="islamiyat islamiyat teacher guide grade 1 pectaa revised">
+<div class="guide-main"><span class="tag">Islamiyat · Class 1</span><h3>Islamiyat Teacher Guide Grade 1 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 15.2 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/11Wc3v9e_2X9_Kh3mEbWlkg50dmUANTLv/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=11Wc3v9e_2X9_Kh3mEbWlkg50dmUANTLv" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Islamiyat" data-search="islamiyat islamiyat teacher guide grade 2 pectaa revised">
-<div class="guide-main"><span class="tag">Islamiyat</span><h3>Islamiyat Teacher Guide Grade 2 PECTAA revised</h3><p>PECTAA Revised · PDF · 14.4 MB</p></div>
+<article class="guide" data-class="2" data-subject="Islamiyat" data-search="islamiyat islamiyat teacher guide grade 2 pectaa revised">
+<div class="guide-main"><span class="tag">Islamiyat · Class 2</span><h3>Islamiyat Teacher Guide Grade 2 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 14.4 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/117VN2yzLvd1NEscJyx5VpEUTiB9xoHQV/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=117VN2yzLvd1NEscJyx5VpEUTiB9xoHQV" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Islamiyat" data-search="islamiyat islamiyat teacher guide grade 3 pectaa revised">
-<div class="guide-main"><span class="tag">Islamiyat</span><h3>Islamiyat Teacher Guide Grade 3 PECTAA revised</h3><p>PECTAA Revised · PDF · 13.9 MB</p></div>
+<article class="guide" data-class="3" data-subject="Islamiyat" data-search="islamiyat islamiyat teacher guide grade 3 pectaa revised">
+<div class="guide-main"><span class="tag">Islamiyat · Class 3</span><h3>Islamiyat Teacher Guide Grade 3 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 13.9 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1WkQqpTrrn45iKqeu5oqGnm_4cH4h5xpz/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1WkQqpTrrn45iKqeu5oqGnm_4cH4h5xpz" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Islamiyat" data-search="islamiyat islamiyat teacher guide grade 4 pectaa revised">
-<div class="guide-main"><span class="tag">Islamiyat</span><h3>Islamiyat Teacher Guide Grade 4 PECTAA revised</h3><p>PECTAA Revised · PDF · 14.8 MB</p></div>
+<article class="guide" data-class="4" data-subject="Islamiyat" data-search="islamiyat islamiyat teacher guide grade 4 pectaa revised">
+<div class="guide-main"><span class="tag">Islamiyat · Class 4</span><h3>Islamiyat Teacher Guide Grade 4 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 14.8 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1WYO8NgUjQORZ7kpkfvhdAXGf7ckzuB4Q/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1WYO8NgUjQORZ7kpkfvhdAXGf7ckzuB4Q" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Islamiyat" data-search="islamiyat islamiyat teacher guide grade 5 pectaa revised">
-<div class="guide-main"><span class="tag">Islamiyat</span><h3>Islamiyat Teacher Guide Grade 5 PECTAA revised</h3><p>PECTAA Revised · PDF · 14.9 MB</p></div>
+<article class="guide" data-class="5" data-subject="Islamiyat" data-search="islamiyat islamiyat teacher guide grade 5 pectaa revised">
+<div class="guide-main"><span class="tag">Islamiyat · Class 5</span><h3>Islamiyat Teacher Guide Grade 5 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 14.9 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1prNTaeDRMZPq61buR5PcCi6mO80Udx2h/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1prNTaeDRMZPq61buR5PcCi6mO80Udx2h" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Mathematics" data-search="mathematics maths teachers guide grade 1 pectaa revised">
-<div class="guide-main"><span class="tag">Mathematics</span><h3>Maths Teachers Guide Grade 1 PECTAA revised</h3><p>PECTAA Revised · PDF · 17.5 MB</p></div>
+<article class="guide" data-class="1" data-subject="Mathematics" data-search="mathematics maths teachers guide grade 1 pectaa revised">
+<div class="guide-main"><span class="tag">Mathematics · Class 1</span><h3>Maths Teachers Guide Grade 1 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 17.5 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1vNbougH6_fffLpgUHaKSQoH4i7CS-VPL/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1vNbougH6_fffLpgUHaKSQoH4i7CS-VPL" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Mathematics" data-search="mathematics maths teachers guide grade 2 pectaa revised">
-<div class="guide-main"><span class="tag">Mathematics</span><h3>Maths Teachers Guide Grade 2 PECTAA revised</h3><p>PECTAA Revised · PDF · 12.7 MB</p></div>
+<article class="guide" data-class="2" data-subject="Mathematics" data-search="mathematics maths teachers guide grade 2 pectaa revised">
+<div class="guide-main"><span class="tag">Mathematics · Class 2</span><h3>Maths Teachers Guide Grade 2 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 12.7 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1F9wa05B09b4lKYB-k63XJ_ecq6U6B7PB/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1F9wa05B09b4lKYB-k63XJ_ecq6U6B7PB" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Mathematics" data-search="mathematics maths teachers guide grade 3 pectaa revised">
-<div class="guide-main"><span class="tag">Mathematics</span><h3>Maths Teachers Guide Grade 3 PECTAA revised</h3><p>PECTAA Revised · PDF · 12.9 MB</p></div>
+<article class="guide" data-class="3" data-subject="Mathematics" data-search="mathematics maths teachers guide grade 3 pectaa revised">
+<div class="guide-main"><span class="tag">Mathematics · Class 3</span><h3>Maths Teachers Guide Grade 3 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 12.9 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1P1HgRr08WY1hh7BZf-jh7aHJVud3A5UI/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1P1HgRr08WY1hh7BZf-jh7aHJVud3A5UI" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Mathematics" data-search="mathematics maths teachers guide grade 4 pectaa revised">
-<div class="guide-main"><span class="tag">Mathematics</span><h3>Maths Teachers Guide Grade 4 PECTAA revised</h3><p>PECTAA Revised · PDF · 14 MB</p></div>
+<article class="guide" data-class="4" data-subject="Mathematics" data-search="mathematics maths teachers guide grade 4 pectaa revised">
+<div class="guide-main"><span class="tag">Mathematics · Class 4</span><h3>Maths Teachers Guide Grade 4 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 14 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1aoKSxXIpKBhw0F38riUojdG7fzZSi725/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1aoKSxXIpKBhw0F38riUojdG7fzZSi725" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Mathematics" data-search="mathematics maths teachers guide grade 5 pectaa revised">
-<div class="guide-main"><span class="tag">Mathematics</span><h3>Maths Teachers Guide Grade 5 PECTAA revised</h3><p>PECTAA Revised · PDF · 11.8 MB</p></div>
+<article class="guide" data-class="5" data-subject="Mathematics" data-search="mathematics maths teachers guide grade 5 pectaa revised">
+<div class="guide-main"><span class="tag">Mathematics · Class 5</span><h3>Maths Teachers Guide Grade 5 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 11.8 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1h6PCtq3a_xC4sbhMaKK3AjAz7JXDpNUO/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1h6PCtq3a_xC4sbhMaKK3AjAz7JXDpNUO" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Science" data-search="science science teacher guide grade 4 pectaa revised">
-<div class="guide-main"><span class="tag">Science</span><h3>Science Teacher Guide Grade 4 PECTAA revised</h3><p>PECTAA Revised · PDF · 11.7 MB</p></div>
+<article class="guide" data-class="4" data-subject="Science" data-search="science science teacher guide grade 4 pectaa revised">
+<div class="guide-main"><span class="tag">Science · Class 4</span><h3>Science Teacher Guide Grade 4 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 11.7 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1MI_7Ls8YGt1DTrvmTFR4H2xeQb9YS3zy/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1MI_7Ls8YGt1DTrvmTFR4H2xeQb9YS3zy" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Science" data-search="science science teacher guide grade 5 pectaa revised">
-<div class="guide-main"><span class="tag">Science</span><h3>Science Teacher Guide Grade 5 PECTAA revised</h3><p>PECTAA Revised · PDF · 11.7 MB</p></div>
+<article class="guide" data-class="5" data-subject="Science" data-search="science science teacher guide grade 5 pectaa revised">
+<div class="guide-main"><span class="tag">Science · Class 5</span><h3>Science Teacher Guide Grade 5 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 11.7 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1vRHXdZU50188M2oweOQ-4849vhG0vvI6/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1vRHXdZU50188M2oweOQ-4849vhG0vvI6" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Social Studies" data-search="social studies social studies grade 4 pectaa revised">
-<div class="guide-main"><span class="tag">Social Studies</span><h3>Social Studies Grade 4 PECTAA revised</h3><p>PECTAA Revised · PDF · 21 MB</p></div>
+<article class="guide" data-class="4" data-subject="Social Studies" data-search="social studies social studies grade 4 pectaa revised">
+<div class="guide-main"><span class="tag">Social Studies · Class 4</span><h3>Social Studies Grade 4 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 21 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1EaE-SOD3IQbvidgcx23B5vruwbRhIqic/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1EaE-SOD3IQbvidgcx23B5vruwbRhIqic" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Social Studies" data-search="social studies social studies grade 5 pectaa revised">
-<div class="guide-main"><span class="tag">Social Studies</span><h3>Social Studies Grade 5 PECTAA revised</h3><p>PECTAA Revised · PDF · 21.5 MB</p></div>
+<article class="guide" data-class="5" data-subject="Social Studies" data-search="social studies social studies grade 5 pectaa revised">
+<div class="guide-main"><span class="tag">Social Studies · Class 5</span><h3>Social Studies Grade 5 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 21.5 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1NosDf6GGMZDxtyjNL-duB_vcDbvtmJo0/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1NosDf6GGMZDxtyjNL-duB_vcDbvtmJo0" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Urdu" data-search="urdu urdu teacher guide grade 1 pectaa revised">
-<div class="guide-main"><span class="tag">Urdu</span><h3>Urdu Teacher Guide Grade 1 PECTAA revised</h3><p>PECTAA Revised · PDF · 19.6 MB</p></div>
+<article class="guide" data-class="1" data-subject="Urdu" data-search="urdu urdu teacher guide grade 1 pectaa revised">
+<div class="guide-main"><span class="tag">Urdu · Class 1</span><h3>Urdu Teacher Guide Grade 1 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 19.6 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1Yahb4AeKKJ5sJ7g4HQOVOXE5Qy2_ddBK/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1Yahb4AeKKJ5sJ7g4HQOVOXE5Qy2_ddBK" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Urdu" data-search="urdu urdu teacher guide grade 2 pectaa revised">
-<div class="guide-main"><span class="tag">Urdu</span><h3>Urdu Teacher Guide Grade 2 PECTAA revised</h3><p>PECTAA Revised · PDF · 16.2 MB</p></div>
+<article class="guide" data-class="2" data-subject="Urdu" data-search="urdu urdu teacher guide grade 2 pectaa revised">
+<div class="guide-main"><span class="tag">Urdu · Class 2</span><h3>Urdu Teacher Guide Grade 2 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 16.2 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1vhCte9NHu0dUG1NrrwyNu3PlM3kTiohJ/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1vhCte9NHu0dUG1NrrwyNu3PlM3kTiohJ" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Urdu" data-search="urdu urdu teacher guide grade 3 pectaa revised">
-<div class="guide-main"><span class="tag">Urdu</span><h3>Urdu Teacher Guide Grade 3 PECTAA revised</h3><p>PECTAA Revised · PDF · 18 MB</p></div>
+<article class="guide" data-class="3" data-subject="Urdu" data-search="urdu urdu teacher guide grade 3 pectaa revised">
+<div class="guide-main"><span class="tag">Urdu · Class 3</span><h3>Urdu Teacher Guide Grade 3 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 18 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1UpSnDbNt-BSHaJzmzAwXFjlxj-JzVcCa/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=1UpSnDbNt-BSHaJzmzAwXFjlxj-JzVcCa" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Urdu" data-search="urdu urdu teacher guide grade 4 pectaa revised">
-<div class="guide-main"><span class="tag">Urdu</span><h3>Urdu Teacher Guide Grade 4 PECTAA revised</h3><p>PECTAA Revised · PDF · 20.6 MB</p></div>
+<article class="guide" data-class="4" data-subject="Urdu" data-search="urdu urdu teacher guide grade 4 pectaa revised">
+<div class="guide-main"><span class="tag">Urdu · Class 4</span><h3>Urdu Teacher Guide Grade 4 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 20.6 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/18NhQM3HVLZdVYarJA60slXIUWWARYCIH/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=18NhQM3HVLZdVYarJA60slXIUWWARYCIH" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
-<article class="guide" data-subject="Urdu" data-search="urdu urdu teacher guide grade 5 pectaa revised">
-<div class="guide-main"><span class="tag">Urdu</span><h3>Urdu Teacher Guide Grade 5 PECTAA revised</h3><p>PECTAA Revised · PDF · 16.7 MB</p></div>
+<article class="guide" data-class="5" data-subject="Urdu" data-search="urdu urdu teacher guide grade 5 pectaa revised">
+<div class="guide-main"><span class="tag">Urdu · Class 5</span><h3>Urdu Teacher Guide Grade 5 PECTAA revised</h3><p>PECTAA Revised · Original PDF size: 16.7 MB</p></div>
 <div class="btns"><a class="btn" href="https://drive.google.com/file/d/11nulySmPT3bpFLB4xTbTSujtfyk-d5oj/view?usp=sharing" target="_blank" rel="noopener">View Guide</a><a class="btn alt" href="https://drive.google.com/uc?export=download&id=11nulySmPT3bpFLB4xTbTSujtfyk-d5oj" target="_blank" rel="noopener">Download PDF</a></div>
 </article>
 </div>
@@ -272,10 +303,14 @@ input.ste-urdu,textarea.ste-urdu,select.ste-urdu{text-align:right!important}
 </main>
 <footer><div class="wrap">Sajid The Educational Helper · Latest Teaching Guides · Guides open and download from Google Drive.</div></footer>
 <script>
-var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.guide')),count=document.getElementById('count'),empty=document.getElementById('empty'),filter='All';
-function apply(){var t=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(filter==='All'||c.dataset.subject===filter)&&(!t||c.dataset.search.indexOf(t)>-1);c.style.display=ok?'':'none';if(ok)n++;});count.textContent=n+' guide'+(n===1?'':'s')+' shown';empty.style.display=n?'none':'block';}
+var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.guide')),count=document.getElementById('count'),empty=document.getElementById('empty'),filter='All',classFilter='All';
+function apply(){var t=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(filter==='All'||c.dataset.subject===filter)&&(classFilter==='All'||c.dataset.class===classFilter)&&(!t||c.dataset.search.indexOf(t)>-1);c.style.display=ok?'':'none';if(ok)n++;});count.textContent=n+' guide'+(n===1?'':'s')+' shown';empty.style.display=n?'none':'block';}
 q.addEventListener('input',apply);
-document.querySelectorAll('.chip').forEach(function(ch){ch.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});ch.classList.add('active');filter=ch.dataset.filter;apply();});});
+document.querySelectorAll('.chip:not(.cchip)').forEach(function(ch){ch.addEventListener('click',function(){document.querySelectorAll('.chip:not(.cchip)').forEach(function(x){x.classList.remove('active')});ch.classList.add('active');filter=ch.dataset.filter;apply();});});
+document.querySelectorAll('.cchip').forEach(function(ch){ch.addEventListener('click',function(){document.querySelectorAll('.cchip').forEach(function(x){x.classList.remove('active')});ch.classList.add('active');classFilter=ch.dataset.classfilter;apply();});});
+var classSelect=document.getElementById('classSelect'),classList=document.getElementById('classList'),classTotal=document.getElementById('classTotal');
+function renderClass(){var cls=classSelect.value,total=0,html='';cards.forEach(function(c){if(c.dataset.class!==cls)return;var title=c.querySelector('h3').textContent;var m=c.textContent.match(/Original PDF size: ([\d.]+) MB/);var sz=m?parseFloat(m[1]):0;total+=sz;var links=c.querySelectorAll('.btns a');html+='<li><span class="t">'+title+'</span><span class="sz">'+sz.toFixed(1)+' MB</span><a href="'+links[0].href+'" target="_blank" rel="noopener">View</a><a href="'+links[1].href+'" target="_blank" rel="noopener">Download PDF</a></li>';});classList.innerHTML=html;classTotal.textContent='Total size: '+total.toFixed(1)+' MB';}
+classSelect.addEventListener('change',renderClass);renderClass();
 apply();
 </script>
 <footer class="site-footer">© 2026 Sajid The Educational Helper</footer>
