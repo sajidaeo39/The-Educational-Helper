@@ -8,8 +8,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CNIC Print Tool — 8 CNIC Per Page | Sajid The Educational Helper</title>
-<meta property="og:type" content="website"><meta property="og:site_name" content="Sajid The Educational Helper"><meta property="og:title" content="CNIC Print Tool — 8 CNIC Copies on One A4 Page"><meta property="og:description" content="Print CNIC front and back copies neatly on A4. Images are processed only in your browser and never uploaded."><meta property="og:url" content="https://www.theeducationalhelper.com/cnic-print.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CNIC Print Tool","url":"https://www.theeducationalhelper.com/cnic-print.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"creator":{"@type":"Person","name":"M. Sajid"}}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sajid The Educational Helper"><meta property="og:title" content="CNIC Print Tool — 8 CNIC Copies on One A4 Page"><meta property="og:description" content="Print CNIC front and back copies neatly on A4. Images are processed only in your browser and never uploaded."><meta property="og:url" content="https://www.theeducationalhelper.com/cnic-print">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CNIC Print Tool","url":"https://www.theeducationalhelper.com/cnic-print","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"creator":{"@type":"Person","name":"M. Sajid"}}</script>
 <meta name="description" content="Print 8 CNIC copies on one A4 page. Front side on page 1, back side on page 2. Free CNIC print tool for teachers and students.">
 <style>
 :root{--green:#0b4f3a;--green2:#0e6b4f;--amber:#f6b352;--ink:#14201b;--muted:#5b6b63;--line:#dfe7e2;--surface:#fff;--bg:#f4f7f5}
@@ -579,9 +579,9 @@ $('pdfBtn').onclick=downloadPDF;
 <footer class="site-footer eh-brand-footer" style="background:#0b4f3a;color:#fff;text-align:center;padding:22px 20px;margin-top:0;line-height:1.6;border-top:4px solid #f6b352">
 <div style="max-width:900px;margin:0 auto">
 <div style="margin-top:10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center">
-<a href="about.html" style="color:#fff;text-decoration:none;font-weight:600">About</a>
-<a href="privacy.html" style="color:#fff;text-decoration:none;font-weight:600">Privacy Policy</a><a href="terms.html" style="color:#fff;text-decoration:none;font-weight:600">Terms</a>
-<a href="contact.html" style="color:#fff;text-decoration:none;font-weight:600">Contact</a>
+<a href="about" style="color:#fff;text-decoration:none;font-weight:600">About</a>
+<a href="privacy" style="color:#fff;text-decoration:none;font-weight:600">Privacy Policy</a><a href="terms" style="color:#fff;text-decoration:none;font-weight:600">Terms</a>
+<a href="contact" style="color:#fff;text-decoration:none;font-weight:600">Contact</a>
 <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:600">YouTube Channel</a>
 <a href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:600">WhatsApp Channel</a>
 </div>
@@ -606,7 +606,7 @@ $('pdfBtn').onclick=downloadPDF;
 (function(){try{
  document.querySelectorAll('img').forEach(function(i){if(!i.loading)i.loading='lazy';i.decoding='async'});
  var p=location.pathname;
- if(p!=='/'&&!/index\.html$/.test(p)&&!document.getElementById('eh-back-home')){
+ if(p!=='/'&&!/index(\.html)?$/.test(p)&&!document.getElementById('eh-back-home')){
   var a=document.createElement('a');a.id='eh-back-home';a.href='/';a.textContent='\u2302 Home';a.setAttribute('aria-label','Back to Home');
   document.body.appendChild(a);}
 }catch(e){}})();
