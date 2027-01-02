@@ -1155,5 +1155,35 @@ html body main section#panel-tools article.card>p{font-size:.85rem!important;lin
  html body main section#panel-tools article.card div.open a{min-height:44px!important;padding:8px 4px!important;font-size:clamp(.58rem,3.05vw,.74rem)!important}
 }
 </style>
+<style id="eh-tools-forms-mobile-v2">
+/* Helpful Tools + Forms: clear compact boxes on mobile only. Desktop untouched. */
+@media(max-width:640px){
+ html body main section#panel-tools>div.grid,
+ html body main section#panel-forms div.grid.forms-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:8px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;align-items:stretch!important}
+ html body main section#panel-tools article.card,
+ html body main section#panel-forms article.card{min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important;padding:10px 9px!important;border-radius:14px!important}
+ html body main section#panel-tools article.card div.card-top{gap:5px!important}
+ html body main section#panel-tools article.card span.card-icon{width:34px!important;height:34px!important;border-radius:10px!important}
+ html body main section#panel-tools article.card span.card-icon svg{width:18px!important;height:18px!important}
+ html body main section#panel-tools article.card h3{font-size:.82rem!important;line-height:1.28!important;overflow-wrap:break-word!important}
+ html body main section#panel-tools article.card span.tag{font-size:.54rem!important;padding:2px 6px!important;margin-top:4px!important;letter-spacing:.03em!important}
+ html body main section#panel-tools article.card>p{font-size:.72rem!important;line-height:1.38!important;margin-top:6px!important;overflow-wrap:break-word!important}
+ html body main section#panel-tools article.card div.open{padding-top:8px!important;margin-top:auto!important}
+ html body main section#panel-tools article.card div.open a{min-height:44px!important;padding:8px 4px!important;font-size:.72rem!important;line-height:1.25!important;text-align:center!important;overflow-wrap:break-word!important}
+ html body main section#panel-forms h3.cat-head{font-size:1rem!important;margin:16px auto 0!important;line-height:1.3!important}
+ html body main section#panel-forms article.card h3{font-size:.82rem!important;line-height:1.3!important;overflow-wrap:break-word!important}
+ html body main section#panel-forms article.card p.form-purpose{font-size:.70rem!important;line-height:1.42!important;margin-top:6px!important;text-align:left!important;overflow-wrap:break-word!important}
+ html body main section#panel-forms article.card div.dl-btns{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;width:100%!important;padding-top:9px!important;margin-top:auto!important;box-sizing:border-box!important}
+ html body main section#panel-forms article.card div.dl-btns a{flex:1 1 0!important;min-width:0!important;min-height:44px!important;padding:8px 2px!important;font-size:.80rem!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+ html body main section#panel-tools>div.panel-head>p,
+ html body main section#panel-forms>div.panel-head>p{font-size:.80rem!important;line-height:1.45!important;padding:0 4px!important;box-sizing:border-box!important}
+}
+@media(max-width:360px){
+ html body main section#panel-tools>div.grid,
+ html body main section#panel-forms div.grid.forms-grid{gap:7px!important}
+ html body main section#panel-tools article.card,
+ html body main section#panel-forms article.card{padding:9px 8px!important}
+}
+</style>
 </body>
 </html>
