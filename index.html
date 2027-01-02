@@ -1185,5 +1185,19 @@ html body main section#panel-tools article.card>p{font-size:.85rem!important;lin
  html body main section#panel-forms article.card{padding:9px 8px!important}
 }
 </style>
+<style id="eh-tools-forms-mobile-1col">
+/* Helpful Tools + Forms: mobile par ek line mein ek box (poori width). Desktop untouched. */
+@media(max-width:640px){
+ html body main section#panel-tools>div.grid,
+ html body main section#panel-forms div.grid.forms-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ html body main section#panel-tools article.card,
+ html body main section#panel-forms article.card{width:100%!important;max-width:100%!important;padding:12px!important}
+ html body main section#panel-tools article.card h3,
+ html body main section#panel-forms article.card h3{font-size:.95rem!important}
+ html body main section#panel-tools article.card>p{font-size:.85rem!important;line-height:1.45!important}
+ html body main section#panel-forms article.card p.form-purpose{font-size:.82rem!important;line-height:1.5!important}
+ html body main section#panel-tools article.card div.open a{font-size:.85rem!important}
+}
+</style>
 </body>
 </html>
