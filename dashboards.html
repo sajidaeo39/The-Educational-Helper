@@ -125,5 +125,19 @@ img,video,canvas,svg{max-width:100%}
 <div style="margin-top:12px;opacity:.92">&copy; <span class="eh-year">2027</span> The Educational Helper</div>
 </div></footer>
 <script>document.querySelectorAll('.eh-year').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+<!-- back-to-home-v1 -->
+<style>
+#eh-back-home{position:fixed;left:14px;bottom:14px;z-index:9998;background:#0b4f3a;color:#fff!important;border:2px solid #f6b352;border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex!important;align-items:center;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:15px;line-height:1.2}
+#eh-back-home:hover,#eh-back-home:focus{background:#0e6b4f}
+@media print{#eh-back-home{display:none!important}}
+</style>
+<script>
+(function(){try{
+ var a=document.getElementById('eh-back-home');
+ if(!a){a=document.createElement('a');a.id='eh-back-home';document.body.appendChild(a);}
+ a.href='/';a.textContent='\u2302 Back to Home';a.setAttribute('aria-label','Back to Home');
+}catch(e){}})();
+</script>
+<!-- /back-to-home-v1 -->
 </body>
 </html>
