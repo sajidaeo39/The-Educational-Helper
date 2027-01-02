@@ -57,6 +57,23 @@ footer a:hover,.site-footer a:hover{text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,a.btn,button{transition:none}}
 </style>
+<style id="eh-edges-desktop-v1">
+/* Desktop width + safe edges: content never touches screen edges, never squeezed in the middle */
+html,body{overflow-x:clip}
+img,video,canvas,svg{max-width:100%}
+@media screen and (min-width:1024px){
+ .wrap,main,footer.site .wrap,header.site .wrap{width:100%!important;max-width:1360px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+ .wrap{padding-left:32px!important;padding-right:32px!important}
+ main>.wrap{max-width:none!important}
+ .brandbar{padding-left:max(32px,calc((100% - 1360px)/2 + 32px))!important;padding-right:max(32px,calc((100% - 1360px)/2 + 32px))!important;box-sizing:border-box!important}
+ section[aria-label="Explore our services"]{padding-left:32px!important;padding-right:32px!important;box-sizing:border-box!important}
+ .eh-explore-nav{max-width:1296px!important;margin-left:auto!important;margin-right:auto!important}
+}
+@media screen and (max-width:1023px){
+ .wrap{padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important;box-sizing:border-box!important}
+ section[aria-label="Explore our services"]{padding-left:16px!important;padding-right:16px!important;box-sizing:border-box!important}
+}
+</style>
 </head>
 <body>
 <header class="site"><div class="wrap site-bar">
@@ -118,19 +135,5 @@ footer a:hover,.site-footer a:hover{text-decoration:underline}
 }catch(e){}})();
 </script>
 <!-- /mobile-ux-v1 -->
-<!-- back-to-home-v1 -->
-<style>
-#eh-back-home{position:fixed;left:14px;bottom:14px;z-index:9998;background:#0b4f3a;color:#fff!important;border:2px solid #f6b352;border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex!important;align-items:center;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:15px;line-height:1.2}
-#eh-back-home:hover,#eh-back-home:focus{background:#0e6b4f}
-@media print{#eh-back-home{display:none!important}}
-</style>
-<script>
-(function(){try{
- var a=document.getElementById('eh-back-home');
- if(!a){a=document.createElement('a');a.id='eh-back-home';document.body.appendChild(a);}
- a.href='/';a.textContent='\u2302 Back to Home';a.setAttribute('aria-label','Back to Home');
-}catch(e){}})();
-</script>
-<!-- /back-to-home-v1 -->
 </body>
 </html>
