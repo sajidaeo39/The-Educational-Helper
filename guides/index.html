@@ -203,7 +203,7 @@ footer a:hover,.site-footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<div class="brandbar"><a href="../">Sajid The Educational Helper<span class="slogan">Everything for your school, in one place.</span></a></div>
+<div class="brandbar"><a href="../">Sajid The Educational Helper<span class="eh-tagline" style="display:block;color:#f6b352;font-weight:700;font-size:.82rem;margin-top:2px">Empowering Education Through Technology</span><span class="slogan">Everything for your school, in one place.</span></a></div>
 <header class="site"><div class="wrap site-bar">
 <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">🎓</span><span><span class="brand-name">Sajid The Educational Helper</span><span class="brand-sub">Teacher Corner</span></span></a>
 <a class="back" href="../#teachers">← Back to Teacher Corner</a>
@@ -351,7 +351,7 @@ footer a:hover,.site-footer a:hover{text-decoration:underline}
 </div>
 <div class="empty" id="empty">No guide found. Try another subject or class.</div>
 </main>
-<footer><div class="wrap">Sajid The Educational Helper · Latest Teaching Guides · Guides open and download from Google Drive.</div></footer>
+<footer class="site-footer eh-brand-footer" style="background:#0b4f3a;color:#fff;text-align:center;padding:22px 20px;margin-top:0;line-height:1.6;border-top:4px solid #f6b352"><div style="max-width:900px;margin:0 auto"><div style="font-weight:800;font-size:1.15rem;color:#f6b352">The Educational Helper</div><div style="margin-top:10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center"><a href="../about.html" style="color:#fff;text-decoration:none;font-weight:600">About</a><a href="../privacy.html" style="color:#fff;text-decoration:none;font-weight:600">Privacy Policy</a><a href="../terms.html" style="color:#fff;text-decoration:none;font-weight:600">Terms</a><a href="../contact.html" style="color:#fff;text-decoration:none;font-weight:600">Contact</a><a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:600">YouTube Channel</a><a href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:600">WhatsApp Channel</a></div><div style="margin-top:12px;opacity:.92">&copy; <span class="eh-year">2027</span> The Educational Helper</div></div></footer>
 <script>
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.guide')),count=document.getElementById('count'),empty=document.getElementById('empty'),filter='All',classFilter='All';
 function apply(){var t=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(filter==='All'||c.dataset.subject===filter)&&(classFilter==='All'||c.dataset.class===classFilter)&&(!t||c.dataset.search.indexOf(t)>-1);c.style.display=ok?'':'none';if(ok)n++;});count.textContent=n+' guide'+(n===1?'':'s')+' shown';empty.style.display=n?'none':'block';}
