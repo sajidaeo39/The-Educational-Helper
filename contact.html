@@ -151,6 +151,23 @@ footer a:hover,.site-footer a:hover{text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,a.btn,button{transition:none}}
 </style>
+<style id="eh-edges-desktop-v1">
+/* Desktop width + safe edges: content never touches screen edges, never squeezed in the middle */
+html,body{overflow-x:clip}
+img,video,canvas,svg{max-width:100%}
+@media screen and (min-width:1024px){
+ .wrap,main,footer.site .wrap,header.site .wrap{width:100%!important;max-width:1360px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+ .wrap{padding-left:32px!important;padding-right:32px!important}
+ main>.wrap{max-width:none!important}
+ .brandbar{padding-left:max(32px,calc((100% - 1360px)/2 + 32px))!important;padding-right:max(32px,calc((100% - 1360px)/2 + 32px))!important;box-sizing:border-box!important}
+ section[aria-label="Explore our services"]{padding-left:32px!important;padding-right:32px!important;box-sizing:border-box!important}
+ .eh-explore-nav{max-width:1296px!important;margin-left:auto!important;margin-right:auto!important}
+}
+@media screen and (max-width:1023px){
+ .wrap{padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important;box-sizing:border-box!important}
+ section[aria-label="Explore our services"]{padding-left:16px!important;padding-right:16px!important;box-sizing:border-box!important}
+}
+</style>
 </head><body>
 <div class="brandbar"><a href="./"><span class="eh-logo" aria-hidden="true" style="display:inline-flex;vertical-align:middle;margin-right:8px;color:#f6b352"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 12 4 24l28 12 22-9.4V44h6V24z" fill="currentColor"/><path d="M16 33v11c0 5 32 5 32 0V33L32 40z" fill="#f0b26b"/></svg></span>Sajid The Educational Helper<span class="eh-tagline" style="display:block;color:#f6b352;font-weight:700;font-size:.82rem;margin-top:2px">Empowering Education Through Technology</span><span class="slogan">Everything for your school, in one place.</span></a></div>
 <header><h1>Contact</h1></header><div class="wrap"><div class="card">
