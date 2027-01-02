@@ -796,17 +796,21 @@ footer a:hover,.site-footer a:hover{text-decoration:underline}
       <h2 style="color:#0b4f3a;margin:0 0 6px;font-size:1.35rem">Explore Our Services</h2>
       <p style="margin:0 0 14px;color:#40534a">Read a short guide to each service, then open the tool directly.</p>
       <style>
-        .eh-explore-pills{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:10px;justify-content:center;max-width:680px;margin:0 auto}
-        .eh-explore-pills a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;padding:8px 12px;color:#0b4f3a;background:#fff;border:2px solid #0e6b4f;border-radius:999px;text-decoration:none;font-weight:700;text-align:center;line-height:1.25}
-        @media (max-width:640px){.eh-explore-pills{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}.eh-explore-pills a{min-height:48px;padding:8px 8px;font-size:.95rem}}
+        .eh-explore-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:1200px;margin:0 auto}
+        .eh-explore-pill{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;color:#0b4f3a;background:#fff;border:2px solid #0e6b4f;border-radius:999px;text-decoration:none;font-weight:700;line-height:1.25;box-sizing:border-box}
+        @media (max-width:900px){.eh-explore-pill{font-size:.85rem;padding:8px 4px}}
+        @media (max-width:640px){
+          .eh-explore-nav{grid-template-columns:repeat(3,1fr);gap:8px}
+          .eh-explore-pill{padding:8px 4px;font-size:.8rem}
+        }
       </style>
-      <nav class="eh-explore-pills" aria-label="Service guides">
-        <a href="mcq-practice.html">MCQ Practice</a>
-        <a href="lesson-plans.html">Lesson Plans</a>
-        <a href="school-forms.html">School Forms</a>
-        <a href="science-virtual-labs.html">Science Virtual Labs</a>
-        <a href="pdf-tools.html">PDF Tools</a>
-        <a href="dashboards.html">Dashboards</a>
+      <nav class="eh-explore-nav">
+        <a class="eh-explore-pill" href="mcq-practice.html">MCQ Practice</a>
+        <a class="eh-explore-pill" href="lesson-plans.html">Lesson Plans</a>
+        <a class="eh-explore-pill" href="school-forms.html">School Forms</a>
+        <a class="eh-explore-pill" href="science-virtual-labs.html">Science Virtual Labs</a>
+        <a class="eh-explore-pill" href="pdf-tools.html">PDF Tools</a>
+        <a class="eh-explore-pill" href="dashboards.html">Dashboards</a>
       </nav>
     </section>
 </main>
