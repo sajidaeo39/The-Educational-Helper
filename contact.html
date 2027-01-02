@@ -119,6 +119,16 @@ pre{overflow-x:auto}
 .slo-list label>span>b:not(.urdu){display:block;text-align:left!important;direction:ltr!important}
 .slo-list label>span>b.urdu{display:block;text-align:right!important;direction:rtl!important}
 </style>
+<style id="ste-feedback-only-css">
+body.ste-feedback-only header,body.ste-feedback-only .wrap>.card,body.ste-feedback-only .ste-contact>h2,body.ste-feedback-only .ste-contact>p,body.ste-feedback-only .ste-email,body.ste-feedback-only #report-problem,body.ste-feedback-only #suggest-tool,body.ste-feedback-only .wrap>p,body.ste-feedback-only footer{display:none!important}
+body.ste-feedback-only .ste-contact{margin-top:0}
+.ste-send-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.ste-send-row button{margin-top:0!important;flex:1 1 200px;min-height:48px}
+.ste-wa-send{background:linear-gradient(120deg,#128c4a,#25d366)!important;color:#fff!important}
+@media(max-width:760px){.ste-send-row{flex-direction:column}.ste-send-row button{width:100%}}
+</style>
+<script id="ste-feedback-only-early">(function(){var q=new URLSearchParams(location.search);if(q.get('view')==='feedback'||location.hash==='#feedback'){document.documentElement.classList.add('ste-feedback-only-html');}})();</script>
+<style>html.ste-feedback-only-html header,html.ste-feedback-only-html .wrap>.card,html.ste-feedback-only-html .ste-contact>h2,html.ste-feedback-only-html .ste-contact>p,html.ste-feedback-only-html .ste-email,html.ste-feedback-only-html #report-problem,html.ste-feedback-only-html #suggest-tool,html.ste-feedback-only-html .wrap>p,html.ste-feedback-only-html footer{display:none!important}</style>
 </head><body>
 <div class="brandbar"><a href="./"><span class="eh-logo" aria-hidden="true" style="display:inline-flex;vertical-align:middle;margin-right:8px;color:#f6b352"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 12 4 24l28 12 22-9.4V44h6V24z" fill="currentColor"/><path d="M16 33v11c0 5 32 5 32 0V33L32 40z" fill="#f0b26b"/></svg></span>Sajid The Educational Helper<span class="slogan">Everything for your school, in one place.</span></a></div>
 <header><h1>Contact</h1></header><div class="wrap"><div class="card">
@@ -177,8 +187,8 @@ pre{overflow-x:auto}
 <label for="feedback-name">Your name (optional)</label><input id="feedback-name" name="name" type="text" autocomplete="name">
 <label for="feedback-extra">Tool / page name (optional)</label><input id="feedback-extra" name="extra" type="text" placeholder="e.g. Forms &amp; Documents">
 <label for="feedback-message">Message</label><textarea id="feedback-message" name="message" required placeholder="Write here..."></textarea>
-<button type="submit">Send by Email</button>
-<p class="ste-note">This opens your email app with the message ready to send to educationalhelper1@gmail.com. Please do not send CNIC images, passwords or personal documents.</p>
+<div class="ste-send-row"><button type="submit">Send by Email</button><button type="button" class="ste-wa-send" id="feedback-whatsapp">Send on WhatsApp</button></div>
+<p class="ste-note">Send your feedback by email or WhatsApp — your written feedback is included automatically. This opens your email app or WhatsApp with the message ready to send. Note: our WhatsApp Channel is for updates only and cannot receive messages, so use the WhatsApp button above to send feedback. Please do not send CNIC images, passwords or personal documents.</p>
 </form></section>
 </div>
 <script id="ste-contact-system-v1-js">
@@ -194,6 +204,14 @@ var device=devEl?devEl.value.trim():'',browser=brEl?brEl.value.trim():'';
 var body=(name?'Name: '+name+'\n':'')+(extra?'Tool / Idea: '+extra+'\n':'')+(device?'Device: '+device+'\n':'')+(browser?'Browser: '+browser+'\n':'')+'\n'+msg+'\n\nSent from www.theeducationalhelper.com/contact.html';
 location.href='mailto:educationalhelper1@gmail.com?subject='+encodeURIComponent(f.getAttribute('data-subject')+(extra?' - '+extra:''))+'&body='+encodeURIComponent(body);
 });});
+var wa=document.getElementById('feedback-whatsapp');
+if(wa){wa.addEventListener('click',function(){
+var name=document.getElementById('feedback-name').value.trim(),extra=document.getElementById('feedback-extra').value.trim(),msg=document.getElementById('feedback-message').value.trim();
+if(!msg){document.getElementById('feedback-message').focus();document.getElementById('feedback-message').reportValidity();return;}
+var text='Feedback - Sajid The Educational Helper'+(extra?' - '+extra:'')+'\n'+(name?'Name: '+name+'\n':'')+(extra?'Tool / Page: '+extra+'\n':'')+'\n'+msg+'\n\nSent from www.theeducationalhelper.com';
+window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(text),'_blank','noopener');
+});}
+if(q.get('view')==='feedback'||location.hash==='#feedback'){document.body.classList.add('ste-feedback-only');document.title='Send Feedback - Sajid The Educational Helper';var fb=document.getElementById('feedback');if(fb)fb.scrollIntoView();}
 })();
 </script>
 <p style="text-align:center"><a href="./">← Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></p>
