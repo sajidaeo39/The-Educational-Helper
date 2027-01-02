@@ -1058,5 +1058,23 @@ input.addEventListener('keydown',function(e){
 });
 })();
 </script>
+<style id="eh-popular-mobile-compact-v2">
+/* Popular Tools: compact cards on mobile. Placed at end of body so it wins
+   over the later premium-center-v5 card styles that overrode v1 in <head>. */
+@media(max-width:640px){
+ html body main section#panel-home{padding-top:8px!important}
+ html body main section#panel-home>div.panel-head{margin:4px 0 0!important}
+ html body main section#panel-home>div.panel-head>h2{font-size:1.12rem!important}
+ html body main section#panel-home>div.panel-head>p{font-size:.78rem!important}
+ html body main section#panel-home>div.grid{gap:8px!important;margin-top:8px!important}
+ html body main section#panel-home article.card{padding:10px 9px!important;border-radius:14px!important}
+ html body main section#panel-home article.card h3{font-size:.92rem!important;line-height:1.25!important}
+ html body main section#panel-home article.card span.tag{font-size:.6rem!important;padding:2px 7px!important;margin-top:3px!important}
+ html body main section#panel-home article.card>p:not(.card-next){display:none!important}
+ html body main section#panel-home article.card p.card-next{font-size:.74rem!important;line-height:1.35!important;padding-top:5px!important;margin-top:6px!important}
+ html body main section#panel-home article.card div.open{padding-top:7px!important}
+ html body main section#panel-home article.card div.open a{min-height:44px!important;padding:8px 4px!important;font-size:.78rem!important;white-space:nowrap!important}
+}
+</style>
 </body>
 </html>
