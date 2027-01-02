@@ -485,6 +485,17 @@ img,video,canvas,svg{max-width:100%}
  header.site .brand::after{left:71px!important}
 }
 </style>
+
+<style id="forms-mobile-fix">
+@media(max-width:760px){
+html body main section#panel-forms div.grid.forms-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+html body main section#panel-forms div.grid.forms-grid>article.card{min-width:0!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important}
+html body main section#panel-forms div.grid.forms-grid>article.card h3,
+html body main section#panel-forms div.grid.forms-grid>article.card p{overflow-wrap:break-word!important;word-break:normal!important;min-width:0!important}
+html body main section#panel-forms div.grid.forms-grid div.dl-btns{flex-wrap:wrap!important;width:100%!important;box-sizing:border-box!important}
+html body main section#panel-forms div.grid.forms-grid div.dl-btns a{flex:1 1 0!important;min-width:0!important;box-sizing:border-box!important}
+}
+</style>
 </head>
 <body>
 <header class="site">
