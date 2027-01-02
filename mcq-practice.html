@@ -46,6 +46,24 @@ main{padding:34px 0 44px}
 .more a{display:inline-block;margin:5px;color:#0b4f3a;background:#fff;border:2px solid #0e6b4f;border-radius:999px;padding:8px 18px;text-decoration:none;font-weight:700}
 @media(max-width:640px){.hero,.section{padding:24px 20px}.hero h1{font-size:1.55rem}.brand-name{font-size:1.1rem}}
 </style>
+<style id="eh-premium-polish">
+/* Premium polish: typography, focus, gentle hover (desktop only) */
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:#f6b352;color:#0b4f3a}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f6b352!important;outline-offset:2px;border-radius:6px}
+footer a,.site-footer a{text-underline-offset:3px}
+footer a:hover,.site-footer a:hover{text-decoration:underline}
+@media (hover:hover) and (min-width:761px){
+ .card{transition:transform .18s ease,box-shadow .18s ease}
+ .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,79,58,.14)}
+ a.btn,button{transition:filter .15s ease,transform .15s ease}
+ a.btn:hover,button:hover{filter:brightness(1.06)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,a.btn,button{transition:none}}
+</style>
 </head>
 <body>
 <header class="site"><div class="wrap site-bar">
@@ -56,7 +74,7 @@ main{padding:34px 0 44px}
 <main><div class="wrap">
 <section class="hero">
 <h1>MCQ Practice Portal</h1>
-<p>The PECTAA Smart Practice Portal gives Punjab Government school students free, SLO-based MCQ practice for every class and subject. Students attempt tests on mobile or computer, see their result instantly, review every answer, and download a result PDF. Teachers can also use it for class tests and AEO test preparation.</p>
+<p>In many of our schools, a student who wants extra MCQ practice at home has nothing to practise from — no guide book, no test series. This portal was made for that student. It follows the official SLOs for Classes 1 to 8, so the questions match what is actually taught and tested in class. A student picks a class and subject, attempts the test on a mobile or computer, and sees the result straight away, with every answer explained in the review. Teachers use the same portal for class tests, and AEOs use it to prepare for departmental tests.</p><p>A simple way to use it: practise one subject for fifteen minutes a day instead of cramming the night before a test. After each test, open the review and look only at the questions you got wrong — that is where the learning happens. If you are a teacher, you can also run a short test in class and download the result PDF for your record.</p>
 <p class="urdu" lang="ur" dir="rtl">طلبہ کے لیے تمام مضامین کے MCQs کی مفت پریکٹس، فوری نتیجہ اور جوابات کی مکمل جانچ کے ساتھ۔</p>
 <a class="btn" href="https://sajidaeo39.github.io/Student-MCQ-Portal/">Open MCQ Practice Portal</a>
 </section>
@@ -73,7 +91,7 @@ main{padding:34px 0 44px}
 <div style="font-weight:800;font-size:1.15rem;color:#f6b352">The Educational Helper</div>
 <div style="margin-top:10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center">
 <a href="about.html" style="color:#fff;text-decoration:none;font-weight:600">About</a>
-<a href="privacy.html" style="color:#fff;text-decoration:none;font-weight:600">Privacy Policy</a>
+<a href="privacy.html" style="color:#fff;text-decoration:none;font-weight:600">Privacy Policy</a> · <a href="terms.html">Terms</a>
 <a href="contact.html" style="color:#fff;text-decoration:none;font-weight:600">Contact</a>
 <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:600">YouTube Channel</a>
 <a href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:600">WhatsApp Channel</a>

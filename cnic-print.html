@@ -8,6 +8,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CNIC Print Tool — 8 CNIC Per Page | Sajid The Educational Helper</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sajid The Educational Helper"><meta property="og:title" content="CNIC Print Tool — 8 CNIC Copies on One A4 Page"><meta property="og:description" content="Print CNIC front and back copies neatly on A4. Images are processed only in your browser and never uploaded."><meta property="og:url" content="https://www.theeducationalhelper.com/cnic-print.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CNIC Print Tool","url":"https://www.theeducationalhelper.com/cnic-print.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"creator":{"@type":"Person","name":"M. Sajid"}}</script>
 <meta name="description" content="Print 8 CNIC copies on one A4 page. Front side on page 1, back side on page 2. Free CNIC print tool for teachers and students.">
 <style>
 :root{--green:#0b4f3a;--green2:#0e6b4f;--amber:#f6b352;--ink:#14201b;--muted:#5b6b63;--line:#dfe7e2;--surface:#fff;--bg:#f4f7f5}
@@ -188,6 +190,24 @@ label{margin-bottom:3px!important;font-size:.82rem!important}
  header.site .site-bar,.site-bar{justify-content:center!important;text-align:center}
  .brand{justify-content:center;margin-left:auto;margin-right:auto}
 }
+</style>
+<style id="eh-premium-polish">
+/* Premium polish: typography, focus, gentle hover (desktop only) */
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:#f6b352;color:#0b4f3a}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f6b352!important;outline-offset:2px;border-radius:6px}
+footer a,.site-footer a{text-underline-offset:3px}
+footer a:hover,.site-footer a:hover{text-decoration:underline}
+@media (hover:hover) and (min-width:761px){
+ .card{transition:transform .18s ease,box-shadow .18s ease}
+ .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,79,58,.14)}
+ a.btn,button{transition:filter .15s ease,transform .15s ease}
+ a.btn:hover,button:hover{filter:brightness(1.06)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,a.btn,button{transition:none}}
 </style>
 </head>
 <body>
@@ -390,7 +410,7 @@ function sheetHTML(title,arr,mirror){
     const src=pick(arr,idx);
     const border=$('cutLines').checked?'border:0.4mm solid #999;':'';
     h+=`<div class="slot ${src?'':'empty'}" style="left:${s.x/pw*100}%;top:${s.y/ph*100}%;width:${s.w/pw*100}%;height:${s.h/ph*100}%;${border}">`
-      +(src?`<img src="${src}" style="object-fit:${$('fit').value}">`:'')+'</div>';
+      +(src?`<img alt="" src="${src}" style="object-fit:${$('fit').value}">`:'')+'</div>';
   });
   return h+'</div>';
 }
@@ -420,7 +440,7 @@ function pairSheetHTML(pg){
   pg.slots.forEach(s=>{
     const border=$('cutLines').checked?'border:0.4mm solid #999;':'';
     h+=`<div class="slot ${s.src?'':'empty'}" style="left:${s.x/pg.pw*100}%;top:${s.y/pg.ph*100}%;width:${s.w/pg.pw*100}%;height:${s.h/pg.ph*100}%;${border}">`
-      +(s.src?`<img src="${s.src}" style="object-fit:${$('fit').value}">`:`<span style="position:absolute;inset:auto 0 4px;text-align:center;font-size:11px;color:#789">${s.label}</span>`)+'</div>';
+      +(s.src?`<img alt="" src="${s.src}" style="object-fit:${$('fit').value}">`:`<span style="position:absolute;inset:auto 0 4px;text-align:center;font-size:11px;color:#789">${s.label}</span>`)+'</div>';
   });
   return h+'</div>';
 }
@@ -447,7 +467,7 @@ function printSheets(){
       const src=pick(arr,idx);
       const border=$('cutLines').checked?'border:0.3mm solid #999;':'';
       h+=`<div class="slot" style="left:${s.x}mm;top:${s.y}mm;width:${s.w}mm;height:${s.h}mm;${border}">`
-        +(src?`<img src="${src}" style="object-fit:${$('fit').value}">`:'')+'</div>';
+        +(src?`<img alt="" src="${src}" style="object-fit:${$('fit').value}">`:'')+'</div>';
     });
     return h+'</div>';
   }
@@ -456,7 +476,7 @@ function printSheets(){
     pg.slots.forEach(s=>{
       const border=$('cutLines').checked?'border:0.3mm solid #999;':'';
       h+=`<div class="slot" style="left:${s.x}mm;top:${s.y}mm;width:${s.w}mm;height:${s.h}mm;${border}">`
-        +(s.src?`<img src="${s.src}" style="object-fit:${$('fit').value}">`:'')+'</div>';
+        +(s.src?`<img alt="" src="${s.src}" style="object-fit:${$('fit').value}">`:'')+'</div>';
     });
     return h+'</div>';
   }
@@ -474,7 +494,7 @@ function printSheets(){
 <div style="font-weight:800;font-size:1.15rem;color:#f6b352">The Educational Helper</div>
 <div style="margin-top:10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center">
 <a href="about.html" style="color:#fff;text-decoration:none;font-weight:600">About</a>
-<a href="privacy.html" style="color:#fff;text-decoration:none;font-weight:600">Privacy Policy</a>
+<a href="privacy.html" style="color:#fff;text-decoration:none;font-weight:600">Privacy Policy</a> · <a href="terms.html">Terms</a>
 <a href="contact.html" style="color:#fff;text-decoration:none;font-weight:600">Contact</a>
 <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:600">YouTube Channel</a>
 <a href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:600">WhatsApp Channel</a>

@@ -39,6 +39,24 @@ main{padding:34px 0 44px}
 .more a{display:inline-block;margin:5px;color:#0b4f3a;background:#fff;border:2px solid #0e6b4f;border-radius:999px;padding:8px 18px;text-decoration:none;font-weight:700}
 @media(max-width:640px){.hero,.section{padding:24px 20px}.hero h1{font-size:1.55rem}.brand-name{font-size:1.1rem}}
 </style>
+<style id="eh-premium-polish">
+/* Premium polish: typography, focus, gentle hover (desktop only) */
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:#f6b352;color:#0b4f3a}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f6b352!important;outline-offset:2px;border-radius:6px}
+footer a,.site-footer a{text-underline-offset:3px}
+footer a:hover,.site-footer a:hover{text-decoration:underline}
+@media (hover:hover) and (min-width:761px){
+ .card{transition:transform .18s ease,box-shadow .18s ease}
+ .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,79,58,.14)}
+ a.btn,button{transition:filter .15s ease,transform .15s ease}
+ a.btn:hover,button:hover{filter:brightness(1.06)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,a.btn,button{transition:none}}
+</style>
 </head>
 <body>
 <header class="site"><div class="wrap site-bar">
@@ -49,7 +67,7 @@ main{padding:34px 0 44px}
 <main><div class="wrap">
 <section class="hero">
 <h1>Lesson Plan Maker</h1>
-<p>The Lesson Plan Maker builds a complete, SLO-based lesson plan for Punjab Government school teachers in one click. Choose class, subject, month and SLOs, set the lesson duration, and the full plan is ready — objectives, materials, step-by-step procedure, assessment, homework and the 7-indicator teaching observation alignment. Download it as a clean one-page A4 PDF with your name and school name in the header.</p>
+<p>Every teacher knows the feeling: the period is about to start, the diary is open, and the lesson plan still has to be written by hand — again. This tool does that writing for you. Pick your class, subject and month, choose the SLOs you are teaching, set how long the lesson is, and a complete plan is ready: objectives, materials, step-by-step procedure, assessment and homework. It also shows how the lesson matches the 7 indicators an AEO looks for during classroom observation, so there are no surprises in a visit.</p><p>Urdu plans come out fully in Urdu script, English plans in English, and Science and Math plans carry a short Urdu explanation with each SLO. Download the plan as a clean one-page A4 PDF with your name and school name at the top, print it or keep it on your phone — most teachers tell me they finish the whole job in under a minute.</p>
 <p class="urdu" lang="ur" dir="rtl">SLO کے مطابق ایک کلک سے مکمل سبق کا منصوبہ بنائیں اور ایک صفحے کی PDF ڈاؤن لوڈ کریں۔</p>
 <a class="btn" href="lesson-plan.html">Open Lesson Plan Maker</a>
 </section>
@@ -66,7 +84,7 @@ main{padding:34px 0 44px}
 <div style="font-weight:800;font-size:1.15rem;color:#f6b352">The Educational Helper</div>
 <div style="margin-top:10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center">
 <a href="about.html" style="color:#fff;text-decoration:none;font-weight:600">About</a>
-<a href="privacy.html" style="color:#fff;text-decoration:none;font-weight:600">Privacy Policy</a>
+<a href="privacy.html" style="color:#fff;text-decoration:none;font-weight:600">Privacy Policy</a> · <a href="terms.html">Terms</a>
 <a href="contact.html" style="color:#fff;text-decoration:none;font-weight:600">Contact</a>
 <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:600">YouTube Channel</a>
 <a href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:600">WhatsApp Channel</a>
