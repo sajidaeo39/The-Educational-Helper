@@ -188,7 +188,7 @@ body.ste-feedback-only .ste-contact{margin-top:0}
 <label for="feedback-extra">Tool / page name (optional)</label><input id="feedback-extra" name="extra" type="text" placeholder="e.g. Forms &amp; Documents">
 <label for="feedback-message">Message</label><textarea id="feedback-message" name="message" required placeholder="Write here..."></textarea>
 <div class="ste-send-row"><button type="submit">Send by Email</button><button type="button" class="ste-wa-send" id="feedback-whatsapp">Send on WhatsApp</button></div>
-<p class="ste-note">Send your feedback by email or WhatsApp — your written feedback is included automatically. This opens your email app or WhatsApp with the message ready to send. Note: our WhatsApp Channel is for updates only and cannot receive messages, so use the WhatsApp button above to send feedback. Please do not send CNIC images, passwords or personal documents.</p>
+<p class="ste-note">Send your feedback by email or WhatsApp — your written feedback is included automatically. The WhatsApp button opens a chat with M. Sajid (0349 6027086) with your message ready to send; nothing is sent until you press Send in WhatsApp. Please do not send CNIC images, passwords or personal documents.</p>
 </form></section>
 </div>
 <script id="ste-contact-system-v1-js">
@@ -209,7 +209,7 @@ if(wa){wa.addEventListener('click',function(){
 var name=document.getElementById('feedback-name').value.trim(),extra=document.getElementById('feedback-extra').value.trim(),msg=document.getElementById('feedback-message').value.trim();
 if(!msg){document.getElementById('feedback-message').focus();document.getElementById('feedback-message').reportValidity();return;}
 var text='Feedback - Sajid The Educational Helper'+(extra?' - '+extra:'')+'\n'+(name?'Name: '+name+'\n':'')+(extra?'Tool / Page: '+extra+'\n':'')+'\n'+msg+'\n\nSent from www.theeducationalhelper.com';
-window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(text),'_blank','noopener');
+window.open('https://wa.me/923496027086?text='+encodeURIComponent(text),'_blank','noopener');
 });}
 if(q.get('view')==='feedback'||location.hash==='#feedback'){document.body.classList.add('ste-feedback-only');document.title='Send Feedback - Sajid The Educational Helper';var fb=document.getElementById('feedback');if(fb)fb.scrollIntoView();}
 })();
